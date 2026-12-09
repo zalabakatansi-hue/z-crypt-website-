@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USDC to NGN Rate Today — Convert USD Coin to Nigerian Naira | Z-Crypt</title>
+  <meta name="description" content="Check today's USDC to Nigerian Naira (NGN) conversion rate, calculate instant NUBAN payouts, and explore Z-Crypt self-custody settlement." />
+  <link rel="canonical" href="https://zcrypt.ng/rates/usdc-to-ngn/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is USDC to Naira calculated on Z-Crypt?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Conversions multiply the live USDC/USD market reference by the USD/NGN desk rate before applying any applicable settlement spread."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I cash out USDC to a Nigerian bank account?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Z-Crypt supports NUBAN-linked Naira settlement rails designed for fast payouts to Nigerian commercial banks."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="min-h-screen bg-[#05080C] text-slate-100 antialiased">
+  <header class="border-b border-white/10 bg-[#080D14]/90 backdrop-blur">
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
+      <a href="/" class="text-sm font-extrabold tracking-wide text-emerald-400">Z-CRYPT • zcrypt.ng</a>
+      <nav class="flex items-center gap-5 text-xs font-semibold text-slate-300">
+        <a href="/rates/btc-to-ngn/" class="hover:text-emerald-400">BTC/NGN</a>
+        <a href="/rates/sol-to-ngn/" class="hover:text-emerald-400">SOL/NGN</a>
+        <a href="/briefs/" class="hover:text-emerald-400">Daily Briefs</a>
+        <a href="/#waitlist" class="rounded-full bg-emerald-400 px-3.5 py-1.5 font-extrabold text-[#03150E]">Early Access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-6 py-12">
+    <div class="text-xs font-bold uppercase tracking-widest text-emerald-400">Live Naira Converter • USDC / NGN</div>
+    <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">USDC to NGN Rate Today</h1>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+      Calculate USD Coin (USDC) to Nigerian Naira (NGN) in real time. Reference pricing syncs with public market feeds and uses a ₦1,364.82 / USD fallback rate when offline.
+    </p>
+
+    <!-- Calculator Card -->
+    <section class="mt-8 rounded-3xl border border-white/15 bg-[#0B111A] p-6 sm:p-8">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="cryptoAmount" class="block text-xs font-bold uppercase tracking-wider text-slate-400">You Convert (USDC)</label>
+          <input
+            id="cryptoAmount"
+            type="number"
+            min="0"
+            step="any"
+            value="100"
+            oninput="updateConverter()"
+            class="mt-2 w-full rounded-2xl border border-white/15 bg-[#05080C] px-4 py-3.5 font-mono text-xl font-extrabold text-white focus:border-emerald-400 focus:outline-none"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400">Estimated Naira (NGN)</label>
+          <div id="fiatResult" class="mt-2 rounded-2xl border border-emerald-400/30 bg-emerald-950/20 px-4 py-3.5 font-mono text-xl font-extrabold text-emerald-400">
+            ₦136,482.00
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <span id="unitRateLabel" class="font-mono">1 USDC ≈ ₦1,364.82</span>
+        <span id="feedStatusLabel">Reference rate active</span>
+      </div>
+
+      <a href="/#waitlist" class="mt-6 block w-full rounded-2xl bg-emerald-400 py-3.5 text-center text-sm font-extrabold text-[#03150E] transition hover:brightness-105">
+        Request Early Access for Instant NGN Settlement →
+      </a>
+    </section>
+
+    <!-- Preset Amounts -->
+    <section class="mt-10 rounded-3xl border border-white/10 bg-[#0B111A] p-6 sm:p-8">
+      <h2 class="text-lg font-bold text-white">Common USDC to NGN Amounts</h2>
+      <div id="presetList" class="mt-4 divide-y divide-white/10 font-mono text-sm"></div>
+    </section>
+
+    <!-- Contextual Guides -->
+    <section class="mt-10 grid gap-6 sm:grid-cols-2">
+      <div class="rounded-2xl border border-white/10 bg-[#0B111A] p-6">
+        <h2 class="text-base font-bold text-white">Why Users Convert USDC to Naira</h2>
+        <p class="mt-2 text-xs leading-relaxed text-slate-300">
+          Freelancers, remote contractors, and merchants in Nigeria often hold dollar-pegged stablecoins like USDC to reduce short-term volatility before converting portions into NGN for local expenses and bank transfers.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-[#0B111A] p-6">
+        <h2 class="text-base font-bold text-white">Related Pairs &amp; Briefs</h2>
+        <ul class="mt-3 space-y-2 text-xs font-semibold text-emerald-400">
+          <li><a href="/rates/btc-to-ngn/" class="hover:underline">→ Bitcoin (BTC) to NGN Calculator</a></li>
+          <li><a href="/rates/sol-to-ngn/" class="hover:underline">→ Solana (SOL) to NGN Calculator</a></li>
+          <li><a href="/briefs/usd-ngn-stablecoin-inflows/" class="hover:underline">→ Daily Brief: USD/NGN &amp; Stablecoin Inflows</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-400">
+    <p>Informational rate estimates only; final execution rates depend on liquidity and confirmation time. Contact <a href="mailto:support@zcrypt.ng" class="text-emerald-400 hover:underline">support@zcrypt.ng</a>.</p>
+  </footer>
+
+  <script>
+    const COINGECKO_ID = 'usd-coin';
+    const SYMBOL = 'USDC';
+    const FX_NGN_PER_USD = 1364.82;
+    let unitPriceNgn = 1.0 * FX_NGN_PER_USD;
+    const PRESETS = [1, 25, 50, 100, 250, 500, 1000];
+
+    function fmtNgn(val) {
+      return '₦' + Number(val || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function updateConverter() {
+      const amt = parseFloat(document.getElementById('cryptoAmount').value) || 0;
+      document.getElementById('fiatResult').textContent = fmtNgn(amt * unitPriceNgn);
+      document.getElementById('unitRateLabel').textContent = `1 ${SYMBOL} ≈ ${fmtNgn(unitPriceNgn)}`;
+      document.getElementById('presetList').innerHTML = PRESETS.map((p) => `
+        <div class="flex items-center justify-between py-3">
+          <span class="text-slate-300">${p.toLocaleString()} ${SYMBOL}</span>
+          <span class="font-bold text-emerald-400">${fmtNgn(p * unitPriceNgn)}</span>
+        </div>
+      `).join('');
+    }
+
+    async function loadLivePrice() {
+      updateConverter();
+      try {
+        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${COINGECKO_ID}&vs_currencies=usd`);
+        if (!res.ok) return;
+        const json = await res.json();
+        const usd = json?.[COINGECKO_ID]?.usd;
+        if (typeof usd === 'number' && usd > 0) {
+          unitPriceNgn = usd * FX_NGN_PER_USD;
+          document.getElementById('feedStatusLabel').textContent = 'Synced with CoinGecko USD feed';
+          updateConverter();
+        }
+      } catch (_) {}
+    }
+
+    loadLivePrice();
+  </script>
+</body>
+</html>

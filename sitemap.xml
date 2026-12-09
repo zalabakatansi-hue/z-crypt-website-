@@ -1,2 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://zcrypt.ng/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://zcrypt.ng/rates/usdc-to-ngn/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://zcrypt.ng/rates/btc-to-ngn/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://zcrypt.ng/rates/sol-to-ngn/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://zcrypt.ng/briefs/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://zcrypt.ng/briefs/usd-ngn-stablecoin-inflows/</loc>
+    <lastmod>2026-12-10</lastmod>
+  </url>
+</urlset>

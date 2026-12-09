@@ -1,0 +1,2155 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Z-Crypt (zcrypt.ng) — Self-Custodial Crypto Wallet & Instant NGN Ramp</title>
+  <meta
+    name="description"
+    content="Buy USDC, USDT, SOL, BTC, ETH, BNB, and TON with instant NGN bank transfer or card, swap cross-chain in 15 seconds, and cash out directly to any Nigerian bank account."
+  />
+  <!-- Official Z-Crypt Faceted Z-in-C App Icon Favicon & Touch Icon -->
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link
+    rel="alternate icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23070B10'/%3E%3Cpath d='M99 42A44 44 0 1 0 99 86L83 76A25 25 0 1 1 83 52Z' fill='%2300D8FF' stroke='%2305080D' stroke-width='3'/%3E%3Cpath d='M99 42L83 52L76 38L91 28Z' fill='%2363F2FF'/%3E%3Cpath d='M99 86L83 76L76 90L91 100Z' fill='%230099D6'/%3E%3Cpath d='M38 35H90L55 80H90V94H38L73 49H38Z' fill='%2300E676' stroke='%2305080D' stroke-width='5' stroke-linejoin='round'/%3E%3Cpolygon points='38,35 90,35 73,49 38,49' fill='%2347FF9C'/%3E%3Cpolygon points='55,80 90,80 90,94 38,94' fill='%2300B862'/%3E%3C/svg%3E"
+  />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070B10',
+            card: '#0F1722',
+            cardElevated: '#131D2A',
+            borderSubtle: '#1D2A3A',
+            neonGreen: '#00E676',
+            neonCyan: '#00E5FF',
+            darkOnNeon: '#041A10',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070B10;
+      color: #F4F8FB;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 15%, rgba(0, 230, 118, 0.12), transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(0, 229, 255, 0.12), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(0, 230, 118, 0.05), transparent 50%);
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(19, 29, 42, 0.94) 0%, rgba(15, 23, 34, 0.98) 100%);
+      border: 1px solid #1D2A3A;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .phone-frame {
+      background: #05080C;
+      border: 2px solid #1D2A3A;
+      box-shadow:
+        0 0 0 6px #0A1018,
+        0 30px 80px rgba(0, 0, 0, 0.85),
+        0 0 60px rgba(0, 230, 118, 0.12);
+    }
+    .zcrypt-emblem {
+      background: radial-gradient(circle at 30% 25%, #0E1A26 0%, #070B10 75%, #04070B 100%);
+      box-shadow: inset 0 1px 1px rgba(99, 242, 255, 0.25), 0 0 18px rgba(0, 229, 255, 0.18);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-dot {
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-neonGreen selection:text-darkOnNeon">
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-neonGreen/50 bg-[#07261A]/95 px-4 py-3 text-sm font-semibold text-white shadow-2xl backdrop-blur-md transition-all"
+    role="status"
+  >
+    <div class="flex items-start gap-2.5">
+      <span class="mt-0.5 inline-block h-2.5 w-2.5 shrink-0 rounded-full bg-neonGreen"></span>
+      <div>
+        <p id="toastTitle" class="font-bold text-neonGreen">Action Completed</p>
+        <p id="toastBody" class="mt-0.5 text-xs text-slate-200"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b border-borderSubtle/90 bg-obsidian/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Logo matching official faceted emerald Z inside cyan C emblem -->
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="zcrypt-emblem relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-neonCyan/35">
+          <img
+            src="./logo.png"
+            alt="Z-Crypt Official Logo"
+            class="h-full w-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none" class="h-8 w-8" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+            <!-- Faceted Cyan 'C' Crescent -->
+            <path d="M101 43A45 45 0 1 0 101 85L84 75A25 25 0 1 1 84 53Z" fill="#00D2FF" stroke="#05080D" stroke-width="3.5" stroke-linejoin="round" />
+            <polygon points="64,19 92,28 84,53 64,39" fill="#68F3FF" />
+            <polygon points="36,28 64,19 64,39 44,47" fill="#1CE3FF" />
+            <polygon points="19,64 36,28 44,47 39,64" fill="#00B8F0" />
+            <polygon points="36,100 19,64 39,64 44,81" fill="#0095D9" />
+            <polygon points="64,109 36,100 44,81 64,89" fill="#007AC2" />
+            <polygon points="92,100 64,109 64,89 84,75" fill="#18C8FA" />
+            <polygon points="101,43 92,28 84,53" fill="#7BF6FF" />
+            <polygon points="101,85 92,100 84,75" fill="#4CE8FF" />
+            <!-- Faceted Emerald-Green 'Z' -->
+            <path d="M40 36H88L54 79H88V93H40L74 50H40Z" fill="#00E676" stroke="#05080D" stroke-width="6.5" stroke-linejoin="round" />
+            <polygon points="40,36 88,36 74,50 40,50" fill="#52FFA8" />
+            <polygon points="40,36 62,43 40,50" fill="#8CFFC5" />
+            <polygon points="88,36 74,50 54,79 40,93" fill="#00D46A" />
+            <polygon points="88,36 69,63 54,79" fill="#1CE896" />
+            <polygon points="54,79 88,79 88,93 40,93" fill="#00B862" />
+            <polygon points="88,79 88,93 72,86" fill="#2EE59D" />
+          </svg>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-display text-xl font-extrabold tracking-tight text-white">Z-CRYPT</span>
+          <span class="rounded-full border border-neonCyan/30 bg-neonCyan/10 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-neonCyan">
+            zcrypt.ng
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden items-center gap-7 text-sm font-semibold text-slate-300 md:flex">
+        <a href="#features" class="transition hover:text-neonGreen">Features</a>
+        <a href="#interactive-app" class="transition hover:text-neonGreen">Interactive App</a>
+        <a href="#rates" class="transition hover:text-neonGreen">Rates &amp; Fees</a>
+        <a href="#security" class="transition hover:text-neonGreen">Security &amp; KYC</a>
+        <a href="#legal" class="transition hover:text-neonGreen">Legal</a>
+        <a href="#faq" class="transition hover:text-neonGreen">FAQ</a>
+      </nav>
+
+      <!-- Primary CTA -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="#waitlist"
+          class="rounded-xl bg-neonGreen px-4 py-2.5 text-xs font-black text-darkOnNeon shadow-lg shadow-neonGreen/20 transition hover:brightness-110 sm:text-sm"
+        >
+          Get Early Access
+        </a>
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-borderSubtle bg-card text-slate-200 md:hidden"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden border-t border-borderSubtle bg-card px-4 py-4 md:hidden">
+      <div class="flex flex-col space-y-3 text-sm font-semibold text-slate-200">
+        <a href="#features" class="mobile-nav-link py-1 hover:text-neonGreen">Features</a>
+        <a href="#interactive-app" class="mobile-nav-link py-1 hover:text-neonGreen">Interactive App</a>
+        <a href="#rates" class="mobile-nav-link py-1 hover:text-neonGreen">Rates &amp; Fees</a>
+        <a href="#security" class="mobile-nav-link py-1 hover:text-neonGreen">Security &amp; KYC</a>
+        <a href="#legal" class="mobile-nav-link py-1 hover:text-neonGreen">Legal &amp; Disclosures</a>
+        <a href="#faq" class="mobile-nav-link py-1 hover:text-neonGreen">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION (2-COLUMN ASYMMETRIC GRID + REALISTIC Z-CRYPT PHONE UI) -->
+  <section id="interactive-app" class="hero-glow relative overflow-hidden border-b border-borderSubtle/70 pt-10 pb-16 sm:pt-14 lg:pt-16 lg:pb-24">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:px-8">
+      <!-- Left Column -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2 rounded-full border border-neonGreen/30 bg-[#07261A]/80 px-3.5 py-1.5 text-xs font-extrabold text-neonGreen">
+          <span class="live-dot h-2 w-2 rounded-full bg-neonGreen"></span>
+          Built for Nigeria • Instant NGN ↔ Crypto Rails
+        </div>
+
+        <h1 class="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[56px]">
+          Your Self-Custodial Crypto Wallet &amp;
+          <span class="bg-gradient-to-r from-neonGreen to-neonCyan bg-clip-text text-transparent">
+            Instant Naira Ramp.
+          </span>
+        </h1>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          Buy <strong class="font-semibold text-white">USDC, USDT, SOL, BTC, ETH, BNB, and TON</strong> with instant NGN bank transfer or card, execute 15-second locked cross-chain swaps, and cash out directly to any Nigerian NUBAN bank account.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <button
+            type="button"
+            onclick="switchPhoneTab('swap')"
+            class="inline-flex items-center gap-2 rounded-2xl bg-neonGreen px-6 py-3.5 text-sm font-black text-darkOnNeon shadow-xl shadow-neonGreen/20 transition hover:brightness-110"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+            Try Live App Interface
+          </button>
+          <a
+            href="#waitlist"
+            class="inline-flex items-center gap-2 rounded-2xl border border-borderSubtle bg-cardElevated px-6 py-3.5 text-sm font-bold text-white transition hover:border-neonCyan/60 hover:text-neonCyan"
+          >
+            Join iOS &amp; Android Waitlist
+          </a>
+        </div>
+
+        <!-- Screen Quick-Jump Pills for Visitors -->
+        <div class="mt-6 flex flex-wrap items-center gap-2 text-xs">
+          <span class="font-bold text-slate-400">Preview Screens:</span>
+          <button type="button" onclick="switchPhoneTab('wallet')" class="rounded-lg border border-borderSubtle bg-card px-2.5 py-1 font-bold text-slate-200 hover:border-neonGreen hover:text-neonGreen">Wallet</button>
+          <button type="button" onclick="switchPhoneTab('markets')" class="rounded-lg border border-borderSubtle bg-card px-2.5 py-1 font-bold text-slate-200 hover:border-neonGreen hover:text-neonGreen">Live Markets</button>
+          <button type="button" onclick="switchPhoneTab('swap')" class="rounded-lg border border-borderSubtle bg-card px-2.5 py-1 font-bold text-slate-200 hover:border-neonGreen hover:text-neonGreen">Cross-Chain Swap</button>
+          <button type="button" onclick="openPhoneDrawer()" class="rounded-lg border border-borderSubtle bg-card px-2.5 py-1 font-bold text-slate-200 hover:border-neonCyan hover:text-neonCyan">Z-Crypt Menu</button>
+          <button type="button" onclick="openPhoneSheet('kyc')" class="rounded-lg border border-borderSubtle bg-card px-2.5 py-1 font-bold text-slate-200 hover:border-neonCyan hover:text-neonCyan">NIN KYC</button>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="flex items-center gap-2.5 rounded-2xl border border-borderSubtle bg-card/85 px-3.5 py-3">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neonGreen/10 text-neonGreen">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-white">NIN &amp; Biometric KYC</p>
+              <p class="text-[11px] text-slate-400">4-Pose Live Liveness</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 rounded-2xl border border-borderSubtle bg-card/85 px-3.5 py-3">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neonCyan/10 text-neonCyan">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-white">15s Locked Quotes</p>
+              <p class="text-[11px] text-slate-400">Quidax Liquidity Rails</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 rounded-2xl border border-borderSubtle bg-card/85 px-3.5 py-3">
+            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neonGreen/10 text-neonGreen">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-extrabold text-white">Passkey Self-Custody</p>
+              <p class="text-[11px] text-slate-400">Hardware Biometric Keys</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Exact Z-Crypt Mobile App Interface Showcase -->
+      <div class="flex flex-col items-center lg:col-span-5">
+        <div class="mb-3 flex items-center gap-2 text-xs font-bold text-slate-400">
+          <span class="rounded-md border border-neonCyan/30 bg-neonCyan/10 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-neonCyan">
+            Live App UI
+          </span>
+          <span>Tap Wallet, Markets, Swap, Account or ≡ Menu</span>
+        </div>
+
+        <!-- Realistic iPhone Frame -->
+        <div class="phone-frame relative w-full max-w-[392px] rounded-[46px] p-3">
+          <!-- Top Dynamic Island -->
+          <div class="mx-auto mb-1.5 flex h-6 w-28 items-center justify-between rounded-full bg-black px-3">
+            <span class="h-2 w-2 rounded-full bg-[#102436]"></span>
+            <span class="h-1.5 w-10 rounded-full bg-[#131D29]"></span>
+          </div>
+
+          <!-- App Screen Container -->
+          <div class="relative flex h-[690px] flex-col overflow-hidden rounded-[36px] border border-borderSubtle bg-obsidian">
+
+            <!-- SLIDE-OUT Z-CRYPT MENU DRAWER (Matches Screenshot 1) -->
+            <div
+              id="phoneMenuOverlay"
+              onclick="closePhoneDrawer()"
+              class="absolute inset-0 z-30 hidden bg-black/65 backdrop-blur-[1px] transition-opacity"
+            ></div>
+            <aside
+              id="phoneMenuDrawer"
+              aria-label="Z-Crypt Menu"
+              class="absolute top-0 bottom-0 left-0 z-40 flex w-[82%] -translate-x-full flex-col border-r border-borderSubtle bg-[#0B1119] transition-transform duration-300 ease-out"
+            >
+              <!-- Drawer Header -->
+              <div class="flex items-center justify-between border-b border-borderSubtle/80 px-4 pt-9 pb-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="zcrypt-emblem relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-neonCyan/40">
+                    <img
+                      src="./logo.png"
+                      alt="Z-Crypt Icon"
+                      class="h-full w-full object-cover"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                    />
+                    <svg style="display:none" class="h-7 w-7" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                      <path d="M101 43A45 45 0 1 0 101 85L84 75A25 25 0 1 1 84 53Z" fill="#00D2FF" stroke="#05080D" stroke-width="3.5" stroke-linejoin="round" />
+                      <polygon points="64,19 92,28 84,53 64,39" fill="#68F3FF" />
+                      <polygon points="36,100 19,64 39,64 44,81" fill="#0095D9" />
+                      <path d="M40 36H88L54 79H88V93H40L74 50H40Z" fill="#00E676" stroke="#05080D" stroke-width="6.5" stroke-linejoin="round" />
+                      <polygon points="40,36 88,36 74,50 40,50" fill="#52FFA8" />
+                      <polygon points="54,79 88,79 88,93 40,93" fill="#00B862" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-black tracking-wide text-white">Z-CRYPT</p>
+                    <p class="text-[10px] font-medium text-slate-400">Z-Crypt Menu</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="closePhoneDrawer()"
+                  aria-label="Close Z-Crypt Menu"
+                  class="flex h-7 w-7 items-center justify-center rounded-lg text-slate-400 hover:bg-cardElevated hover:text-white"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <!-- Drawer Menu Items (Exact match to Screenshot 1) -->
+              <div class="no-scrollbar flex-1 divide-y divide-borderSubtle/70 overflow-y-auto px-3.5 py-1 text-xs">
+                <button type="button" onclick="handleDrawerAction('profile')" class="flex w-full items-center justify-between py-3.5 text-left font-bold text-white hover:text-neonGreen">
+                  <span class="flex items-center gap-3">
+                    <span class="text-neonCyan">👤</span> Profile
+                  </span>
+                  <span class="text-slate-500">›</span>
+                </button>
+                <button type="button" onclick="handleDrawerAction('kyc')" class="flex w-full items-center justify-between py-3.5 text-left font-bold text-white hover:text-neonGreen">
+                  <span class="flex items-center gap-3">
+                    <span class="text-neonGreen">🛡</span> KYC (NIN Verification)
+                  </span>
+                  <span class="text-slate-500">›</span>
+                </button>
+                <button type="button" onclick="handleDrawerAction('history')" class="flex w-full items-center justify-between py-3.5 text-left font-bold text-white hover:text-neonGreen">
+                  <span class="flex items-center gap-3">
+                    <span class="text-neonCyan">🕒</span> Transaction History
+                  </span>
+                  <span class="text-slate-500">›</span>
+                </button>
+                <button type="button" onclick="handleDrawerAction('assets')" class="flex w-full items-center justify-between py-3.5 text-left font-bold text-white hover:text-neonGreen">
+                  <span class="flex items-center gap-3">
+                    <span class="text-neonCyan">◈</span> <span id="drawerAssetsCount">Assets (7)</span>
+                  </span>
+                  <span class="text-slate-500">›</span>
+                </button>
+                <button type="button" onclick="handleDrawerAction('invite')" class="flex w-full items-center justify-between py-3.5 text-left font-bold text-white hover:text-neonGreen">
+                  <span class="flex items-center gap-3">
+                    <span class="text-neonGreen">👥</span> Invite Friends
+                  </span>
+                  <span class="text-slate-500">›</span>
+                </button>
+                <button type="button" onclick="handleDrawerAction('support')" class="flex w-full items-center justify-between py-3.5 text-left font-bold text-white hover:text-neonGreen">
+                  <span class="flex items-center gap-3">
+                    <span class="text-neonCyan">🎧</span> Customer Support
+                  </span>
+                  <span class="text-slate-500">›</span>
+                </button>
+                <button type="button" onclick="handleDrawerAction('notifications')" class="flex w-full items-center justify-between py-3.5 text-left font-bold text-white hover:text-neonGreen">
+                  <span class="flex items-center gap-3">
+                    <span class="text-neonGreen">🔔</span> System Notifications (1)
+                  </span>
+                  <span class="text-slate-500">›</span>
+                </button>
+                <button type="button" onclick="handleDrawerAction('help')" class="flex w-full items-center justify-between py-3.5 text-left font-bold text-white hover:text-neonGreen">
+                  <span class="flex items-center gap-3">
+                    <span class="text-neonCyan">❓</span> Help Center
+                  </span>
+                  <span class="text-slate-500">›</span>
+                </button>
+                <button type="button" onclick="handleDrawerAction('feedback')" class="flex w-full items-center justify-between py-3.5 text-left font-bold text-white hover:text-neonGreen">
+                  <span class="flex items-center gap-3">
+                    <span class="text-neonGreen">💬</span> User Feedback
+                  </span>
+                  <span class="text-slate-500">›</span>
+                </button>
+              </div>
+            </aside>
+
+            <!-- iOS Status Bar -->
+            <div class="flex items-center justify-between px-5 pt-2.5 pb-1.5 text-[11px] font-bold text-white">
+              <span class="tabular-nums">19:08</span>
+              <div class="flex items-center gap-1.5 text-[10px]">
+                <span>•••</span>
+                <span>WiFi</span>
+                <span class="inline-flex items-center rounded bg-neonGreen px-1 text-[9px] font-black text-darkOnNeon">⚡</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Tab Content Area -->
+            <div class="no-scrollbar flex-1 overflow-y-auto px-4 pb-4">
+
+              <!-- ============================================================ -->
+              <!-- TAB 1: WALLET VIEW (Matches Screenshot 4)                    -->
+              <!-- ============================================================ -->
+              <div id="phone-view-wallet" class="space-y-3.5 pt-1">
+                <!-- App Top Header: Z-CRYPT Logo + Hamburger Menu with '1' badge -->
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <div class="zcrypt-emblem relative flex h-7 w-7 items-center justify-center overflow-hidden rounded-lg border border-neonCyan/40">
+                      <img
+                        src="./logo.png"
+                        alt="Z-Crypt App Icon"
+                        class="h-full w-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                      />
+                      <svg style="display:none" class="h-5 w-5" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                        <path d="M101 43A45 45 0 1 0 101 85L84 75A25 25 0 1 1 84 53Z" fill="#00D2FF" stroke="#05080D" stroke-width="3.5" stroke-linejoin="round" />
+                        <polygon points="64,19 92,28 84,53 64,39" fill="#68F3FF" />
+                        <polygon points="36,100 19,64 39,64 44,81" fill="#0095D9" />
+                        <path d="M40 36H88L54 79H88V93H40L74 50H40Z" fill="#00E676" stroke="#05080D" stroke-width="6.5" stroke-linejoin="round" />
+                        <polygon points="40,36 88,36 74,50 40,50" fill="#52FFA8" />
+                        <polygon points="54,79 88,79 88,93 40,93" fill="#00B862" />
+                      </svg>
+                    </div>
+                    <span class="text-sm font-black tracking-wider text-white">Z-CRYPT</span>
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <button
+                      id="toggleDemoBalanceBtn"
+                      type="button"
+                      onclick="toggleDemoBalance()"
+                      class="rounded-lg border border-borderSubtle bg-cardElevated px-2 py-1 text-[10px] font-bold text-neonCyan transition hover:border-neonCyan"
+                    >
+                      Demo: $0.00
+                    </button>
+                    <button
+                      type="button"
+                      onclick="openPhoneDrawer()"
+                      aria-label="Open Z-Crypt Menu"
+                      class="relative flex h-9 w-9 items-center justify-center rounded-xl border border-borderSubtle bg-card text-white transition hover:border-neonGreen"
+                    >
+                      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+                      </svg>
+                      <span class="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-neonGreen text-[9px] font-black text-darkOnNeon">
+                        1
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- PORTFOLIO CARD (Matches Screenshot 4) -->
+                <div class="rounded-2xl border border-borderSubtle bg-card p-4">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">PORTFOLIO</span>
+                    <button
+                      type="button"
+                      onclick="showToast('Portfolio Synced', 'Live Quidax & multi-chain balances refreshed.')"
+                      aria-label="Refresh Portfolio"
+                      class="text-neonCyan transition hover:rotate-180"
+                    >
+                      ↻
+                    </button>
+                  </div>
+
+                  <p id="walletUsdDisplay" class="tabular-nums mt-1 text-3xl font-black tracking-tight text-white">
+                    $0.00
+                  </p>
+                  <p id="walletNgnSubDisplay" class="tabular-nums mt-0.5 text-[11px] font-semibold text-slate-400">
+                    ≈ ₦0.00 NGN
+                  </p>
+
+                  <!-- Row 1: 2 Large Action Buttons (+ Buy Crypto & Sell Crypto) -->
+                  <div class="mt-4 grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onclick="openPhoneSheet('ramp', 'buy')"
+                      class="flex items-center justify-center gap-1.5 rounded-xl bg-neonGreen py-2.5 text-xs font-black text-darkOnNeon shadow-md shadow-neonGreen/15 transition hover:brightness-110"
+                    >
+                      <span class="inline-flex h-4 w-4 items-center justify-center rounded-full border border-darkOnNeon text-[10px] font-black">+</span>
+                      Buy Crypto
+                    </button>
+                    <button
+                      type="button"
+                      onclick="openPhoneSheet('ramp', 'sell')"
+                      class="flex items-center justify-center gap-1.5 rounded-xl border border-neonCyan/70 bg-obsidian/70 py-2.5 text-xs font-extrabold text-neonCyan transition hover:bg-neonCyan/10"
+                    >
+                      <span>🏛</span>
+                      Sell Crypto
+                    </button>
+                  </div>
+
+                  <!-- Row 2: 3 Secondary Pill Buttons (Receive, Send, Swap) -->
+                  <div class="mt-2.5 grid grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      onclick="showToast('Deposit Address Ready', 'Multi-chain & Quidax deposit address copied to clipboard.')"
+                      class="flex items-center justify-center gap-1 rounded-xl border border-borderSubtle bg-cardElevated py-2 text-[11px] font-bold text-white transition hover:border-neonGreen/60"
+                    >
+                      <span class="text-neonGreen">↙</span> Receive
+                    </button>
+                    <button
+                      type="button"
+                      onclick="showToast('External Send', 'Enter destination wallet or ENS/SNS address to send.')"
+                      class="flex items-center justify-center gap-1 rounded-xl border border-borderSubtle bg-cardElevated py-2 text-[11px] font-bold text-white transition hover:border-neonGreen/60"
+                    >
+                      <span class="text-neonGreen">↗</span> Send
+                    </button>
+                    <button
+                      type="button"
+                      onclick="switchPhoneTab('swap')"
+                      class="flex items-center justify-center gap-1 rounded-xl border border-borderSubtle bg-cardElevated py-2 text-[11px] font-bold text-white transition hover:border-neonCyan/60"
+                    >
+                      <span class="text-neonCyan">⇄</span> Swap
+                    </button>
+                  </div>
+                </div>
+
+                <!-- ONE-TIME NIN VERIFICATION CALLOUT BANNER (Matches Screenshot 4) -->
+                <button
+                  type="button"
+                  onclick="openPhoneSheet('kyc')"
+                  class="w-full rounded-2xl border border-neonCyan/70 bg-gradient-to-r from-[#091B24] to-[#0B1722] p-3.5 text-left transition hover:border-neonGreen"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="flex items-center gap-2 text-xs font-extrabold text-white">
+                      <span class="text-neonGreen">🛡</span> One-Time NIN Verification
+                    </span>
+                    <span class="text-xs font-bold text-slate-400">↗</span>
+                  </div>
+                  <p class="mt-1.5 text-[11px] leading-relaxed text-slate-300">
+                    Verify your 11-digit NIN + live selfie once to unlock full access and NGN bank payouts.
+                  </p>
+                </button>
+
+                <!-- MULTI-CHAIN BALANCES LIST (Matches Screenshot 4) -->
+                <div>
+                  <div class="mb-2 flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                    <span>▣</span>
+                    <span>MULTI-CHAIN BALANCES (TAP AN ASSET)</span>
+                  </div>
+                  <div id="phoneWalletAssets" class="space-y-2"></div>
+                </div>
+              </div>
+
+              <!-- ============================================================ -->
+              <!-- TAB 2: LIVE MARKETS VIEW (Matches Screenshot 3)              -->
+              <!-- ============================================================ -->
+              <div id="phone-view-markets" class="hidden space-y-3 pt-1">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <h3 class="text-lg font-black text-white">Live Markets</h3>
+                    <div class="mt-1 inline-flex items-center gap-1.5">
+                      <span class="flex h-4 w-4 items-center justify-center rounded-full bg-neonGreen/20 text-[9px] font-black text-neonGreen">₦</span>
+                      <span class="tabular-nums text-[10px] font-extrabold tracking-wide text-neonCyan">
+                        $1 = ₦1,364 • LIVE 7D CHARTS
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="showToast('Markets Refreshed', 'Live 7D charts and NGN FX rates updated.')"
+                    aria-label="Refresh Markets"
+                    class="flex h-8 w-8 items-center justify-center rounded-xl border border-borderSubtle bg-card text-neonCyan hover:border-neonCyan"
+                  >
+                    ↻
+                  </button>
+                </div>
+
+                <!-- Market Token Cards with 7D Sparklines -->
+                <div id="phoneMarketsList" class="space-y-2"></div>
+              </div>
+
+              <!-- ============================================================ -->
+              <!-- TAB 3: CROSS-CHAIN SWAP VIEW (Matches Screenshot 2)          -->
+              <!-- ============================================================ -->
+              <div id="phone-view-swap" class="hidden space-y-3 pt-1">
+                <div>
+                  <h3 class="text-lg font-black text-white">Cross-Chain Swap</h3>
+                  <p class="text-[11px] text-slate-400">Instant Quidax routing across supported networks</p>
+                </div>
+
+                <!-- FROM TOKEN CARD -->
+                <div class="rounded-2xl border border-borderSubtle bg-card p-3.5">
+                  <p class="mb-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">FROM TOKEN</p>
+                  <div id="swapFromChips" class="flex flex-wrap gap-1.5"></div>
+
+                  <p class="mt-3.5 mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                    AMOUNT (<span id="swapFromLabel">SOL</span>)
+                  </p>
+                  <input
+                    id="swapAmountInput"
+                    type="number"
+                    step="any"
+                    min="0"
+                    value="1"
+                    oninput="recalculatePhoneSwap()"
+                    class="tabular-nums w-full rounded-xl border border-borderSubtle bg-cardElevated px-3.5 py-2.5 text-lg font-black text-white outline-none focus:border-neonGreen"
+                  />
+                </div>
+
+                <!-- TO TOKEN CARD -->
+                <div class="rounded-2xl border border-borderSubtle bg-card p-3.5">
+                  <div class="mb-2 flex items-center justify-between">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">TO TOKEN</span>
+                    <button
+                      type="button"
+                      onclick="resetSwapQuoteTimer()"
+                      class="tabular-nums inline-flex items-center gap-1 rounded-full border border-neonCyan bg-[#071F29] px-2.5 py-0.5 text-[10px] font-extrabold text-neonCyan"
+                    >
+                      ⏱ Quote lock: <span id="swapCountdown">15</span>s
+                    </button>
+                  </div>
+
+                  <div id="swapToChips" class="flex flex-wrap gap-1.5"></div>
+
+                  <div class="mt-3 flex items-center gap-2.5 rounded-xl border border-borderSubtle bg-cardElevated p-3">
+                    <span id="swapOutputCoinIcon" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#26A17B] text-xs font-black text-white">
+                      ₮
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <p class="text-[10px] font-bold text-slate-400">
+                        Estimated Receive (<span id="swapToName">Tether USD</span>)
+                      </p>
+                      <p id="swapEstimatedOut" class="tabular-nums mt-0.5 text-base font-black text-neonCyan">
+                        61.5834 USDT
+                      </p>
+                      <p id="swapFeeText" class="tabular-nums mt-0.5 text-[10px] text-slate-400">
+                        Swap Fee (0.8%): ~0.4966 USDT • Live quote
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 flex items-center gap-1.5 text-[10px] text-slate-400">
+                    <span class="text-neonGreen">🛡</span>
+                    <span>Quidax 15s locked swap quote • Self-custodial passkey signing</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="executePhoneSwap()"
+                  class="w-full rounded-2xl bg-neonGreen py-3 text-xs font-black text-darkOnNeon shadow-lg shadow-neonGreen/20 transition hover:brightness-110"
+                >
+                  ⇄ Swap <span id="swapBtnPair">SOL to USDT</span>
+                </button>
+              </div>
+
+              <!-- ============================================================ -->
+              <!-- TAB 4: ACCOUNT VIEW (Matches Bottom Tab 4)                   -->
+              <!-- ============================================================ -->
+              <div id="phone-view-account" class="hidden space-y-3 pt-1">
+                <div>
+                  <h3 class="text-lg font-black text-white">Account &amp; Security</h3>
+                  <p class="text-[11px] text-slate-400">Passkey Vault • KYC Status • Support</p>
+                </div>
+
+                <div class="rounded-2xl border border-borderSubtle bg-card p-3.5 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-white">Passkey Hardware Wallet</span>
+                    <span class="rounded-full bg-neonGreen/15 px-2 py-0.5 text-[10px] font-extrabold text-neonGreen">Active</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400">0x71C9...9A4E • Face ID / Biometric Signing</p>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="openPhoneSheet('kyc')"
+                  class="flex w-full items-center justify-between rounded-2xl border border-neonCyan/50 bg-card p-3.5 text-left transition hover:border-neonGreen"
+                >
+                  <div>
+                    <p class="text-xs font-extrabold text-white">One-Time NIN Verification</p>
+                    <p class="mt-0.5 text-[11px] text-slate-400">11-digit NIN + 4-pose live selfie liveness</p>
+                  </div>
+                  <span class="text-xs font-black text-neonCyan">Open ›</span>
+                </button>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onclick="openPhoneSheet('ramp', 'buy')"
+                    class="rounded-xl bg-neonGreen py-2.5 text-xs font-black text-darkOnNeon"
+                  >
+                    + Buy Crypto
+                  </button>
+                  <button
+                    type="button"
+                    onclick="openPhoneSheet('ramp', 'sell')"
+                    class="rounded-xl border border-neonCyan/70 bg-card py-2.5 text-xs font-extrabold text-neonCyan"
+                  >
+                    Sell to Bank
+                  </button>
+                </div>
+
+                <div class="rounded-2xl border border-borderSubtle bg-card p-3.5 text-[11px] text-slate-300 space-y-1">
+                  <p class="font-extrabold text-white">Customer Support &amp; Compliance</p>
+                  <p>Support: <a href="mailto:support@zcrypt.ng" class="font-bold text-neonGreen underline">support@zcrypt.ng</a></p>
+                  <p>Compliance: <a href="mailto:admin@zcrypt.ng" class="font-bold text-neonCyan underline">admin@zcrypt.ng</a></p>
+                </div>
+              </div>
+
+              <!-- ============================================================ -->
+              <!-- OVERLAY SHEET INSIDE PHONE: BUY/SELL RAMP OR NIN KYC         -->
+              <!-- ============================================================ -->
+              <div id="phone-sheet-ramp" class="hidden space-y-3 pt-1">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-base font-black text-white">Instant NGN Ramp</h3>
+                    <p class="text-[11px] text-slate-400">Paystack &amp; NUBAN Direct Settlement</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="closePhoneSheet()"
+                    class="rounded-lg border border-borderSubtle bg-card px-2.5 py-1 text-[11px] font-bold text-slate-300 hover:text-white"
+                  >
+                    ← Back
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5 rounded-xl border border-borderSubtle bg-card p-1">
+                  <button
+                    id="rampModeBuyBtn"
+                    type="button"
+                    onclick="setRampMode('buy')"
+                    class="rounded-lg bg-neonGreen py-1.5 text-xs font-black text-darkOnNeon transition"
+                  >
+                    Buy Crypto (NGN)
+                  </button>
+                  <button
+                    id="rampModeSellBtn"
+                    type="button"
+                    onclick="setRampMode('sell')"
+                    class="rounded-lg py-1.5 text-xs font-extrabold text-slate-400 transition"
+                  >
+                    Sell to Bank (₦)
+                  </button>
+                </div>
+
+                <div class="rounded-2xl border border-borderSubtle bg-card p-3 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <label id="rampInputLabel" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                      YOU SPEND (NGN)
+                    </label>
+                    <select
+                      id="rampAssetSelect"
+                      onchange="recalculatePhoneRamp()"
+                      class="rounded-lg border border-borderSubtle bg-cardElevated px-2 py-1 text-xs font-extrabold text-neonGreen outline-none"
+                    >
+                      <option value="USDC">USDC</option>
+                      <option value="USDT">USDT</option>
+                      <option value="SOL">SOL</option>
+                      <option value="BTC">BTC</option>
+                      <option value="ETH">ETH</option>
+                      <option value="BNB">BNB</option>
+                      <option value="TON">TON</option>
+                    </select>
+                  </div>
+
+                  <input
+                    id="rampAmountInput"
+                    type="number"
+                    step="any"
+                    min="0"
+                    value="50000"
+                    oninput="recalculatePhoneRamp()"
+                    class="tabular-nums w-full rounded-xl border border-borderSubtle bg-cardElevated px-3 py-2 text-lg font-black text-white outline-none focus:border-neonGreen"
+                  />
+
+                  <div id="rampBankField" class="hidden space-y-1.5 pt-1">
+                    <label class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                      DESTINATION NIGERIAN BANK
+                    </label>
+                    <select
+                      id="rampBankSelect"
+                      class="w-full rounded-xl border border-borderSubtle bg-cardElevated px-2.5 py-2 text-xs font-bold text-white outline-none"
+                    >
+                      <option>GTBank • 012****891 (Verified)</option>
+                      <option>Access Bank • 069****402 (Verified)</option>
+                      <option>Zenith Bank • 208****115 (Verified)</option>
+                      <option>Kuda Microfinance • 201****774 (Verified)</option>
+                      <option>OPay Digital • 810****330 (Verified)</option>
+                    </select>
+                  </div>
+
+                  <div class="rounded-xl border border-borderSubtle bg-cardElevated p-3 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-bold text-slate-400">Net You Receive</span>
+                      <span id="rampNetOutput" class="tabular-nums text-sm font-black text-neonGreen">
+                        30.4055 USDC
+                      </span>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] text-slate-400">
+                      <span id="rampFeeLabel">FX Spread (1.5%)</span>
+                      <span id="rampFeeValue" class="tabular-nums font-bold text-slate-200">₦738.92</span>
+                    </div>
+                    <div id="rampStampRow" class="hidden flex items-center justify-between text-[10px] text-slate-400">
+                      <span>Payout Fee + EMTL Stamp Duty</span>
+                      <span id="rampStampValue" class="tabular-nums font-bold text-slate-200">₦350.00</span>
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  id="rampSubmitBtn"
+                  type="button"
+                  onclick="executePhoneRamp()"
+                  class="w-full rounded-2xl bg-neonGreen py-3 text-xs font-black text-darkOnNeon shadow-lg shadow-neonGreen/20 transition hover:brightness-110"
+                >
+                  Generate Paystack Transfer Account
+                </button>
+              </div>
+
+              <div id="phone-sheet-kyc" class="hidden space-y-3 pt-1">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <h3 class="text-base font-black text-white">One-Time NIN Verification</h3>
+                    <p class="text-[11px] text-slate-400">11-digit NIN + live selfie liveness</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="closePhoneSheet()"
+                    class="rounded-lg border border-borderSubtle bg-card px-2.5 py-1 text-[11px] font-bold text-slate-300 hover:text-white"
+                  >
+                    ← Back
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-2 rounded-xl border border-neonGreen bg-[#07261A] px-3 py-2.5">
+                  <span class="text-sm text-neonGreen">🛡</span>
+                  <p class="text-[11px] font-extrabold text-neonGreen">
+                    Verified Profile • NGN Bank Payouts Unlocked
+                  </p>
+                </div>
+
+                <div class="rounded-2xl border border-borderSubtle bg-card p-3 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-black tracking-wider text-neonCyan">STEP 1 • 11-DIGIT NIN</span>
+                    <span class="text-[11px] font-bold text-neonGreen">✓ Verified</span>
+                  </div>
+                  <div class="rounded-xl border border-borderSubtle bg-cardElevated px-3 py-2 text-xs font-bold text-slate-200">
+                    NIN: *******4829 • VERIFIED HOLDER
+                  </div>
+                </div>
+
+                <div class="rounded-2xl border border-borderSubtle bg-card p-3 space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-black tracking-wider text-neonCyan">STEP 2 • 4-DIRECTION BIOMETRIC</span>
+                    <span class="text-[11px] font-bold text-neonGreen">✓ Live Match</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-1.5 text-center">
+                    <div class="rounded-lg border border-neonGreen bg-[#07261A] py-1.5 text-[10px] font-extrabold text-neonGreen">✓ Left</div>
+                    <div class="rounded-lg border border-neonGreen bg-[#07261A] py-1.5 text-[10px] font-extrabold text-neonGreen">✓ Right</div>
+                    <div class="rounded-lg border border-neonGreen bg-[#07261A] py-1.5 text-[10px] font-extrabold text-neonGreen">✓ Down</div>
+                    <div class="rounded-lg border border-neonGreen bg-[#07261A] py-1.5 text-[10px] font-extrabold text-neonGreen">✓ Up</div>
+                  </div>
+                  <p class="text-[10px] leading-relaxed text-slate-400">
+                    Selfie liveness synced with Z-Crypt compliance engine &amp; Quidax liquidity rails.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- BOTTOM MOBILE NAVIGATION BAR (Exact 4 Tabs: Wallet, Markets, Swap, Account) -->
+            <div class="grid grid-cols-4 border-t border-borderSubtle bg-[#080E15] px-2 py-2.5">
+              <button
+                type="button"
+                data-phone-tab="wallet"
+                onclick="switchPhoneTab('wallet')"
+                class="phone-tab-btn flex flex-col items-center gap-0.5 text-[10px] font-extrabold text-neonGreen"
+              >
+                <span class="text-sm">▣</span>
+                <span>Wallet</span>
+              </button>
+              <button
+                type="button"
+                data-phone-tab="markets"
+                onclick="switchPhoneTab('markets')"
+                class="phone-tab-btn flex flex-col items-center gap-0.5 text-[10px] font-extrabold text-slate-400"
+              >
+                <span class="text-sm">↗</span>
+                <span>Markets</span>
+              </button>
+              <button
+                type="button"
+                data-phone-tab="swap"
+                onclick="switchPhoneTab('swap')"
+                class="phone-tab-btn flex flex-col items-center gap-0.5 text-[10px] font-extrabold text-slate-400"
+              >
+                <span class="text-sm">⇄</span>
+                <span>Swap</span>
+              </button>
+              <button
+                type="button"
+                data-phone-tab="account"
+                onclick="switchPhoneTab('account')"
+                class="phone-tab-btn flex flex-col items-center gap-0.5 text-[10px] font-extrabold text-slate-400"
+              >
+                <span class="text-sm">👤</span>
+                <span>Account</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SUPPORTED NETWORKS & LIVE REFERENCE RATES STRIP -->
+  <section id="rates" class="border-b border-borderSubtle/70 bg-[#070D14] py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-black uppercase tracking-widest text-neonCyan">Multi-Chain Liquidity</p>
+          <h2 class="mt-1 font-display text-2xl font-extrabold text-white sm:text-3xl">
+            Supported Assets &amp; Reference Market Rates
+          </h2>
+        </div>
+
+        <!-- Currency Toggle (NGN / USD) -->
+        <div class="inline-flex self-start rounded-xl border border-borderSubtle bg-card p-1">
+          <button
+            id="rateCurrencyNgn"
+            type="button"
+            onclick="setRateCurrency('NGN')"
+            class="rounded-lg bg-neonGreen px-3.5 py-1.5 text-xs font-black text-darkOnNeon transition"
+          >
+            NGN (₦)
+          </button>
+          <button
+            id="rateCurrencyUsd"
+            type="button"
+            onclick="setRateCurrency('USD')"
+            class="rounded-lg px-3.5 py-1.5 text-xs font-extrabold text-slate-400 transition"
+          >
+            USD ($)
+          </button>
+        </div>
+      </div>
+
+      <div id="ratesGrid" class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </div>
+  </section>
+
+  <!-- 4. CORE FEATURES BENTO GRID -->
+  <section id="features" class="py-16 lg:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-black uppercase tracking-widest text-neonGreen">Why Z-Crypt</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold text-white sm:text-4xl">
+          Engineered for Speed, Self-Custody, and Nigerian Banking Rails.
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+          No P2P merchant delays or frozen screenshots. Z-Crypt pairs passkey-secured wallets with automated NGN settlement and transparent fee math.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12">
+        <!-- Bento 1 -->
+        <div class="glass-card rounded-3xl p-6 lg:col-span-7">
+          <span class="inline-flex rounded-xl border border-neonGreen/30 bg-neonGreen/10 px-3 py-1 text-xs font-extrabold text-neonGreen">
+            Instant NGN On/Off-Ramp
+          </span>
+          <h3 class="mt-4 font-display text-xl font-extrabold text-white sm:text-2xl">
+            Fund with Bank Transfer or Card. Cash Out to Any NUBAN Bank.
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Generate dedicated virtual transfer accounts or pay via card through Paystack checkout to receive crypto immediately. When selling, verify your Nigerian bank account name in real time and settle Naira directly to GTBank, Access, Zenith, UBA, Kuda, OPay, and more.
+          </p>
+          <div class="mt-5 grid grid-cols-3 gap-3 rounded-2xl border border-borderSubtle bg-obsidian/80 p-3.5 text-center">
+            <div>
+              <p class="tabular-nums text-lg font-black text-neonGreen">1.5%</p>
+              <p class="text-[11px] font-semibold text-slate-400">Buy FX Spread</p>
+            </div>
+            <div>
+              <p class="tabular-nums text-lg font-black text-neonCyan">1.2%</p>
+              <p class="text-[11px] font-semibold text-slate-400">Sell FX Spread</p>
+            </div>
+            <div>
+              <p class="tabular-nums text-lg font-black text-white">₦300</p>
+              <p class="text-[11px] font-semibold text-slate-400">Flat Bank Payout</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 2 -->
+        <div class="glass-card rounded-3xl p-6 lg:col-span-5">
+          <span class="inline-flex rounded-xl border border-neonCyan/30 bg-neonCyan/10 px-3 py-1 text-xs font-extrabold text-neonCyan">
+            15-Second Cross-Chain Swap
+          </span>
+          <h3 class="mt-4 font-display text-xl font-extrabold text-white sm:text-2xl">
+            Locked Quotes Without Slippage Surprises
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Swap seamlessly across Solana, Bitcoin, Ethereum, BNB Chain, and TON via Quidax liquidity routing. Every quote locks for 15 seconds with a clear <strong class="text-white">0.8%</strong> platform swap fee shown before you sign.
+          </p>
+          <div class="mt-5 flex items-center justify-between rounded-2xl border border-neonCyan/25 bg-[#071F29] px-4 py-3">
+            <span class="text-xs font-bold text-slate-200">Quote Lock Window</span>
+            <span class="tabular-nums text-sm font-black text-neonCyan">15.0s Guaranteed</span>
+          </div>
+        </div>
+
+        <!-- Bento 3 -->
+        <div class="glass-card rounded-3xl p-6 lg:col-span-5">
+          <span class="inline-flex rounded-xl border border-neonGreen/30 bg-neonGreen/10 px-3 py-1 text-xs font-extrabold text-neonGreen">
+            Passkey Self-Custody
+          </span>
+          <h3 class="mt-4 font-display text-xl font-extrabold text-white sm:text-2xl">
+            Hardware Biometrics, Zero Seed-Phrase Anxiety
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Authorize swaps and external withdrawals with your device's Face ID, fingerprint, or hardware passkey. Your keys stay under your control while your ledger syncs across sessions.
+          </p>
+        </div>
+
+        <!-- Bento 4 -->
+        <div class="glass-card rounded-3xl p-6 lg:col-span-7">
+          <span class="inline-flex rounded-xl border border-neonCyan/30 bg-neonCyan/10 px-3 py-1 text-xs font-extrabold text-neonCyan">
+            Transparent Fee Engine
+          </span>
+          <h3 class="mt-4 font-display text-xl font-extrabold text-white sm:text-2xl">
+            Every Spread, Network Fee, and Stamp Duty Itemized Upfront
+          </h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+            Before you confirm any transaction, Z-Crypt breaks down exact FX rates, network withdrawal costs, and statutory Nigerian Electronic Money Transfer Levy (₦50 stamp duty on qualifying NGN transfers ≥ ₦10,000)—so what you see is what settles.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. COMPLIANCE, SECURITY & EARLY ACCESS WAITLIST SECTION -->
+  <section id="security" class="border-t border-borderSubtle/70 bg-[#070D14] py-16 lg:py-24">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <!-- Compliance & Security Column -->
+      <div class="space-y-5 lg:col-span-6">
+        <p class="text-xs font-black uppercase tracking-widest text-neonCyan">Compliance &amp; Trust</p>
+        <h2 class="font-display text-3xl font-extrabold text-white">
+          Verified Identity &amp; Regulatory Alignment for Nigeria.
+        </h2>
+        <p class="text-sm leading-relaxed text-slate-300">
+          Z-Crypt enforces mandatory 11-digit National Identification Number (NIN) verification paired with a 4-direction live biometric selfie check (Left, Right, Down, Up) before enabling NGN fiat on/off-ramp limits.
+        </p>
+
+        <div class="rounded-2xl border border-borderSubtle bg-card p-5 space-y-3">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 text-neonGreen">✓</span>
+            <div>
+              <h4 class="text-sm font-extrabold text-white">AML / CFT &amp; Travel Rule Readiness</h4>
+              <p class="text-xs leading-relaxed text-slate-400">
+                Automated NUBAN bank account name matching and NIN verification help prevent third-party fraud and unauthorized fiat transfers.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 text-neonCyan">✓</span>
+            <div>
+              <h4 class="text-sm font-extrabold text-white">CBN &amp; SEC Nigeria Digital Asset Notice</h4>
+              <p class="text-xs leading-relaxed text-slate-400">
+                Z-Crypt operates non-custodial wallet software alongside licensed payment and liquidity infrastructure partners. Digital assets carry market volatility; Z-Crypt does not provide investment or financial advice.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 text-neonGreen">✓</span>
+            <div>
+              <h4 class="text-sm font-extrabold text-white">Direct Support &amp; Compliance Desks</h4>
+              <p class="text-xs text-slate-400">
+                Reach customer support at
+                <a href="mailto:support@zcrypt.ng" class="font-bold text-neonGreen underline">support@zcrypt.ng</a>
+                or our administrative &amp; compliance desk at
+                <a href="mailto:admin@zcrypt.ng" class="font-bold text-neonCyan underline">admin@zcrypt.ng</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Early Access Waitlist Form Column -->
+      <div id="waitlist" class="lg:col-span-6">
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex items-center gap-3">
+            <div class="zcrypt-emblem relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-neonCyan/40">
+              <img
+                src="./logo.png"
+                alt="Z-Crypt Mobile App Icon"
+                class="h-full w-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <svg style="display:none" class="h-9 w-9" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                <path d="M101 43A45 45 0 1 0 101 85L84 75A25 25 0 1 1 84 53Z" fill="#00D2FF" stroke="#05080D" stroke-width="3.5" stroke-linejoin="round" />
+                <polygon points="64,19 92,28 84,53 64,39" fill="#68F3FF" />
+                <polygon points="36,100 19,64 39,64 44,81" fill="#0095D9" />
+                <path d="M40 36H88L54 79H88V93H40L74 50H40Z" fill="#00E676" stroke="#05080D" stroke-width="6.5" stroke-linejoin="round" />
+                <polygon points="40,36 88,36 74,50 40,50" fill="#52FFA8" />
+                <polygon points="54,79 88,79 88,93 40,93" fill="#00B862" />
+              </svg>
+            </div>
+            <div>
+              <span class="inline-flex rounded-full border border-neonGreen/30 bg-neonGreen/10 px-3 py-0.5 text-[11px] font-extrabold text-neonGreen">
+                Public Beta &amp; Mobile App Access
+              </span>
+              <p class="mt-1 text-xs font-bold text-slate-400">iOS TestFlight &amp; Android Official Release</p>
+            </div>
+          </div>
+          <h3 class="mt-4 font-display text-2xl font-extrabold text-white sm:text-3xl">
+            Get Early Access to Z-Crypt
+          </h3>
+          <p class="mt-2 text-sm text-slate-300">
+            Join the priority rollout list for iOS TestFlight and Android APK / Play Store builds on <strong class="text-white">zcrypt.ng</strong>.
+          </p>
+
+          <form id="waitlistForm" onsubmit="handleWaitlistSubmit(event)" class="mt-6 space-y-4">
+            <div>
+              <label for="waitlistEmail" class="block text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                Email Address *
+              </label>
+              <input
+                id="waitlistEmail"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-cardElevated px-4 py-3 text-sm font-semibold text-white placeholder-slate-500 outline-none focus:border-neonGreen"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="waitlistPhone" class="block text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                  Phone / WhatsApp (Optional)
+                </label>
+                <input
+                  id="waitlistPhone"
+                  type="tel"
+                  placeholder="+234 800 000 0000"
+                  class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-cardElevated px-4 py-3 text-sm font-semibold text-white placeholder-slate-500 outline-none focus:border-neonGreen"
+                />
+              </div>
+
+              <div>
+                <label for="waitlistPlatform" class="block text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                  Preferred Device
+                </label>
+                <select
+                  id="waitlistPlatform"
+                  class="mt-1.5 w-full rounded-xl border border-borderSubtle bg-cardElevated px-4 py-3 text-sm font-semibold text-white outline-none focus:border-neonGreen"
+                >
+                  <option value="iOS (iPhone)">iOS (iPhone)</option>
+                  <option value="Android">Android</option>
+                  <option value="Both iOS & Android">Both iOS &amp; Android</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full rounded-2xl bg-neonGreen py-3.5 text-sm font-black text-darkOnNeon shadow-xl shadow-neonGreen/20 transition hover:brightness-110"
+            >
+              Request Early Access Invite
+            </button>
+          </form>
+
+          <!-- Confirmation State -->
+          <div
+            id="waitlistSuccess"
+            class="mt-6 hidden rounded-2xl border border-neonGreen/50 bg-[#07291E] p-4 text-sm"
+          >
+            <p class="font-extrabold text-neonGreen">You're on the Z-Crypt priority list!</p>
+            <p id="waitlistSuccessMsg" class="mt-1 text-xs leading-relaxed text-slate-200"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ ACCORDION SECTION -->
+  <section id="faq" class="py-16 lg:py-20">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <p class="text-xs font-black uppercase tracking-widest text-neonGreen">FAQ</p>
+        <h2 class="mt-2 font-display text-3xl font-extrabold text-white">
+          Frequently Asked Questions
+        </h2>
+      </div>
+
+      <div id="faqList" class="mt-8 space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- 6B. INTERACTIVE LEGAL & COMPLIANCE CENTER (PRIVACY POLICY, TERMS, AML/KYC DISCLOSURE) -->
+  <section id="legal" class="border-t border-borderSubtle/70 bg-[#070D14] py-16 lg:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-xs font-black uppercase tracking-widest text-neonCyan">Legal &amp; Governance</p>
+          <h2 class="mt-1 font-display text-3xl font-extrabold text-white">
+            Legal &amp; Regulatory Disclosures
+          </h2>
+          <p class="mt-2 max-w-2xl text-xs leading-relaxed text-slate-400 sm:text-sm">
+            Clear policies governing self-custody, Nigeria Data Protection Act (NDPA 2023) privacy rights, transparent fees, and AML/KYC compliance on <strong class="text-slate-200">zcrypt.ng</strong>.
+          </p>
+        </div>
+        <span class="self-start rounded-full border border-borderSubtle bg-card px-3 py-1 text-[11px] font-bold text-slate-400 sm:self-end">
+          Effective: December 2026
+        </span>
+      </div>
+
+      <!-- Legal Section Tabs -->
+      <div
+        role="tablist"
+        aria-label="Legal and Compliance Documents"
+        class="mt-7 grid grid-cols-1 gap-2 rounded-2xl border border-borderSubtle bg-card p-1.5 sm:grid-cols-3"
+      >
+        <button
+          id="legal-tab-privacy"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          onclick="switchLegalTab('privacy')"
+          class="legal-tab-btn rounded-xl bg-neonGreen px-4 py-3 text-xs font-black text-darkOnNeon shadow-md transition sm:text-sm"
+        >
+          Privacy Policy (NDPA)
+        </button>
+        <button
+          id="legal-tab-terms"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          onclick="switchLegalTab('terms')"
+          class="legal-tab-btn rounded-xl px-4 py-3 text-xs font-extrabold text-slate-300 transition hover:text-white sm:text-sm"
+        >
+          Terms of Service
+        </button>
+        <button
+          id="legal-tab-aml"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          onclick="switchLegalTab('aml')"
+          class="legal-tab-btn rounded-xl px-4 py-3 text-xs font-extrabold text-slate-300 transition hover:text-white sm:text-sm"
+        >
+          AML/KYC &amp; Risk Disclosure
+        </button>
+      </div>
+
+      <!-- Tab Panel 1: Privacy Policy -->
+      <article
+        id="legal-panel-privacy"
+        role="tabpanel"
+        class="glass-card mt-5 rounded-3xl p-6 sm:p-8 space-y-5 text-xs leading-relaxed text-slate-300 sm:text-sm"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-4">
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-white">Z-Crypt Privacy Policy</h3>
+            <p class="mt-0.5 text-xs text-neonCyan">Compliant with the Nigeria Data Protection Act (NDPA) 2023</p>
+          </div>
+          <span class="rounded-lg border border-neonGreen/30 bg-neonGreen/10 px-2.5 py-1 text-[11px] font-extrabold text-neonGreen">
+            Data Minimization First
+          </span>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-sm font-extrabold text-white">1. Passkey Self-Custody &amp; Zero Private-Key Collection</h4>
+            <p class="mt-1">
+              Z-Crypt (<strong class="text-white">zcrypt.ng</strong>) is designed around non-custodial passkey architecture. Your cryptographic signing credentials remain secured within your device's hardware enclave (Face ID, Touch ID, or device passkey). Z-Crypt never accesses, stores, or transmits your private keys or recovery secrets.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-extrabold text-white">2. Information We Collect &amp; Data Minimization</h4>
+            <p class="mt-1">
+              When you use NGN fiat on/off-ramps or join our early-access beta, we collect only the minimum information required to fulfill your request and satisfy Nigerian financial regulations:
+            </p>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-slate-300">
+              <li><strong class="text-white">Identity &amp; Liveness Verification:</strong> Your 11-digit National Identification Number (NIN), legal full name, NIN document confirmation, and 4-direction biometric liveness check results (Left, Right, Down, Up).</li>
+              <li><strong class="text-white">Settlement &amp; Ledger Records:</strong> Public wallet addresses, Nigerian NUBAN bank account number, bank code, verified account name, and transaction reference hashes.</li>
+              <li><strong class="text-white">Contact &amp; Support Data:</strong> Email address or phone number submitted via the waitlist or customer support requests.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-extrabold text-white">3. Infrastructure &amp; Regulated Payment Processors</h4>
+            <p class="mt-1">
+              To process NGN bank transfers, card checkouts, NUBAN account resolution, and multi-chain liquidity routing, Z-Crypt shares strictly necessary transaction payloads with regulated infrastructure partners including <strong class="text-white">Paystack</strong> and <strong class="text-white">Quidax</strong> over encrypted TLS channels. We never sell or rent personal data to third-party advertisers.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-extrabold text-white">4. Your NDPA Data Subject Rights &amp; Data Protection Contact</h4>
+            <p class="mt-1">
+              Under the Nigeria Data Protection Act (NDPA) 2023, you have the right to request access to, correction of, or deletion of your personal records (subject to statutory AML/CFT retention rules). To exercise your privacy rights or contact our support &amp; privacy team, email
+              <a href="mailto:support@zcrypt.ng?subject=NDPA%20Privacy%20Inquiry" class="font-bold text-neonGreen underline">support@zcrypt.ng</a>
+              (or <a href="mailto:admin@zcrypt.ng?subject=NDPA%20Governance%20Escalation" class="font-bold text-neonCyan underline">admin@zcrypt.ng</a> for administrative escalations).
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tab Panel 2: Terms of Service -->
+      <article
+        id="legal-panel-terms"
+        role="tabpanel"
+        class="glass-card mt-5 hidden rounded-3xl p-6 sm:p-8 space-y-5 text-xs leading-relaxed text-slate-300 sm:text-sm"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-4">
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-white">Terms of Service</h3>
+            <p class="mt-0.5 text-xs text-neonCyan">Governing Z-Crypt Web &amp; Mobile Applications (zcrypt.ng)</p>
+          </div>
+          <span class="rounded-lg border border-neonCyan/30 bg-neonCyan/10 px-2.5 py-1 text-[11px] font-extrabold text-neonCyan">
+            Nigerian Law
+          </span>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-sm font-extrabold text-white">1. Eligibility &amp; Non-Custodial Wallet Responsibility</h4>
+            <p class="mt-1">
+              By accessing Z-Crypt, you confirm that you are at least 18 years old and legally capable of entering into binding agreements under the laws of the Federal Republic of Nigeria. You are solely responsible for securing access to your mobile device, biometric passkeys, and verifying destination blockchain addresses and network compatibility before authorizing any on-chain transfer. Blockchain transactions are irreversible once broadcast.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-extrabold text-white">2. NGN On/Off-Ramp &amp; NUBAN Settlement Rules</h4>
+            <p class="mt-1">
+              NGN deposits via virtual bank transfer or card and off-ramp payouts to Nigerian bank accounts require a verified NIN profile. Bank payouts must be directed to a valid 10-digit NUBAN account whose resolved account name matches your verified identity. Settlement timelines depend on Nigerian interbank clearing (NIBSS) and payment gateway availability.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-extrabold text-white">3. 15-Second Swap Quote Locks</h4>
+            <p class="mt-1">
+              Cross-chain swap quotations generated through Z-Crypt are locked for <strong class="text-white">15 seconds</strong>. If a quote expires before you sign and submit the transaction, Z-Crypt automatically refreshes the market quote at current liquidity rates prior to execution.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-extrabold text-white">4. Transparent Fee Schedule</h4>
+            <p class="mt-1">
+              All applicable spreads and fees are displayed before you confirm any transaction:
+            </p>
+            <div class="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              <div class="rounded-xl border border-borderSubtle bg-obsidian/80 p-3">
+                <p class="text-xs font-extrabold text-neonGreen">NGN Buy &amp; Sell Spreads</p>
+                <p class="mt-1 text-xs text-slate-300">1.5% FX spread on NGN crypto purchases; 1.2% FX spread on NGN crypto sales.</p>
+              </div>
+              <div class="rounded-xl border border-borderSubtle bg-obsidian/80 p-3">
+                <p class="text-xs font-extrabold text-neonCyan">Swaps, Payouts &amp; Stamp Duty</p>
+                <p class="mt-1 text-xs text-slate-300">0.8% platform swap fee; ₦300 flat bank payout fee + statutory ₦50 EMTL stamp duty on NGN payouts ≥ ₦10,000.</p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-extrabold text-white">5. Governing Law &amp; Dispute Resolution</h4>
+            <p class="mt-1">
+              These Terms are governed by the laws of the Federal Republic of Nigeria. For billing, settlement, or account support, contact
+              <a href="mailto:support@zcrypt.ng?subject=Z-Crypt%20Support%20Request" class="font-bold text-neonGreen underline">support@zcrypt.ng</a>. For formal legal or administrative notices, contact
+              <a href="mailto:admin@zcrypt.ng?subject=Legal%20%26%20Admin%20Notice" class="font-bold text-neonCyan underline">admin@zcrypt.ng</a>.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Tab Panel 3: AML/KYC & Regulatory Disclosure -->
+      <article
+        id="legal-panel-aml"
+        role="tabpanel"
+        class="glass-card mt-5 hidden rounded-3xl p-6 sm:p-8 space-y-5 text-xs leading-relaxed text-slate-300 sm:text-sm"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-4">
+          <div>
+            <h3 class="font-display text-xl font-extrabold text-white">AML/KYC &amp; Regulatory Risk Disclosure</h3>
+            <p class="mt-0.5 text-xs text-neonCyan">Nigeria SEC / CBN Virtual Asset &amp; AML/CFT Alignment</p>
+          </div>
+          <span class="rounded-lg border border-neonGreen/30 bg-neonGreen/10 px-2.5 py-1 text-[11px] font-extrabold text-neonGreen">
+            Zero-Tolerance AML Policy
+          </span>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <h4 class="text-sm font-extrabold text-white">1. Mandatory Tiered KYC &amp; 4-Pose Biometric Liveness</h4>
+            <p class="mt-1">
+              In alignment with Nigerian Anti-Money Laundering and Combating the Financing of Terrorism (AML/CFT) standards, Z-Crypt enforces identity verification prior to enabling NGN fiat ramps. Users must submit a valid <strong class="text-white">11-digit NIN</strong>, supporting NIN documentation, and complete a real-time <strong class="text-white">4-direction head-pose biometric check</strong> (Left, Right, Down, Up) to prevent synthetic identity fraud and account takeovers.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-extrabold text-white">2. Transaction Monitoring, Travel Rule &amp; Sanctions Screening</h4>
+            <p class="mt-1">
+              Z-Crypt maintains automated transaction ledger audit trails, idempotent webhook reconciliation, and counterparty NUBAN name verification. We prohibit the use of Z-Crypt for money laundering, terrorist financing, fraud, ransomware, or transactions involving sanctioned individuals, wallets, or jurisdictions. Suspicious activity may result in temporary ramp suspension and statutory reporting to relevant Nigerian authorities.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-extrabold text-white">3. Regulatory Status &amp; Virtual Asset Risk Warning</h4>
+            <p class="mt-1">
+              Z-Crypt provides self-custodial wallet software and interfaces with licensed Nigerian payment processors and liquidity providers in accordance with applicable Securities and Exchange Commission (SEC Nigeria) and Central Bank of Nigeria (CBN) frameworks. Digital assets (including USDC, USDT, SOL, BTC, ETH, BNB, and TON) are subject to market volatility, network congestion, and smart-contract risks, and are not insured by the NDIC. Nothing on <strong class="text-white">zcrypt.ng</strong> constitutes financial, tax, or investment advice.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-extrabold text-white">4. Compliance &amp; Admin Escalations</h4>
+            <p class="mt-1">
+              To report suspicious activity or submit compliance and administrative inquiries, contact our Compliance &amp; Admin Desk directly at
+              <a href="mailto:admin@zcrypt.ng?subject=AML%2FCompliance%20Inquiry" class="font-bold text-neonCyan underline">admin@zcrypt.ng</a>, or reach user support at
+              <a href="mailto:support@zcrypt.ng?subject=Z-Crypt%20User%20Support" class="font-bold text-neonGreen underline">support@zcrypt.ng</a>.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="border-t border-borderSubtle bg-[#04080C] py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <div class="zcrypt-emblem relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-neonCyan/35">
+              <img
+                src="./logo.png"
+                alt="Z-Crypt Footer Emblem"
+                class="h-full w-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <svg style="display:none" class="h-7 w-7" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+                <path d="M101 43A45 45 0 1 0 101 85L84 75A25 25 0 1 1 84 53Z" fill="#00D2FF" stroke="#05080D" stroke-width="3.5" stroke-linejoin="round" />
+                <polygon points="64,19 92,28 84,53 64,39" fill="#68F3FF" />
+                <polygon points="36,100 19,64 39,64 44,81" fill="#0095D9" />
+                <path d="M40 36H88L54 79H88V93H40L74 50H40Z" fill="#00E676" stroke="#05080D" stroke-width="6.5" stroke-linejoin="round" />
+                <polygon points="40,36 88,36 74,50 40,50" fill="#52FFA8" />
+                <polygon points="54,79 88,79 88,93 40,93" fill="#00B862" />
+              </svg>
+            </div>
+            <span class="font-display text-xl font-extrabold text-white">Z-Crypt</span>
+            <span class="rounded-full border border-neonCyan/30 bg-neonCyan/10 px-2.5 py-0.5 text-xs font-bold text-neonCyan">
+              zcrypt.ng
+            </span>
+          </div>
+          <p class="mt-2 max-w-md text-xs leading-relaxed text-slate-400">
+            Self-custodial multi-chain crypto wallet and instant Nigerian Naira on/off-ramp platform.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-5 text-xs font-bold text-slate-300">
+          <a href="#features" class="hover:text-neonGreen">Features</a>
+          <a href="#interactive-app" class="hover:text-neonGreen">Interactive Demo</a>
+          <a href="#rates" class="hover:text-neonGreen">Rates &amp; Fees</a>
+          <a href="#legal" onclick="switchLegalTab('privacy')" class="hover:text-neonGreen">Privacy Policy</a>
+          <a href="#legal" onclick="switchLegalTab('terms')" class="hover:text-neonGreen">Terms of Service</a>
+          <a href="#legal" onclick="switchLegalTab('aml')" class="hover:text-neonGreen">AML/KYC Disclosure</a>
+          <a href="mailto:support@zcrypt.ng" class="text-neonGreen hover:underline">support@zcrypt.ng</a>
+          <a href="mailto:admin@zcrypt.ng" class="text-neonCyan hover:underline">admin@zcrypt.ng</a>
+        </div>
+      </div>
+
+      <div class="mt-8 border-t border-borderSubtle/70 pt-6 text-[11px] leading-relaxed text-slate-500">
+        © <span id="footerYear"></span> Z-Crypt Technologies (zcrypt.ng). All rights reserved. Cryptocurrency values fluctuate and involve risk. Always verify destination addresses and Nigerian bank details before confirming transactions.
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE APPLICATION LOGIC -->
+  <script>
+    const TOKENS = [
+      {
+        symbol: 'USDC',
+        name: 'USD Coin',
+        network: 'BNB / Base / SOL',
+        usd: 1.0,
+        change24h: '+0.02%',
+        balance: 850.0,
+        badgeColor: '#2775CA',
+        glyph: '$',
+        sparkline: '0,16 14,15 28,17 42,13 56,14 70,12 84,11 98,10',
+      },
+      {
+        symbol: 'USDT',
+        name: 'Tether USD',
+        network: 'BNB / Tron / SOL',
+        usd: 0.9998,
+        change24h: '+0.04%',
+        balance: 620.5,
+        badgeColor: '#26A17B',
+        glyph: '₮',
+        sparkline: '0,18 14,14 28,16 42,12 56,13 70,10 84,11 98,9',
+      },
+      {
+        symbol: 'BTC',
+        name: 'Bitcoin',
+        network: 'Bitcoin Native',
+        usd: 50894.0,
+        change24h: '+6.96%',
+        balance: 0.0025,
+        badgeColor: '#F7931A',
+        glyph: '₿',
+        sparkline: '0,6 14,12 28,18 42,20 56,14 70,15 84,13 98,12',
+      },
+      {
+        symbol: 'SOL',
+        name: 'Solana',
+        network: 'Solana',
+        usd: 62.08,
+        change24h: '+2.41%',
+        balance: 4.2,
+        badgeColor: '#14F195',
+        glyph: '≡',
+        sparkline: '0,8 14,14 28,19 42,17 56,13 70,15 84,12 98,11',
+      },
+      {
+        symbol: 'ETH',
+        name: 'Ethereum',
+        network: 'Ethereum / Base',
+        usd: 1511.24,
+        change24h: '+4.86%',
+        balance: 0.08,
+        badgeColor: '#627EEA',
+        glyph: '♦',
+        sparkline: '0,7 14,11 28,16 42,14 56,19 70,12 84,13 98,11',
+      },
+      {
+        symbol: 'BNB',
+        name: 'BNB',
+        network: 'BNB Smart Chain',
+        usd: 460.73,
+        change24h: '+2.91%',
+        balance: 0.15,
+        badgeColor: '#F3BA2F',
+        glyph: '❖',
+        sparkline: '0,6 14,10 28,15 42,18 56,16 70,14 84,13 98,12',
+      },
+      {
+        symbol: 'TON',
+        name: 'Toncoin',
+        network: 'TON Network',
+        usd: 0.7807,
+        change24h: '+1.32%',
+        balance: 12.0,
+        badgeColor: '#0098EA',
+        glyph: '▽',
+        sparkline: '0,9 14,13 28,18 42,15 56,12 70,13 84,11 98,10',
+      },
+    ];
+
+    const NGN_PER_USD_LIVE = 1364;
+    const NGN_PER_USD_BUY = 1620;
+    const NGN_PER_USD_SELL = 1595;
+
+    let showDemoBalance = false;
+    let activePhoneTab = 'wallet';
+    let swapFrom = 'SOL';
+    let swapTo = 'USDT';
+    let swapLockTimer = 15;
+    let rampMode = 'buy';
+    let rateCurrency = 'NGN';
+
+    function formatMoney(num, decimals = 2) {
+      return Number(num || 0).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+    }
+
+    function showToast(title, body) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastBody').textContent = body;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimeout);
+      window.__toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4200);
+    }
+
+    // Mobile nav drawer
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.add('hidden');
+      });
+    });
+
+    // Slide-out Z-Crypt Menu Drawer Controls
+    function openPhoneDrawer() {
+      document.getElementById('phoneMenuOverlay').classList.remove('hidden');
+      document.getElementById('phoneMenuDrawer').classList.remove('-translate-x-full');
+    }
+
+    function closePhoneDrawer() {
+      document.getElementById('phoneMenuOverlay').classList.add('hidden');
+      document.getElementById('phoneMenuDrawer').classList.add('-translate-x-full');
+    }
+
+    function handleDrawerAction(action) {
+      closePhoneDrawer();
+      if (action === 'kyc') {
+        openPhoneSheet('kyc');
+      } else if (action === 'assets' || action === 'history') {
+        switchPhoneTab('wallet');
+        showToast(
+          action === 'assets' ? 'Multi-Chain Assets' : 'Transaction History',
+          'Showing all 7 supported multi-chain assets and settled ledger records.'
+        );
+      } else if (action === 'profile') {
+        switchPhoneTab('account');
+      } else if (action === 'support') {
+        showToast('Customer Support', 'Direct support desk: support@zcrypt.ng');
+      } else if (action === 'notifications') {
+        showToast('System Notifications (1)', 'Welcome to Z-Crypt! Complete NIN verification to unlock NGN payouts.');
+      } else if (action === 'invite') {
+        showToast('Invite Friends', 'Referral link copied: https://zcrypt.ng/invite');
+      } else if (action === 'help' || action === 'feedback') {
+        showToast('Help & Feedback', 'Send questions or feedback anytime to support@zcrypt.ng');
+      }
+    }
+
+    // Phone Sheet Overlays (Ramp & KYC)
+    function openPhoneSheet(sheetName, subMode) {
+      ['wallet', 'markets', 'swap', 'account'].forEach((t) => {
+        const el = document.getElementById(`phone-view-${t}`);
+        if (el) el.classList.add('hidden');
+      });
+      document.getElementById('phone-sheet-ramp').classList.toggle('hidden', sheetName !== 'ramp');
+      document.getElementById('phone-sheet-kyc').classList.toggle('hidden', sheetName !== 'kyc');
+      if (sheetName === 'ramp' && subMode) {
+        setRampMode(subMode);
+      }
+    }
+
+    function closePhoneSheet() {
+      document.getElementById('phone-sheet-ramp').classList.add('hidden');
+      document.getElementById('phone-sheet-kyc').classList.add('hidden');
+      switchPhoneTab(activePhoneTab);
+    }
+
+    // Phone Bottom Tab Switcher (Wallet, Markets, Swap, Account)
+    function switchPhoneTab(tabName) {
+      activePhoneTab = tabName;
+      document.getElementById('phone-sheet-ramp').classList.add('hidden');
+      document.getElementById('phone-sheet-kyc').classList.add('hidden');
+
+      ['wallet', 'markets', 'swap', 'account'].forEach((t) => {
+        const view = document.getElementById(`phone-view-${t}`);
+        if (view) view.classList.toggle('hidden', t !== tabName);
+      });
+
+      document.querySelectorAll('.phone-tab-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-phone-tab') === tabName;
+        btn.classList.toggle('text-neonGreen', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+      });
+    }
+
+    // Wallet Tab Render & Demo Balance Toggle (starts at $0.00 like Screenshot 4)
+    function toggleDemoBalance() {
+      showDemoBalance = !showDemoBalance;
+      const btn = document.getElementById('toggleDemoBalanceBtn');
+      btn.textContent = showDemoBalance ? 'Demo: Funded' : 'Demo: $0.00';
+      btn.classList.toggle('border-neonGreen', showDemoBalance);
+      btn.classList.toggle('text-neonGreen', showDemoBalance);
+      renderWalletTab();
+    }
+
+    function renderWalletTab() {
+      const container = document.getElementById('phoneWalletAssets');
+      let totalUsd = 0;
+      let activeCount = 0;
+
+      container.innerHTML = TOKENS.map((t) => {
+        const bal = showDemoBalance ? t.balance : 0;
+        if (bal > 0) activeCount += 1;
+        const valUsd = bal * t.usd;
+        totalUsd += valUsd;
+        const formattedBal =
+          bal === 0 ? `0 ${t.symbol}` : `${bal.toFixed(t.symbol === 'BTC' ? 4 : 2)} ${t.symbol}`;
+
+        return `
+          <button
+            type="button"
+            onclick="selectTokenForSwap('${t.symbol}')"
+            class="flex w-full items-center justify-between rounded-2xl border border-borderSubtle bg-card px-3.5 py-2.5 text-left transition hover:border-neonGreen/50"
+          >
+            <div class="flex items-center gap-2.5">
+              <span
+                class="flex h-8 w-8 items-center justify-center rounded-full text-xs font-black text-white"
+                style="background-color: ${t.badgeColor};"
+              >
+                ${t.glyph}
+              </span>
+              <div>
+                <p class="text-xs font-extrabold text-white">
+                  ${t.symbol} <span class="font-medium text-slate-400">• ${t.name}</span>
+                </p>
+                <p class="text-[10px] text-slate-400">${t.network}</p>
+              </div>
+            </div>
+            <div class="text-right tabular-nums">
+              <p class="text-xs font-extrabold text-white">$${formatMoney(valUsd, 2)}</p>
+              <p class="text-[10px] text-slate-400">${formattedBal}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('walletUsdDisplay').textContent = `$${formatMoney(totalUsd, 2)}`;
+      document.getElementById('walletNgnSubDisplay').textContent = `≈ ₦${formatMoney(
+        totalUsd * NGN_PER_USD_LIVE,
+        2
+      )} NGN`;
+      const drawerCountEl = document.getElementById('drawerAssetsCount');
+      if (drawerCountEl) drawerCountEl.textContent = `Assets (${activeCount})`;
+    }
+
+    function renderMarketsTab() {
+      const container = document.getElementById('phoneMarketsList');
+      container.innerHTML = TOKENS.map((t) => {
+        const ngnPrice = t.usd * NGN_PER_USD_LIVE;
+        const usdFormatted =
+          t.usd >= 100
+            ? `$${formatMoney(t.usd, 2)}`
+            : `$${t.usd.toFixed(4)}`;
+        const ngnFormatted =
+          ngnPrice >= 1000
+            ? `₦${formatMoney(ngnPrice, 0)}`
+            : `₦${formatMoney(ngnPrice, 2)}`;
+
+        return `
+          <button
+            type="button"
+            onclick="selectTokenForSwap('${t.symbol}')"
+            class="flex w-full items-center justify-between gap-2 rounded-2xl border border-borderSubtle bg-card px-3 py-2.5 text-left transition hover:border-neonGreen/50"
+          >
+            <div class="flex min-w-0 items-center gap-2.5">
+              <span
+                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black text-white"
+                style="background-color: ${t.badgeColor};"
+              >
+                ${t.glyph}
+              </span>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-white">${t.symbol}</p>
+                <p class="truncate text-[10px] text-slate-400">${t.name}</p>
+              </div>
+            </div>
+
+            <!-- 7D Sparkline Chart -->
+            <svg width="68" height="24" viewBox="0 0 98 24" fill="none" class="shrink-0">
+              <polyline
+                fill="none"
+                stroke="#00E676"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                points="${t.sparkline}"
+              />
+            </svg>
+
+            <div class="shrink-0 text-right tabular-nums">
+              <p class="text-xs font-black text-white">${usdFormatted}</p>
+              <p class="text-[10px] text-slate-400">${ngnFormatted}</p>
+              <span class="mt-0.5 inline-block rounded bg-[#07261A] px-1.5 py-0.5 text-[9px] font-extrabold text-neonGreen">
+                ↗ ${t.change24h}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTokenForSwap(symbol) {
+      swapFrom = symbol;
+      if (swapTo === symbol) {
+        swapTo = symbol === 'USDT' ? 'SOL' : 'USDT';
+      }
+      renderSwapChips();
+      recalculatePhoneSwap();
+      switchPhoneTab('swap');
+    }
+
+    // Swap Tab Render & Calculations (Exact match to Screenshot 2)
+    const SWAP_CHIP_ORDER = ['USDC', 'USDT', 'SOL', 'BNB', 'BTC', 'ETH', 'TON'];
+
+    function renderSwapChips() {
+      const orderedTokens = SWAP_CHIP_ORDER.map((sym) => TOKENS.find((t) => t.symbol === sym)).filter(Boolean);
+      const fromContainer = document.getElementById('swapFromChips');
+      const toContainer = document.getElementById('swapToChips');
+
+      const buildChip = (t, isSelected, handlerName) => `
+        <button
+          type="button"
+          onclick="${handlerName}('${t.symbol}')"
+          class="inline-flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-[11px] font-extrabold transition ${
+            isSelected
+              ? 'border-neonGreen bg-[#07261A] text-neonGreen'
+              : 'border-borderSubtle bg-cardElevated text-slate-300 hover:border-slate-500'
+          }"
+        >
+          <span
+            class="flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-black text-white"
+            style="background-color: ${t.badgeColor};"
+          >
+            ${t.glyph}
+          </span>
+          <span>${t.symbol}</span>
+        </button>
+      `;
+
+      fromContainer.innerHTML = orderedTokens
+        .map((t) => buildChip(t, t.symbol === swapFrom, 'setSwapFrom'))
+        .join('');
+      toContainer.innerHTML = orderedTokens
+        .map((t) => buildChip(t, t.symbol === swapTo, 'setSwapTo'))
+        .join('');
+    }
+
+    function resetSwapQuoteTimer() {
+      swapLockTimer = 15;
+      const el = document.getElementById('swapCountdown');
+      if (el) el.textContent = '15';
+      recalculatePhoneSwap();
+    }
+
+    function setSwapFrom(symbol) {
+      swapFrom = symbol;
+      if (swapTo === swapFrom) {
+        swapTo = symbol === 'USDT' ? 'USDC' : 'USDT';
+      }
+      resetSwapQuoteTimer();
+      renderSwapChips();
+    }
+
+    function setSwapTo(symbol) {
+      swapTo = symbol;
+      if (swapFrom === swapTo) {
+        swapFrom = symbol === 'SOL' ? 'BTC' : 'SOL';
+      }
+      resetSwapQuoteTimer();
+      renderSwapChips();
+    }
+
+    function recalculatePhoneSwap() {
+      const fromToken = TOKENS.find((t) => t.symbol === swapFrom) || TOKENS[3];
+      const toToken = TOKENS.find((t) => t.symbol === swapTo) || TOKENS[1];
+      const rawAmt = Math.max(0, Number(document.getElementById('swapAmountInput').value) || 0);
+
+      document.getElementById('swapFromLabel').textContent = fromToken.symbol;
+      document.getElementById('swapToName').textContent = toToken.name;
+      document.getElementById('swapBtnPair').textContent = `${fromToken.symbol} to ${toToken.symbol}`;
+
+      const iconEl = document.getElementById('swapOutputCoinIcon');
+      if (iconEl) {
+        iconEl.style.backgroundColor = toToken.badgeColor;
+        iconEl.textContent = toToken.glyph;
+      }
+
+      const rate = fromToken.usd / toToken.usd;
+      const grossOut = rawAmt * rate;
+      const feeOut = grossOut * 0.008;
+      const netOut = Math.max(0, grossOut - feeOut);
+
+      document.getElementById('swapEstimatedOut').textContent = `${netOut.toFixed(4)} ${toToken.symbol}`;
+      document.getElementById('swapFeeText').textContent = `Swap Fee (0.8%): ~${feeOut.toFixed(4)} ${toToken.symbol} • Live quote`;
+    }
+
+    function executePhoneSwap() {
+      const rawAmt = Math.max(0, Number(document.getElementById('swapAmountInput').value) || 0);
+      if (rawAmt <= 0) {
+        showToast('Enter Swap Amount', 'Please enter an amount greater than 0.');
+        return;
+      }
+      const outText = document.getElementById('swapEstimatedOut').textContent;
+      showToast(
+        `Swap Simulated (${swapFrom} → ${swapTo})`,
+        `Locked quote executed: ${rawAmt} ${swapFrom} → ~${outText}`
+      );
+    }
+
+    // 15s Countdown Tick
+    setInterval(() => {
+      swapLockTimer = swapLockTimer <= 1 ? 15 : swapLockTimer - 1;
+      const el = document.getElementById('swapCountdown');
+      if (el) el.textContent = String(swapLockTimer);
+    }, 1000);
+
+    // NGN Ramp Tab Logic (Matches feeEngine.ts)
+    function setRampMode(mode) {
+      rampMode = mode;
+      const buyBtn = document.getElementById('rampModeBuyBtn');
+      const sellBtn = document.getElementById('rampModeSellBtn');
+      const amountInput = document.getElementById('rampAmountInput');
+      const bankField = document.getElementById('rampBankField');
+      const stampRow = document.getElementById('rampStampRow');
+      const submitBtn = document.getElementById('rampSubmitBtn');
+
+      if (mode === 'buy') {
+        buyBtn.className = 'rounded-lg bg-neonGreen py-1.5 text-xs font-black text-darkOnNeon transition';
+        sellBtn.className = 'rounded-lg py-1.5 text-xs font-extrabold text-slate-400 transition';
+        document.getElementById('rampInputLabel').textContent = 'YOU SPEND (NGN)';
+        amountInput.value = '50000';
+        bankField.classList.add('hidden');
+        stampRow.classList.add('hidden');
+        submitBtn.textContent = 'Generate Paystack Transfer Account';
+      } else {
+        sellBtn.className = 'rounded-lg bg-neonGreen py-1.5 text-xs font-black text-darkOnNeon transition';
+        buyBtn.className = 'rounded-lg py-1.5 text-xs font-extrabold text-slate-400 transition';
+        document.getElementById('rampInputLabel').textContent = 'CRYPTO AMOUNT TO SELL';
+        amountInput.value = '100';
+        bankField.classList.remove('hidden');
+        stampRow.classList.remove('hidden');
+        submitBtn.textContent = 'Confirm NGN Bank Payout';
+      }
+
+      recalculatePhoneRamp();
+    }
+
+    function recalculatePhoneRamp() {
+      const symbol = document.getElementById('rampAssetSelect').value;
+      const token = TOKENS.find((t) => t.symbol === symbol) || TOKENS[0];
+      const inputVal = Math.max(0, Number(document.getElementById('rampAmountInput').value) || 0);
+
+      if (rampMode === 'buy') {
+        const askNgn = token.usd * NGN_PER_USD_BUY;
+        const effectiveAsk = askNgn * 1.015; // 1.5% buy spread
+        const netCrypto = effectiveAsk > 0 ? inputVal / effectiveAsk : 0;
+        const rawCrypto = askNgn > 0 ? inputVal / askNgn : 0;
+        const spreadProfitNgn = Math.max(0, (rawCrypto - netCrypto) * askNgn);
+
+        document.getElementById('rampNetOutput').textContent = `${netCrypto.toFixed(symbol === 'BTC' ? 6 : 4)} ${symbol}`;
+        document.getElementById('rampFeeLabel').textContent = 'FX Spread (1.5%)';
+        document.getElementById('rampFeeValue').textContent = `₦${formatMoney(spreadProfitNgn, 2)}`;
+      } else {
+        const bidNgn = token.usd * NGN_PER_USD_SELL;
+        const grossNgn = inputVal * bidNgn;
+        const effectiveBid = bidNgn * (1 - 0.012); // 1.2% sell spread
+        const ngnAfterSpread = inputVal * effectiveBid;
+        const spreadFeeNgn = Math.max(0, grossNgn - ngnAfterSpread);
+        const stampDuty = ngnAfterSpread >= 10000 ? 50 : 0;
+        const payoutPlusStamp = ngnAfterSpread > 0 ? 300 + stampDuty : 0;
+        const netNgn = Math.max(0, ngnAfterSpread - payoutPlusStamp);
+
+        document.getElementById('rampNetOutput').textContent = `₦${formatMoney(netNgn, 2)}`;
+        document.getElementById('rampFeeLabel').textContent = 'FX Spread (1.2%)';
+        document.getElementById('rampFeeValue').textContent = `₦${formatMoney(spreadFeeNgn, 2)}`;
+        document.getElementById('rampStampValue').textContent = `₦${formatMoney(payoutPlusStamp, 2)}`;
+      }
+    }
+
+    function executePhoneRamp() {
+      const symbol = document.getElementById('rampAssetSelect').value;
+      const netOut = document.getElementById('rampNetOutput').textContent;
+      if (rampMode === 'buy') {
+        showToast(
+          'Paystack Virtual Account Ready',
+          `Transfer NGN to settle ${netOut} directly to your Z-Crypt wallet.`
+        );
+      } else {
+        const bank = document.getElementById('rampBankSelect').value;
+        showToast(
+          `NGN Payout Queued (${symbol})`,
+          `Sending ${netOut} to ${bank}.`
+        );
+      }
+    }
+
+    // Supported Assets & Live Reference Rates Grid
+    function setRateCurrency(curr) {
+      rateCurrency = curr;
+      const ngnBtn = document.getElementById('rateCurrencyNgn');
+      const usdBtn = document.getElementById('rateCurrencyUsd');
+
+      if (curr === 'NGN') {
+        ngnBtn.className = 'rounded-lg bg-neonGreen px-3.5 py-1.5 text-xs font-black text-darkOnNeon transition';
+        usdBtn.className = 'rounded-lg px-3.5 py-1.5 text-xs font-extrabold text-slate-400 transition';
+      } else {
+        usdBtn.className = 'rounded-lg bg-neonGreen px-3.5 py-1.5 text-xs font-black text-darkOnNeon transition';
+        ngnBtn.className = 'rounded-lg px-3.5 py-1.5 text-xs font-extrabold text-slate-400 transition';
+      }
+      renderRatesGrid();
+    }
+
+    function renderRatesGrid() {
+      const grid = document.getElementById('ratesGrid');
+      grid.innerHTML = TOKENS.map((t) => {
+        const buyPrice =
+          rateCurrency === 'NGN'
+            ? `₦${formatMoney(t.usd * NGN_PER_USD_BUY * 1.015, t.usd < 10 ? 2 : 0)}`
+            : `$${formatMoney(t.usd, 2)}`;
+        const sellPrice =
+          rateCurrency === 'NGN'
+            ? `₦${formatMoney(t.usd * NGN_PER_USD_SELL * 0.988, t.usd < 10 ? 2 : 0)}`
+            : `$${formatMoney(t.usd * 0.992, 2)}`;
+
+        return `
+          <div class="glass-card rounded-2xl p-4 transition hover:border-neonGreen/40">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span
+                  class="flex h-9 w-9 items-center justify-center rounded-xl text-xs font-black text-white"
+                  style="background-color: ${t.badgeColor}26; border: 1px solid ${t.badgeColor}66;"
+                >
+                  ${t.symbol}
+                </span>
+                <div>
+                  <p class="text-sm font-extrabold text-white">${t.name}</p>
+                  <p class="text-[11px] text-slate-400">${t.network}</p>
+                </div>
+              </div>
+              <span class="rounded-md bg-neonGreen/10 px-2 py-0.5 text-[10px] font-extrabold text-neonGreen">
+                ACTIVE
+              </span>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-2 border-t border-borderSubtle pt-3 tabular-nums">
+              <div>
+                <p class="text-[10px] font-bold uppercase text-slate-400">Buy Rate</p>
+                <p class="mt-0.5 text-xs font-black text-white">${buyPrice}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] font-bold uppercase text-slate-400">Sell Rate</p>
+                <p class="mt-0.5 text-xs font-black text-neonCyan">${sellPrice}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // FAQ Accordion
+    const FAQS = [
+      {
+        q: 'How fast do NGN deposits and Nigerian bank cash-outs settle?',
+        a: 'NGN bank transfers and card payments via Paystack confirm automatically within seconds once payment clears. Off-ramp payouts to verified Nigerian NUBAN bank accounts (GTBank, Access, Zenith, UBA, Kuda, OPay, and others) initiate immediately after confirmation.',
+      },
+      {
+        q: 'Is Z-Crypt self-custodial?',
+        a: 'Yes. Z-Crypt uses hardware-backed passkey biometrics so you control transaction approvals without managing fragile paper seed phrases, while keeping your balances and history synced across sessions.',
+      },
+      {
+        q: 'Why is NIN and 4-pose biometric verification required?',
+        a: 'To protect users from account takeover and comply with Nigerian AML/CFT standards for fiat-to-crypto rails, Z-Crypt verifies your 11-digit NIN and live 4-direction selfie liveness before unlocking NGN on/off-ramp limits.',
+      },
+      {
+        q: 'What are Z-Crypt’s exact fees?',
+        a: 'Every fee is itemized upfront: 1.5% FX spread on NGN buys, 1.2% FX spread + ₦300 payout fee (plus statutory ₦50 EMTL stamp duty on qualifying NGN transfers ≥ ₦10,000) on bank sells, and 0.8% on 15-second locked cross-chain swaps.',
+      },
+    ];
+
+    function renderFaqs() {
+      const container = document.getElementById('faqList');
+      container.innerHTML = FAQS.map(
+        (item, idx) => `
+        <div class="glass-card overflow-hidden rounded-2xl">
+          <button
+            type="button"
+            onclick="toggleFaq(${idx})"
+            class="flex w-full items-center justify-between px-5 py-4 text-left"
+          >
+            <span class="pr-4 text-sm font-extrabold text-white sm:text-base">${item.q}</span>
+            <span id="faqIcon-${idx}" class="text-lg font-black text-neonGreen">+</span>
+          </button>
+          <div id="faqBody-${idx}" class="hidden border-t border-borderSubtle/80 px-5 py-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
+            ${item.a}
+          </div>
+        </div>
+      `
+      ).join('');
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById(`faqBody-${idx}`);
+      const icon = document.getElementById(`faqIcon-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    // Waitlist Submission
+    function handleWaitlistSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById('waitlistEmail').value.trim();
+      const platform = document.getElementById('waitlistPlatform').value;
+      if (!email) return;
+
+      const box = document.getElementById('waitlistSuccess');
+      const msg = document.getElementById('waitlistSuccessMsg');
+      msg.textContent = `We’ve reserved ${email} for the ${platform} release on zcrypt.ng. Questions? Email support@zcrypt.ng.`;
+      box.classList.remove('hidden');
+
+      showToast('Early Access Reserved', `${email} added to Z-Crypt (${platform}) waitlist.`);
+      event.target.reset();
+    }
+
+    // Legal & Regulatory Center Tab Switcher
+    function switchLegalTab(tabKey) {
+      const keys = ['privacy', 'terms', 'aml'];
+      keys.forEach((key) => {
+        const panel = document.getElementById(`legal-panel-${key}`);
+        const btn = document.getElementById(`legal-tab-${key}`);
+        const isActive = key === tabKey;
+
+        if (panel) {
+          panel.classList.toggle('hidden', !isActive);
+        }
+        if (btn) {
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.className = isActive
+            ? 'legal-tab-btn rounded-xl bg-neonGreen px-4 py-3 text-xs font-black text-darkOnNeon shadow-md transition sm:text-sm'
+            : 'legal-tab-btn rounded-xl px-4 py-3 text-xs font-extrabold text-slate-300 transition hover:text-white sm:text-sm';
+        }
+      });
+    }
+
+    // Initialize UI on Load
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+    renderWalletTab();
+    renderMarketsTab();
+    renderSwapChips();
+    recalculatePhoneSwap();
+    recalculatePhoneRamp();
+    renderRatesGrid();
+    renderFaqs();
+    switchLegalTab('privacy');
+  </script>
+</body>
+</html>

@@ -447,7 +447,7 @@
     <div class="floating-pill-header mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full px-3.5 sm:px-5">
       <!-- Left: Z-Crypt Faceted Emerald Logo + Wordmark -->
       <a href="#" class="flex min-w-0 shrink-0 items-center gap-2.5 group">
-        <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-neonGreen/40 bg-[#071611] shadow-[0_0_20px_rgba(16,185,129,0.28)] transition group-hover:border-neonGreen">
+        <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neonGreen/40 bg-[#071611] shadow-[0_0_20px_rgba(16,185,129,0.28)] transition group-hover:border-neonGreen">
           <img
             src="logo.png"
             alt="Z-Crypt Logo"
@@ -482,12 +482,12 @@
             <polygon points="18,18 33,18 24,26 33,26 33,32 17,32 26,24 18,24" fill="url(#zcZFacet)" />
           </svg>
         </div>
-        <div class="flex items-center gap-2">
-          <span style="color: var(--text-primary);" class="font-display text-lg font-bold tracking-tight sm:text-xl">
-            Z-Crypt
+        <div class="flex flex-col">
+          <span style="color: var(--text-primary);" class="font-sans text-sm font-extrabold uppercase tracking-wide leading-tight">
+            Z-CRYPT
           </span>
-          <span class="hidden rounded-full border border-neonGreen/30 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-neonGreen sm:inline-block">
-            NG
+          <span style="color: var(--text-muted);" class="text-[11px] font-normal leading-tight">
+            Z-Crypt Menu
           </span>
         </div>
       </a>
@@ -533,12 +533,12 @@
           onclick="toggleSiteDrawer(true)"
           aria-label="Open Navigation Menu"
           style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);"
-          class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition hover:border-neonGreen/60"
+          class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition hover:border-neonGreen/60"
         >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12" />
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
           </svg>
-          <span class="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-neonGreen text-[10px] font-black text-darkOnNeon shadow">
+          <span class="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-neonGreen text-[10px] font-black text-darkOnNeon shadow">
             1
           </span>
         </button>
@@ -938,8 +938,21 @@
                 <div class="flex h-full w-64 flex-col justify-between border-r border-white/10 bg-[#080C12] p-4">
                   <div class="space-y-4">
                     <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                      <span class="font-display text-lg font-bold text-white">Z-Crypt Menu</span>
-                      <button type="button" onclick="togglePhoneDrawer(false)" class="rounded-lg bg-white/10 px-2 py-1 text-xs text-white">✕</button>
+                      <div class="flex items-center gap-2.5">
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#06090F] p-1.5">
+                          <img src="logo.png" alt="Z-Crypt" class="h-full w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+                          <span style="display:none" class="text-xs font-extrabold text-neonGreen">Z</span>
+                        </div>
+                        <div class="flex flex-col">
+                          <span class="text-xs font-extrabold uppercase tracking-wide text-white leading-tight">Z-CRYPT</span>
+                          <span class="text-[11px] font-normal text-slate-400 leading-tight">Z-Crypt Menu</span>
+                        </div>
+                      </div>
+                      <button type="button" onclick="togglePhoneDrawer(false)" aria-label="Close App Menu" class="p-1 text-slate-400 transition hover:text-white">
+                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                      </button>
                     </div>
                     <nav class="space-y-1.5 text-xs font-semibold">
                       <button type="button" onclick="togglePhoneDrawer(false); switchPhoneTab('wallet')" class="flex w-full items-center gap-2 rounded-xl bg-neonGreen/15 px-3 py-2 text-left text-neonGreen">
@@ -1431,11 +1444,21 @@
     >
       <div class="space-y-6">
         <div class="flex items-center justify-between border-b border-borderSubtle pb-4">
-          <div class="flex items-center gap-2">
-            <span class="h-2.5 w-2.5 rounded-full bg-neonGreen"></span>
-            <span style="color: var(--text-primary);" class="font-display text-xl font-bold">Z-Crypt Navigation</span>
+          <div class="flex items-center gap-3">
+            <div style="background-color: var(--bg-card-elevated); border-color: var(--border-hairline);" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border p-1.5">
+              <img src="logo.png" alt="Z-Crypt" class="h-full w-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span style="display:none" class="text-sm font-extrabold text-neonGreen">Z</span>
+            </div>
+            <div class="flex flex-col">
+              <span style="color: var(--text-primary);" class="font-sans text-sm font-extrabold uppercase tracking-wide leading-tight">Z-CRYPT</span>
+              <span style="color: var(--text-muted);" class="text-[11px] font-normal leading-tight">Z-Crypt Menu</span>
+            </div>
           </div>
-          <button type="button" onclick="toggleSiteDrawer(false)" class="rounded-full border border-borderSubtle px-3 py-1 text-xs font-bold">✕</button>
+          <button type="button" onclick="toggleSiteDrawer(false)" aria-label="Close Navigation Menu" style="color: var(--text-muted);" class="p-1.5 transition hover:text-neonGreen">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
         <nav style="color: var(--text-primary);" class="flex flex-col space-y-3 text-sm font-semibold">

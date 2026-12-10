@@ -1,51 +1,513 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Daily Crypto &amp; Naira Briefs | Z-Crypt</title>
+  <title>Daily Crypto &amp; Naira Briefs | ZCrypt (zcrypt.ng)</title>
   <meta name="description" content="Daily dispatches covering USD/NGN liquidity, stablecoin flows, multi-chain settlement, and self-custody security." />
   <link rel="canonical" href="https://zcrypt.ng/briefs/" />
+
+  <link rel="icon" href="/favicon.png" sizes="192x192" type="image/png" />
+  <link rel="shortcut icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+
+  <meta property="og:site_name" content="ZCrypt" />
+  <meta property="og:title" content="Daily Crypto &amp; Naira Briefs | ZCrypt" />
+  <meta property="og:description" content="Daily dispatches covering USD/NGN liquidity, stablecoin flows, multi-chain settlement, and self-custody security." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zcrypt.ng/briefs/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: 'var(--bg-page)',
+            card: 'var(--bg-card)',
+            cardElevated: 'var(--bg-card-elevated)',
+            neonGreen: 'var(--accent-emerald)',
+            neonBright: 'var(--accent-bright)',
+            neonCyan: 'var(--accent-cyan)',
+            darkOnNeon: '#03150E',
+            borderSubtle: 'var(--border-hairline)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root,
+    html.dark {
+      --bg-page: #05080C;
+      --bg-card: rgba(11, 17, 26, 0.56);
+      --bg-card-elevated: rgba(18, 28, 41, 0.68);
+      --pill-shell: rgba(14, 21, 31, 0.62);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-hairline: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --accent-emerald: #10B981;
+      --accent-bright: #34F59B;
+      --accent-cyan: #22D3EE;
+      --spotlight-emerald: rgba(16, 185, 129, 0.22);
+      --spotlight-cyan: rgba(34, 211, 238, 0.14);
+      --shadow-card: 0 26px 68px -20px rgba(0, 0, 0, 0.78), 0 8px 26px -10px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --backdrop-visual-opacity: 0.86;
+      --header-bg: rgba(10, 15, 22, 0.64);
+    }
+
+    html.light {
+      --bg-page: #EBF3EF;
+      --bg-card: rgba(255, 255, 255, 0.62);
+      --bg-card-elevated: rgba(242, 249, 245, 0.74);
+      --pill-shell: rgba(255, 255, 255, 0.68);
+      --text-primary: #09111B;
+      --text-secondary: #243244;
+      --text-muted: #4B5B70;
+      --border-hairline: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --accent-emerald: #059669;
+      --accent-bright: #10B981;
+      --accent-cyan: #0284C7;
+      --spotlight-emerald: rgba(16, 185, 129, 0.17);
+      --spotlight-cyan: rgba(2, 132, 199, 0.13);
+      --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      --backdrop-visual-opacity: 0.72;
+      --header-bg: rgba(255, 255, 255, 0.68);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.9;
+      letter-spacing: 0.006em;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    p { line-height: 1.92; letter-spacing: 0.008em; }
+    h1, h2, h3, .font-display { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -0.015em; }
+    .font-hightail { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; letter-spacing: -0.01em; }
+    .font-mono, .tabular-nums { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
+
+    .hero-headline { font-size: clamp(2.15rem, 4.3vw, 3.5rem); line-height: 1.14; letter-spacing: -0.018em; }
+    .card-headline { font-size: clamp(1.25rem, 1.85vw, 1.52rem); line-height: 1.3; letter-spacing: -0.01em; }
+
+    #fullPageCryptoCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: var(--backdrop-visual-opacity);
+      transition: opacity 0.35s ease;
+    }
+
+    #fullPageCryptoOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: var(--backdrop-visual-opacity);
+      transition: opacity 0.35s ease;
+    }
+
+    .ambient-coin-float {
+      position: absolute;
+      border-radius: 9999px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.32);
+      animation: ambientDrift 10s ease-in-out infinite;
+    }
+
+    @keyframes ambientDrift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-13px) rotate(3deg); }
+    }
+
+    .studio-spotlight {
+      position: relative;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse 68% 52% at 18% 12%, var(--spotlight-emerald) 0%, transparent 66%),
+        radial-gradient(ellipse 58% 48% at 86% 24%, var(--spotlight-cyan) 0%, transparent 66%);
+    }
+
+    .floating-pill-header {
+      background: var(--header-bg);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+    }
+
+    .pill-cta-primary {
+      background: linear-gradient(135deg, #10B981 0%, #34F59B 100%);
+      color: #03150E;
+      box-shadow: 0 10px 28px -6px rgba(16, 185, 129, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.58);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .pill-cta-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .pill-cta-secondary {
+      background: var(--pill-shell);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      backdrop-filter: blur(18px) saturate(155%);
+      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pill-cta-secondary:hover { transform: translateY(-1px); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+    .glass-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @keyframes tickerMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-marquee { display: flex; width: max-content; animation: tickerMarquee 36s linear infinite; }
+    .ticker-marquee:hover { animation-play-state: paused; }
+  </style>
 </head>
-<body class="min-h-screen bg-[#05080C] text-slate-100 antialiased">
-  <header class="border-b border-white/10 bg-[#080D14]/90 backdrop-blur">
-    <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
-      <a href="/" class="text-sm font-extrabold tracking-wide text-emerald-400">Z-CRYPT • zcrypt.ng</a>
-      <nav class="flex items-center gap-5 text-xs font-semibold text-slate-300">
-        <a href="/rates/usdc-to-ngn/" class="hover:text-emerald-400">USDC/NGN</a>
-        <a href="/rates/btc-to-ngn/" class="hover:text-emerald-400">BTC/NGN</a>
-        <a href="/#waitlist" class="rounded-full bg-emerald-400 px-3.5 py-1.5 font-extrabold text-[#03150E]">Early Access</a>
+<body class="selection:bg-neonGreen selection:text-darkOnNeon">
+  <!-- Full-Page Market Chart Backdrop & Floating Coins / ZCrypt Emblem -->
+  <canvas id="fullPageCryptoCanvas" aria-hidden="true"></canvas>
+  <div id="fullPageCryptoOverlay" aria-hidden="true">
+    <div class="ambient-coin-float left-[4%] top-[18%] flex h-12 w-12 items-center justify-center border border-emerald-400/25 bg-emerald-950/30 p-2" style="animation-delay:0s">
+      <img src="/favicon.png" alt="" class="h-full w-full object-contain opacity-80" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+      <span style="display:none" class="font-display text-base font-bold text-emerald-400">Z</span>
+    </div>
+    <div id="ambientCoinNodesContainer"></div>
+  </div>
+
+  <!-- Floating Capsule Header (Single-Line, Official ZCrypt Branding) -->
+  <header class="sticky top-3 z-50 px-4 sm:px-8">
+    <div class="floating-pill-header mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full px-3.5 sm:px-5">
+      <a href="/" class="flex min-w-0 shrink-0 items-center gap-2.5 group">
+        <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neonGreen/40 bg-[#071611] shadow-[0_0_20px_rgba(16,185,129,0.28)] transition group-hover:border-neonGreen">
+          <img src="/favicon.png" alt="ZCrypt Logo" class="h-6 w-6 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg style="display:none" viewBox="0 0 48 48" class="h-6 w-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ZCrypt Emblem">
+            <defs>
+              <linearGradient id="zcCrescent" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00E676" />
+                <stop offset="50%" stop-color="#10B981" />
+                <stop offset="100%" stop-color="#06B6D4" />
+              </linearGradient>
+              <linearGradient id="zcZFacet" x1="16" y1="15" x2="34" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#A7F3D0" />
+                <stop offset="55%" stop-color="#10B981" />
+                <stop offset="100%" stop-color="#047857" />
+              </linearGradient>
+            </defs>
+            <path d="M36.8 12.2C33.5 8.9 28.9 7 24 7C14.1 7 6 15.1 6 25C6 34.9 14.1 43 24 43C29.1 43 33.7 40.9 37 37.5L32.4 33C30.3 35.2 27.3 36.5 24 36.5C17.6 36.5 12.5 31.4 12.5 25C12.5 18.6 17.6 13.5 24 13.5C27.2 13.5 30.1 14.8 32.2 16.9L36.8 12.2Z" fill="url(#zcCrescent)" />
+            <polygon points="18,18 33,18 24,26 33,26 33,32 17,32 26,24 18,24" fill="url(#zcZFacet)" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span style="color: var(--text-primary);" class="font-sans text-sm font-extrabold uppercase tracking-wide leading-tight">ZCrypt</span>
+          <span style="color: var(--text-muted);" class="text-[11px] font-normal leading-tight">zcrypt.ng</span>
+        </div>
+      </a>
+
+      <nav style="color: var(--text-secondary);" class="hidden items-center gap-6 text-xs font-semibold tracking-wide lg:flex">
+        <a href="/#showcase" class="transition hover:text-neonGreen">Live App</a>
+        <a href="/#market-terminal" class="transition hover:text-neonGreen">Markets</a>
+        <a href="/briefs/" class="text-neonGreen">Daily Briefs</a>
+        <a href="/rates/usdc-to-ngn/" class="transition hover:text-neonGreen">USDC/NGN</a>
+        <a href="/rates/btc-to-ngn/" class="transition hover:text-neonGreen">BTC/NGN</a>
+        <a href="/#features" class="transition hover:text-neonGreen">Security</a>
       </nav>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <div style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="hidden items-center rounded-full border p-0.5 text-[11px] font-bold sm:flex">
+          <button id="theme-btn-auto" type="button" onclick="setThemePreference('auto')" class="rounded-full px-2.5 py-1 transition">Auto</button>
+          <button id="theme-btn-light" type="button" onclick="setThemePreference('light')" aria-label="Light Mode" class="rounded-full px-2 py-1 transition">☀</button>
+          <button id="theme-btn-dark" type="button" onclick="setThemePreference('dark')" aria-label="Dark Mode" class="rounded-full px-2 py-1 transition">☾</button>
+        </div>
+
+        <a href="/#waitlist" class="pill-cta-primary inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full pl-4 pr-2.5 text-xs font-extrabold sm:text-sm">
+          <span>Get Early Access</span>
+          <span class="flex h-6 w-6 items-center justify-center rounded-full bg-black/15 text-xs font-black">↗</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-4xl px-6 py-12">
-    <div class="text-xs font-bold uppercase tracking-widest text-cyan-400">Market Dispatches</div>
-    <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Daily Crypto &amp; Naira Briefs</h1>
-    <p class="mt-3 text-sm text-slate-300">
-      Short market notes focused on Naira rails, stablecoin liquidity, and non-custodial wallet workflows.
-    </p>
+  <!-- Live Scrolling Market Ribbon -->
+  <div style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="relative z-10 mt-4 overflow-hidden border-y py-3.5 backdrop-blur-xl">
+    <div id="liveTickerTrack" class="ticker-marquee flex items-center gap-8 px-4 text-xs font-bold"></div>
+  </div>
 
-    <div class="mt-8 space-y-5">
-      <article class="rounded-3xl border border-white/15 bg-[#0B111A] p-6 sm:p-8">
-        <div class="flex items-center justify-between text-xs font-bold text-emerald-400">
-          <span>NGN LIQUIDITY DESK</span>
-          <span class="text-slate-400">December 10, 2026</span>
+  <!-- Main Briefs Section -->
+  <main class="studio-spotlight relative py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6 sm:px-10">
+      <div class="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
+        <div class="max-w-2xl space-y-4">
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-neonGreen">
+            <span class="h-1.5 w-1.5 rounded-full bg-neonBright"></span>
+            <span>Market Dispatches • Lagos &amp; Global</span>
+          </div>
+          <h1 style="color: var(--text-primary);" class="hero-headline font-display font-bold">
+            Daily Crypto &amp; <span class="font-hightail text-neonGreen">Naira Briefs</span>
+          </h1>
+          <p style="color: var(--text-secondary);" class="text-sm leading-[1.9] sm:text-base">
+            Short market notes focused on Naira rails, stablecoin liquidity, and non-custodial wallet workflows across BTC, ETH, SOL, USDC, USDT, BNB, and TON.
+          </p>
         </div>
-        <h2 class="mt-2 text-xl font-bold text-white">
-          <a href="/briefs/usd-ngn-stablecoin-inflows/" class="hover:text-emerald-400">
-            USD/NGN Desk Reference &amp; Stablecoin Settlement Dynamics
-          </a>
-        </h2>
-        <p class="mt-2 text-sm leading-relaxed text-slate-300">
-          How Nigerian users balance dollar-pegged stablecoins and NUBAN payouts, what to watch on liquidity spreads, and why transparent pricing matters before cashing out.
-        </p>
-        <a href="/briefs/usd-ngn-stablecoin-inflows/" class="mt-4 inline-block text-xs font-extrabold text-cyan-400 hover:underline">
-          Read full dispatch →
-        </a>
-      </article>
+
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <button type="button" onclick="filterBriefs('all')" id="btn-filter-all" class="rounded-full bg-neonGreen px-4 py-2 text-darkOnNeon transition">All Briefs</button>
+          <button type="button" onclick="filterBriefs('naira')" id="btn-filter-naira" class="pill-cta-secondary rounded-full px-4 py-2 transition">NGN &amp; Stablecoins</button>
+          <button type="button" onclick="filterBriefs('onchain')" id="btn-filter-onchain" class="pill-cta-secondary rounded-full px-4 py-2 transition">On-Chain &amp; Custody</button>
+        </div>
+      </div>
+
+      <div id="briefsListGrid" class="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3"></div>
     </div>
   </main>
+
+  <footer style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="relative z-10 border-t py-14 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-6 text-xs sm:flex-row sm:items-center sm:px-10">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2.5">
+          <span class="font-display text-xl font-bold text-neonGreen">ZCrypt</span>
+          <span style="color: var(--text-muted);">© <span id="footerYear"></span> ZCrypt Labs Limited (zcrypt.ng)</span>
+        </div>
+        <p style="color: var(--text-muted);" class="max-w-md text-xs leading-relaxed">
+          Next-generation crypto custody and instant Naira settlement built for modern Africa.
+        </p>
+      </div>
+      <div style="color: var(--text-secondary);" class="flex flex-wrap items-center gap-5 font-semibold">
+        <a href="/" class="hover:text-neonGreen">Home</a>
+        <a href="/rates/usdc-to-ngn/" class="hover:text-neonGreen">USDC/NGN</a>
+        <a href="/rates/btc-to-ngn/" class="hover:text-neonGreen">BTC/NGN</a>
+        <a href="mailto:support@zcrypt.ng" class="hover:text-neonGreen">support@zcrypt.ng</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const FX_USD_NGN = 1364.82;
+
+    const ASSETS = [
+      { symbol: 'BTC', name: 'Bitcoin', cdnIcon: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', priceUsd: 96420.00, change24h: 3.42 },
+      { symbol: 'ETH', name: 'Ethereum', cdnIcon: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', priceUsd: 3485.00, change24h: 2.18 },
+      { symbol: 'SOL', name: 'Solana', cdnIcon: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', priceUsd: 218.40, change24h: 5.74 },
+      { symbol: 'USDC', name: 'USD Coin', cdnIcon: 'https://assets.coingecko.com/coins/images/6319/large/usdc.png', priceUsd: 1.00, change24h: 0.02 },
+      { symbol: 'USDT', name: 'Tether USD', cdnIcon: 'https://assets.coingecko.com/coins/images/325/large/Tether.png', priceUsd: 1.00, change24h: 0.01 },
+      { symbol: 'BNB', name: 'BNB', cdnIcon: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png', priceUsd: 684.20, change24h: 1.85 },
+      { symbol: 'TON', name: 'Toncoin', cdnIcon: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png', priceUsd: 6.45, change24h: 4.12 },
+      { symbol: 'NGN', name: 'Nigerian Naira', cdnIcon: null, priceUsd: 1 / FX_USD_NGN, change24h: 0.14 }
+    ];
+
+    const BRIEFS = [
+      {
+        category: 'naira',
+        desk: 'NGN LIQUIDITY DESK',
+        date: 'December 10, 2026',
+        tokens: ['USDC', 'NGN'],
+        title: 'USD/NGN Desk Reference & Stablecoin Settlement Dynamics',
+        body: 'How Nigerian users balance dollar-pegged stablecoins and NUBAN payouts, what to watch on liquidity spreads, and why transparent pricing matters before cashing out.',
+        ctaHref: '/briefs/usd-ngn-stablecoin-inflows/',
+        ctaLabel: 'Read full dispatch →'
+      },
+      {
+        category: 'onchain',
+        desk: 'BITCOIN & SOLANA RAILS',
+        date: 'December 10, 2026',
+        tokens: ['BTC', 'SOL', 'NGN'],
+        title: 'BTC & SOL Liquidity Corridors for Sub-Minute Naira Settlement',
+        body: 'Comparing native SegWit and high-throughput Solana transfers alongside instant NUBAN off-ramps for freelancers, merchants, and cross-border treasuries.',
+        ctaHref: '/rates/btc-to-ngn/',
+        ctaLabel: 'Check BTC/NGN Rate →'
+      },
+      {
+        category: 'onchain',
+        desk: 'NON-CUSTODIAL ARCHITECTURE',
+        date: 'December 10, 2026',
+        tokens: ['ETH', 'USDT', 'TON'],
+        title: 'Biometric Signing & Zero-Custody Keys on Mobile Vaults',
+        body: 'Why keeping BIP-39 keys on-device with FaceID/TouchID signing and 15-second locked quotes protects active traders during volatile market sessions.',
+        ctaHref: '/#waitlist',
+        ctaLabel: 'Get Early Access →'
+      }
+    ];
+
+    let activeFilter = 'all';
+
+    function getTokenFallbackSvg(symbol) {
+      const svgs = {
+        BTC: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" d="M22.5 14.1c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.6-.4-.7 2.7c-.3-.1-.7-.2-1-.2l-2.2-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c.1 0 .2.1.3.1l-.3-.1-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5c.4.1.8.2 1.2.3l-.7 2.8 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.8c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-3.9 1.1-.3 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .7l.9-3.6c1.1.3 4.6.8 4.1 2.9zm.5-5.3c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.7 3.4 2.5z"/></svg>`,
+        ETH: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#627EEA"/><path fill="#FFF" fill-opacity=".6" d="M16.5 4v8.9l7.5 3.3z"/><path fill="#FFF" d="M16.5 4L9 16.2l7.5-3.3z"/><path fill="#FFF" fill-opacity=".6" d="M16.5 22v6l7.5-10.4z"/><path fill="#FFF" d="M16.5 28v-6L9 17.6z"/><path fill="#FFF" fill-opacity=".2" d="M16.5 20.6l7.5-4.4-7.5-3.3z"/><path fill="#FFF" fill-opacity=".6" d="M9 16.2l7.5 4.4v-7.7z"/></svg>`,
+        SOL: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#0B101B"/><path fill="#14F195" d="M9.5 20.5h11.2l2.3-2.3H11.8l-2.3 2.3zm0-9.2h11.2l2.3 2.3H11.8L9.5 11.3zm13.5 4.6H11.8l-2.3 2.3h11.2l2.3-2.3z"/></svg>`,
+        USDC: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#2775CA"/><path fill="#FFF" d="M16 6.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm.8 14.3v1.5h-1.6v-1.5c-1.7-.2-2.9-1.1-3.1-2.5h1.7c.2.8.8 1.2 2.2 1.2 1.3 0 2-.5 2-1.3 0-.7-.5-1.1-2.1-1.4-2.1-.4-3.5-1.1-3.5-2.8 0-1.4 1.1-2.4 2.8-2.6V9.7h1.6v1.5c1.5.2 2.6 1.1 2.8 2.4h-1.7c-.2-.7-.8-1.1-1.9-1.1-1.2 0-1.8.5-1.8 1.2 0 .7.6 1 2.1 1.3 2.2.4 3.5 1.1 3.5 2.9 0 1.5-1.2 2.5-3 2.7z"/></svg>`,
+        USDT: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#26A17B"/><path fill="#FFF" d="M17.9 17.1v-.1c-.1 0-.7.1-1.9.1-1 0-1.7-.1-1.9-.1v.1c-3.6-.2-6.3-.9-6.3-1.7 0-.8 2.7-1.5 6.3-1.7v2.7c.2 0 .9.1 1.9.1 1.2 0 1.8-.1 1.9-.1v-2.7c3.6.2 6.3.9 6.3 1.7 0 .8-2.7 1.5-6.3 1.7z"/></svg>`,
+        BNB: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#F3BA2F"/><path fill="#FFF" d="M16 7.5l2.6 2.6-4.7 4.7-2.6-2.6L16 7.5zm5.9 5.9l2.6 2.6-8.5 8.5-8.5-8.5 2.6-2.6 5.9 5.9 5.9-5.9z"/></svg>`,
+        TON: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#0098EA"/><path fill="#FFF" d="M21.8 9.5H10.2c-1.5 0-2.4 1.6-1.7 2.9l6.7 11.4c.4.7 1.3.7 1.7 0l6.7-11.4c.7-1.3-.2-2.9-1.8-2.9z"/></svg>`,
+        NGN: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#10B981"/><path fill="#FFF" d="M10.5 23V9h2.4l6.2 9.4V9h2.4v14h-2.3l-6.3-9.5V23h-2.4z"/></svg>`
+      };
+      return svgs[symbol] || svgs.USDC;
+    }
+
+    function renderTokenIcon(symbol, sizeClass = 'h-6 w-6') {
+      const asset = ASSETS.find((a) => a.symbol === symbol);
+      const fallback = getTokenFallbackSvg(symbol);
+      if (!asset || !asset.cdnIcon) {
+        return `<span class="inline-flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-full">${fallback}</span>`;
+      }
+      return `
+        <span class="inline-flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-full bg-black/20">
+          <img src="${asset.cdnIcon}" alt="${asset.name}" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span style="display:none" class="h-full w-full items-center justify-center">${fallback}</span>
+        </span>
+      `;
+    }
+
+    function formatMoney(num, dec = 2) {
+      return Number(num || 0).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function renderTicker() {
+      const html = ASSETS.map((a) => {
+        const up = a.change24h >= 0;
+        const label = a.symbol === 'NGN' ? `₦${formatMoney(FX_USD_NGN, 2)} / $1` : `₦${formatMoney(a.priceUsd * FX_USD_NGN, a.priceUsd < 10 ? 2 : 0)}`;
+        return `<div class="flex items-center gap-2.5 whitespace-nowrap">${renderTokenIcon(a.symbol, 'h-5 w-5')}<span style="color:var(--text-primary)" class="font-extrabold">${a.symbol}</span><span style="color:var(--text-secondary)" class="tabular-nums">${label}</span><span class="tabular-nums ${up ? 'text-neonGreen' : 'text-rose-400'}">${up ? '▲' : '▼'} ${Math.abs(a.change24h).toFixed(2)}%</span></div>`;
+      }).join('<span class="opacity-30">•</span>');
+      document.getElementById('liveTickerTrack').innerHTML = `${html}<span class="opacity-30">•</span>${html}`;
+    }
+
+    function filterBriefs(cat) {
+      activeFilter = cat;
+      ['all', 'naira', 'onchain'].forEach((c) => {
+        const btn = document.getElementById(`btn-filter-${c}`);
+        btn.className = c === cat ? 'rounded-full bg-neonGreen px-4 py-2 text-darkOnNeon transition' : 'pill-cta-secondary rounded-full px-4 py-2 transition';
+      });
+      renderBriefs();
+    }
+
+    function renderBriefs() {
+      const items = activeFilter === 'all' ? BRIEFS : BRIEFS.filter((b) => b.category === activeFilter);
+      document.getElementById('briefsListGrid').innerHTML = items.map((b) => `
+        <article class="glass-card flex flex-col justify-between rounded-3xl p-8 sm:p-9">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider">
+              <span class="text-neonGreen">${b.desk}</span>
+              <span style="color:var(--text-muted)">${b.date}</span>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center gap-2">
+              ${b.tokens.map((t) => `<span class="inline-flex items-center gap-1.5 rounded-full border border-borderSubtle bg-black/15 px-3 py-1 text-[11px] font-bold">${renderTokenIcon(t, 'h-4 w-4')}<span>${t}</span></span>`).join('')}
+            </div>
+            <h2 style="color:var(--text-primary)" class="card-headline mt-5 font-display font-bold">
+              <a href="${b.ctaHref}" class="hover:text-neonGreen">${b.title}</a>
+            </h2>
+            <p style="color:var(--text-secondary)" class="mt-4 text-sm leading-[1.92]">${b.body}</p>
+          </div>
+          <div class="mt-8 border-t border-borderSubtle pt-5">
+            <a href="${b.ctaHref}" class="text-xs font-extrabold text-neonCyan hover:underline">${b.ctaLabel}</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderAmbientCoins() {
+      const nodes = [
+        { s: 'BTC', cls: 'right-[6%] top-[20%] h-11 w-11', d: '0.6s' },
+        { s: 'USDC', cls: 'left-[6%] top-[52%] h-11 w-11', d: '1.8s' },
+        { s: 'SOL', cls: 'right-[7%] top-[62%] h-11 w-11', d: '2.9s' },
+        { s: 'NGN', cls: 'left-[7%] bottom-[16%] h-11 w-11', d: '1.3s' }
+      ];
+      document.getElementById('ambientCoinNodesContainer').innerHTML = nodes.map((n) => `
+        <div class="ambient-coin-float ${n.cls} flex items-center justify-center border border-white/15 bg-black/25 p-1.5" style="animation-delay:${n.d}">${renderTokenIcon(n.s, 'h-full w-full')}</div>
+      `).join('');
+    }
+
+    function renderBackdropCanvas() {
+      const canvas = document.getElementById('fullPageCryptoCanvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+      const isDark = document.documentElement.classList.contains('dark');
+      ctx.strokeStyle = isDark ? 'rgba(16, 185, 129, 0.065)' : 'rgba(5, 150, 105, 0.075)';
+      for (let x = 0; x < w; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += 80) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      const count = Math.max(8, Math.floor(w / 110));
+      for (let i = 0; i < count; i++) {
+        const cx = 60 + i * ((w - 120) / Math.max(1, count - 1));
+        const by = h * 0.5 + Math.sin(i * 0.85) * (h * 0.15);
+        const bh = 24 + ((i * 19) % 44);
+        ctx.strokeStyle = isDark ? 'rgba(16, 185, 129, 0.22)' : 'rgba(5, 150, 105, 0.18)';
+        ctx.beginPath(); ctx.moveTo(cx, by - bh); ctx.lineTo(cx, by + bh); ctx.stroke();
+        ctx.fillStyle = isDark ? 'rgba(16, 185, 129, 0.22)' : 'rgba(5, 150, 105, 0.18)';
+        ctx.fillRect(cx - 5, by - bh * 0.5, 10, bh);
+      }
+      ctx.restore();
+    }
+
+    const mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    function setThemePreference(pref) {
+      try { localStorage.setItem('zcrypt_theme_pref', pref); } catch (_) {}
+      const eff = pref === 'auto' ? (mq && mq.matches ? 'dark' : 'light') : pref;
+      document.documentElement.classList.toggle('dark', eff === 'dark');
+      document.documentElement.classList.toggle('light', eff !== 'dark');
+      ['auto', 'light', 'dark'].forEach((m) => {
+        const b = document.getElementById(`theme-btn-${m}`);
+        if (b) b.className = m === pref ? 'rounded-full bg-neonGreen px-2.5 py-1 text-[11px] font-extrabold text-darkOnNeon transition' : 'rounded-full px-2 py-1 text-[11px] font-bold transition hover:text-neonGreen';
+      });
+      renderBackdropCanvas();
+    }
+
+    let savedPref = 'auto';
+    try { savedPref = localStorage.getItem('zcrypt_theme_pref') || 'auto'; } catch (_) {}
+    setThemePreference(savedPref);
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+    renderTicker();
+    renderBriefs();
+    renderAmbientCoins();
+    renderBackdropCanvas();
+    window.addEventListener('resize', renderBackdropCanvas);
+  </script>
 </body>
 </html>

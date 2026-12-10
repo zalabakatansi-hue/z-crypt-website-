@@ -554,8 +554,6 @@
 
         <a
           href="#waitlist"
-          data-zcrypt-app-link
-          onclick="return handleZCryptAppClick(event)"
           class="pill-cta-primary inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full pl-4 pr-2.5 text-xs font-extrabold sm:text-sm"
         >
           <span>Get Early Access</span>
@@ -607,8 +605,6 @@
         <div class="flex flex-col items-center justify-center gap-4 pt-1 sm:flex-row lg:justify-start">
           <a
             href="#waitlist"
-            data-zcrypt-app-link
-            onclick="return handleZCryptAppClick(event)"
             class="pill-cta-primary inline-flex w-full items-center justify-center gap-2.5 rounded-full py-3 pl-6 pr-3.5 text-xs font-extrabold tracking-wide sm:w-auto sm:text-sm"
           >
             <span>Get Early Access</span>
@@ -1211,12 +1207,7 @@
               </div>
               <div id="terminalOrderbookRows" class="space-y-2 tabular-nums text-xs"></div>
             </div>
-            <a
-              href="#waitlist"
-              data-zcrypt-app-link="swap"
-              onclick="return handleZCryptAppClick(event, { view: 'swap', asset: selectedTerminalAsset })"
-              class="pill-cta-primary flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-xs font-extrabold"
-            >
+            <a href="#waitlist" class="pill-cta-primary flex w-full items-center justify-center gap-2 rounded-2xl py-3.5 text-xs font-extrabold">
               <span>Trade on ZCrypt Early Access</span>
               <span>↗</span>
             </a>
@@ -1554,50 +1545,6 @@
   <!-- INTERACTIVE LOGIC, LIVE COINGECKO SYNC & FULL-PAGE CRYPTO CANVAS       -->
   <!-- ===================================================================== -->
   <script>
-    // Connected ZCrypt App Handoff Config (set directLaunch: true once your app route/subdomain is live)
-    const ZCRYPT_APP_CONFIG = {
-      baseUrl: '/app', // Change to 'https://app.zcrypt.ng' or your repo's built app entry path
-      directLaunch: false,
-      newTab: false,
-    };
-
-    function buildZCryptAppUrl(extraParams = {}) {
-      try {
-        const url = new URL(ZCRYPT_APP_CONFIG.baseUrl, window.location.origin);
-        const theme = typeof resolveEffectiveTheme === 'function'
-          ? resolveEffectiveTheme(currentThemePref)
-          : 'dark';
-        url.searchParams.set('theme', theme);
-        url.searchParams.set('currency', typeof rateCurrency !== 'undefined' ? rateCurrency : 'NGN');
-        Object.entries(extraParams).forEach(([key, val]) => {
-          if (val !== undefined && val !== null && String(val).length > 0) {
-            url.searchParams.set(key, String(val));
-          }
-        });
-        return url.toString();
-      } catch (_) {
-        return ZCRYPT_APP_CONFIG.baseUrl;
-      }
-    }
-
-    function openZCryptApp(extraParams = {}) {
-      const targetUrl = buildZCryptAppUrl(extraParams);
-      if (ZCRYPT_APP_CONFIG.newTab) {
-        window.open(targetUrl, '_blank', 'noopener,noreferrer');
-      } else {
-        window.location.href = targetUrl;
-      }
-    }
-
-    function handleZCryptAppClick(event, extraParams = {}) {
-      if (!ZCRYPT_APP_CONFIG.directLaunch) {
-        return true;
-      }
-      if (event) event.preventDefault();
-      openZCryptApp(extraParams);
-      return false;
-    }
-
     const FX_USD_NGN = 1364.82;
 
     const ASSETS = [
@@ -2598,11 +2545,6 @@
       document.getElementById('waitlistSuccessBanner').classList.remove('hidden');
       e.target.reset();
       showToast('Testers Link Requested', `Registered ${name} (${device}) for priority ZCrypt access.`);
-      if (ZCRYPT_APP_CONFIG.directLaunch) {
-        setTimeout(() => {
-          openZCryptApp({ handle: name, device });
-        }, 900);
-      }
     }
 
     async function syncLiveCoinGeckoMarkets(manualToast = false) {

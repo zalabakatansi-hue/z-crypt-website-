@@ -1326,7 +1326,7 @@
   <div class="luminous-divider"></div>
 
   <!-- ===================================================================== -->
-  <!-- 8. ZCRYPT APP DOWNLOAD SECTION (DUAL OVERLAPPING PHONES)              -->
+  <!-- 8. ZCRYPT APP DOWNLOAD SECTION (ATTACHED SCREENSHOT + CLICKABLE CTAS) -->
   <!-- ===================================================================== -->
   <section id="waitlist" class="studio-spotlight-section relative py-24 sm:py-32">
     <div class="mx-auto max-w-4xl px-6 sm:px-10">
@@ -1353,15 +1353,15 @@
 
           <!-- Subtitle -->
           <p class="mt-4 max-w-xl text-xs leading-relaxed text-slate-300 sm:text-sm">
-            Hold, swap, and settle BTC, ETH, SOL, and USDC in seconds. Direct NUBAN rails, 15-second locked quotes, and biometric self-custody—crafted for clarity.
+            Send, Receive and Swap BTC, ETH, SOL, and USDC in seconds, 15-second locked quotes, and sell your crypto for cash instantly.
           </p>
 
-          <!-- Side-by-Side Download Pill Buttons -->
+          <!-- Side-by-Side Clickable Download Pill Buttons -->
           <div class="mt-7 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row">
             <button
               type="button"
               onclick="triggerDirectAppDownload('android')"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#10B981] to-[#34F59B] px-6 py-3 text-xs font-extrabold text-[#03150E] shadow-[0_10px_28px_-6px_rgba(16,185,129,0.55)] transition hover:brightness-105 sm:w-auto sm:text-sm"
+              class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#10B981] to-[#34F59B] px-6 py-3 text-xs font-extrabold text-[#03150E] shadow-[0_10px_28px_-6px_rgba(16,185,129,0.55)] transition hover:brightness-105 sm:w-auto sm:text-sm"
             >
               <span>Download for Android (APK)</span>
               <span aria-hidden="true">↓</span>
@@ -1370,7 +1370,7 @@
             <button
               type="button"
               onclick="triggerDirectAppDownload('ios')"
-              class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-xs font-bold text-slate-100 backdrop-blur-md transition hover:border-emerald-400/50 hover:text-white sm:w-auto sm:text-sm"
+              class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-xs font-bold text-slate-100 backdrop-blur-md transition hover:border-emerald-400/50 hover:text-white sm:w-auto sm:text-sm"
             >
               <span>Download for iOS (Preview)</span>
               <span aria-hidden="true">↗</span>
@@ -1388,130 +1388,13 @@
             <span id="downloadStatusText"></span>
           </div>
 
-          <!-- Overlapping Angled Dual Phones Showcase -->
-          <div class="relative mt-10 flex w-full max-w-[620px] items-center justify-center pt-2 sm:mt-12">
-            <!-- Left Phone: Wallet View -->
-            <div
-              class="relative z-10 w-[49%] max-w-[265px] -translate-x-2 -rotate-6 rounded-[34px] border-[4px] border-slate-700/90 bg-[#05090E] p-2 text-left shadow-[0_30px_70px_rgba(0,0,0,0.85)] transition duration-300 hover:-translate-y-1 sm:w-[255px] sm:-translate-x-4"
-            >
-              <div class="relative overflow-hidden rounded-[26px] bg-[#070D14]">
-                <img
-                  src="/wallet-screen.jpg"
-                  alt="ZCrypt Wallet screen showing $0.00 portfolio, Buy Crypto, Sell Crypto, NIN verification, and multi-chain balances"
-                  class="h-[390px] w-full object-cover object-top sm:h-[430px]"
-                  onerror="this.style.display='none'; document.getElementById('zcryptWalletPreview').classList.remove('hidden');"
-                />
-                <div id="zcryptWalletPreview" class="hidden space-y-2 p-3 text-[10px] text-white">
-                  <div class="flex items-center justify-between text-[9px] text-slate-400">
-                    <span>9:41</span>
-                    <span class="font-extrabold text-white">Z-CRYPT</span>
-                    <span>5G</span>
-                  </div>
-                  <div class="rounded-xl border border-white/10 bg-[#0B151E] p-2.5">
-                    <div class="text-[8px] uppercase tracking-wider text-slate-400">Portfolio</div>
-                    <div class="mt-0.5 tabular-nums text-base font-extrabold text-white">$0.00</div>
-                    <div class="mt-2 grid grid-cols-2 gap-1 text-[9px] font-bold">
-                      <div class="rounded-md bg-[#10B981] py-1 text-center text-[#03150E]">+ Buy Crypto</div>
-                      <div class="rounded-md border border-white/10 bg-white/5 py-1 text-center text-white">Sell Crypto</div>
-                    </div>
-                    <div class="mt-1.5 grid grid-cols-3 gap-1 text-[8px] text-slate-300">
-                      <div class="rounded border border-white/10 py-0.5 text-center">Receive</div>
-                      <div class="rounded border border-white/10 py-0.5 text-center">Send</div>
-                      <div class="rounded border border-white/10 py-0.5 text-center">Swap</div>
-                    </div>
-                  </div>
-                  <div class="rounded-xl border border-emerald-400/30 bg-emerald-950/25 p-2">
-                    <div class="text-[9px] font-bold text-emerald-300">✓ One-Time NIN Verification</div>
-                    <div class="mt-0.5 text-[8px] text-slate-300">Verify 11-digit NIN + live selfie for NGN payouts.</div>
-                  </div>
-                  <div class="space-y-1 text-[9px]">
-                    <div class="text-[8px] font-bold uppercase tracking-wider text-slate-400">Multi-Chain Balances</div>
-                    <div class="flex justify-between rounded-lg border border-white/10 bg-[#0B151E] px-2 py-1.5">
-                      <span class="font-bold">USDC • BNB / Base / SOL</span>
-                      <span class="tabular-nums">$0.00</span>
-                    </div>
-                    <div class="flex justify-between rounded-lg border border-white/10 bg-[#0B151E] px-2 py-1.5">
-                      <span class="font-bold">USDT • BNB / Tron / SOL</span>
-                      <span class="tabular-nums">$0.00</span>
-                    </div>
-                    <div class="flex justify-between rounded-lg border border-white/10 bg-[#0B151E] px-2 py-1.5">
-                      <span class="font-bold">BTC • Bitcoin Native</span>
-                      <span class="tabular-nums">$0.00</span>
-                    </div>
-                    <div class="flex justify-between rounded-lg border border-white/10 bg-[#0B151E] px-2 py-1.5">
-                      <span class="font-bold">SOL • Solana</span>
-                      <span class="tabular-nums">$0.00</span>
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-4 border-t border-white/10 pt-1.5 text-center text-[8px] text-slate-400">
-                    <span class="font-bold text-emerald-400">Wallet</span>
-                    <span>Markets</span>
-                    <span>Swap</span>
-                    <span>Account</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Phone: Live Markets View -->
-            <div
-              class="relative z-0 w-[49%] max-w-[265px] translate-x-2 rotate-6 rounded-[34px] border-[4px] border-slate-700/80 bg-[#05090E] p-2 text-left shadow-[0_30px_70px_rgba(0,0,0,0.85)] transition duration-300 hover:-translate-y-1 sm:w-[255px] sm:translate-x-4"
-            >
-              <div class="relative overflow-hidden rounded-[26px] bg-[#070D14]">
-                <img
-                  src="/markets-screen.jpg"
-                  alt="ZCrypt Live Markets screen showing USD to NGN rate, 7-day charts, and BTC, ETH, SOL, TON, BNB, USDC, and USDT prices"
-                  class="h-[390px] w-full object-cover object-top sm:h-[430px]"
-                  onerror="this.style.display='none'; document.getElementById('zcryptMarketsPreview').classList.remove('hidden');"
-                />
-                <div id="zcryptMarketsPreview" class="hidden space-y-1.5 p-3 text-[10px] text-white">
-                  <div class="flex items-center justify-between text-[9px] text-slate-400">
-                    <span>10:38</span>
-                    <span>5G</span>
-                  </div>
-                  <div>
-                    <div class="text-xs font-extrabold text-white">Live Markets</div>
-                    <div class="text-[8px] font-bold uppercase tracking-wider text-emerald-400">$1 = ₦1,375 • LIVE 7D CHARTS</div>
-                  </div>
-                  <div class="space-y-1 text-[9px]">
-                    <div class="flex items-center justify-between rounded-lg border border-white/10 bg-[#0B151E] px-2 py-1">
-                      <div><div class="font-bold">BTC</div><div class="text-[7px] text-slate-400">Bitcoin</div></div>
-                      <div class="text-right tabular-nums"><div class="font-bold">$47,540.00</div><div class="text-[7px] text-rose-400">↘ -6.14%</div></div>
-                    </div>
-                    <div class="flex items-center justify-between rounded-lg border border-white/10 bg-[#0B151E] px-2 py-1">
-                      <div><div class="font-bold">ETH</div><div class="text-[7px] text-slate-400">Ethereum</div></div>
-                      <div class="text-right tabular-nums"><div class="font-bold">$1,471.62</div><div class="text-[7px] text-rose-400">↘ -1.90%</div></div>
-                    </div>
-                    <div class="flex items-center justify-between rounded-lg border border-white/10 bg-[#0B151E] px-2 py-1">
-                      <div><div class="font-bold">SOL</div><div class="text-[7px] text-slate-400">Solana</div></div>
-                      <div class="text-right tabular-nums"><div class="font-bold">$59.15</div><div class="text-[7px] text-rose-400">↘ -4.35%</div></div>
-                    </div>
-                    <div class="flex items-center justify-between rounded-lg border border-white/10 bg-[#0B151E] px-2 py-1">
-                      <div><div class="font-bold">TON</div><div class="text-[7px] text-slate-400">Toncoin</div></div>
-                      <div class="text-right tabular-nums"><div class="font-bold">$0.7563</div><div class="text-[7px] text-rose-400">↘ -2.82%</div></div>
-                    </div>
-                    <div class="flex items-center justify-between rounded-lg border border-white/10 bg-[#0B151E] px-2 py-1">
-                      <div><div class="font-bold">BNB</div><div class="text-[7px] text-slate-400">BNB</div></div>
-                      <div class="text-right tabular-nums"><div class="font-bold">$444.62</div><div class="text-[7px] text-rose-400">↘ -2.90%</div></div>
-                    </div>
-                    <div class="flex items-center justify-between rounded-lg border border-white/10 bg-[#0B151E] px-2 py-1">
-                      <div><div class="font-bold">USDC</div><div class="text-[7px] text-slate-400">USD Coin</div></div>
-                      <div class="text-right tabular-nums"><div class="font-bold">$0.9999</div><div class="text-[7px] text-rose-400">↘ -0.02%</div></div>
-                    </div>
-                    <div class="flex items-center justify-between rounded-lg border border-white/10 bg-[#0B151E] px-2 py-1">
-                      <div><div class="font-bold">USDT</div><div class="text-[7px] text-slate-400">Tether USD</div></div>
-                      <div class="text-right tabular-nums"><div class="font-bold">$0.9996</div><div class="text-[7px] text-rose-400">↘ -0.03%</div></div>
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-4 border-t border-white/10 pt-1.5 text-center text-[8px] text-slate-400">
-                    <span>Wallet</span>
-                    <span class="font-bold text-emerald-400">Markets</span>
-                    <span>Swap</span>
-                    <span>Account</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <!-- Attached Waitlist Screen Preview -->
+          <div class="mt-10 w-full max-w-[460px] overflow-hidden rounded-3xl border border-white/15 bg-[#060C12] shadow-[0_30px_70px_rgba(0,0,0,0.85)]">
+            <img
+              src="/waitlist-screen.jpg"
+              alt="ZCrypt Wallet and Live Markets app screen"
+              class="h-auto w-full object-cover"
+            />
           </div>
 
           <!-- Bottom 3 Key Highlights -->
@@ -1546,11 +1429,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Footnote -->
-          <p class="mt-6 text-[11px] text-slate-400">
-            *Direct downloads available at zcrypt.ng • Non-custodial BIP-39 architecture
-          </p>
         </div>
       </div>
     </div>

@@ -159,6 +159,7 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Editorial Fluid Typography Scales */
     .hero-headline {
       font-size: clamp(2.15rem, 4.4vw, 3.6rem);
       line-height: 1.12;
@@ -202,6 +203,9 @@
     .ambient-coin-float {
       position: absolute;
       border-radius: 9999px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.32);
       animation: ambientDrift 10s ease-in-out infinite;
     }
 
@@ -219,6 +223,7 @@
       50% { transform: translateY(-14px) rotate(3deg); }
     }
 
+    /* Chiaroscuro Volumetric Spotlights */
     .studio-spotlight-hero {
       position: relative;
       z-index: 2;
@@ -235,6 +240,7 @@
         radial-gradient(ellipse 56% 46% at 14% 82%, var(--spotlight-cyan) 0%, transparent 68%);
     }
 
+    /* Luminous Hairline Section Divider */
     .luminous-divider {
       position: relative;
       z-index: 2;
@@ -264,6 +270,7 @@
       box-shadow: 0 0 14px 3px rgba(16, 185, 129, 0.65);
     }
 
+    /* Floating Capsule Header & Pill Buttons */
     .floating-pill-header {
       background: var(--header-bg);
       border: 1px solid var(--border-strong);
@@ -304,6 +311,7 @@
       color: var(--accent-cyan);
     }
 
+    /* Theme Pill States */
     .theme-pill-btn {
       color: var(--text-secondary);
       transition: background-color 0.2s ease, color 0.2s ease;
@@ -317,6 +325,7 @@
       font-weight: 800;
     }
 
+    /* Translucent Glassmorphic Cards */
     .glass-card {
       position: relative;
       background: var(--bg-card);
@@ -410,6 +419,7 @@
       filter: blur(8px);
     }
 
+    /* Orbiting Hero Coins */
     @keyframes coinDriftA {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-10px) rotate(4deg); }
@@ -425,6 +435,7 @@
       backdrop-filter: blur(8px);
     }
 
+    /* Live Horizontal Scrolling Market Ribbon */
     @keyframes tickerMarquee {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -448,6 +459,7 @@
       }
     }
 
+    /* Custom Thin Scrollbar inside iPhone Screen */
     .phone-scroll::-webkit-scrollbar { width: 3px; }
     .phone-scroll::-webkit-scrollbar-track { background: transparent; }
     .phone-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 9999px; }
@@ -459,9 +471,11 @@
   <!-- FULL-PAGE ANIMATED CRYPTO CANVAS & AMBIENT COIN / SNAPSHOT OVERLAY    -->
   <!-- ===================================================================== -->
   <canvas id="fullPageCryptoCanvas" aria-hidden="true"></canvas>
-  <div id="fullPageCryptoOverlay" class="hidden md:block" aria-hidden="true">
-    <!-- Borderless Ambient ZCrypt Mark (Desktop/Tablet Only) -->
-    <div id="ambientZCryptMark" class="ambient-coin-float left-[4%] top-[16%] flex h-11 w-11 items-center justify-center opacity-80" style="animation-delay:0s"></div>
+  <div id="fullPageCryptoOverlay" aria-hidden="true">
+    <!-- Ambient ZCrypt Emblem -->
+    <div class="ambient-coin-float left-[4%] top-[16%] flex h-12 w-12 items-center justify-center border border-emerald-400/25 bg-emerald-950/30 p-2" style="animation-delay:0s">
+      <img src="/logo.png" alt="" class="h-full w-full object-contain opacity-80" onerror="this.onerror=null; this.src='/favicon.png';" />
+    </div>
 
     <!-- Ambient Live Market Snapshot Card (Top Right) -->
     <div style="background-color: var(--bg-card); border-color: var(--border-hairline); animation-delay:1.6s" class="ambient-snapshot-card right-[3%] top-[34%] hidden border px-3.5 py-2.5 xl:block">
@@ -488,9 +502,16 @@
   <!-- ===================================================================== -->
   <header class="sticky top-3 z-40 px-4 sm:px-8">
     <div class="floating-pill-header mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full px-3.5 sm:px-5">
-      <!-- Left: Borderless ZCrypt Mark + Wordmark -->
+      <!-- Left: ZCrypt Logo + Wordmark -->
       <a href="#showcase" class="group flex min-w-0 shrink-0 items-center gap-2.5">
-        <div id="headerZCryptMark" class="flex h-9 w-9 shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-105"></div>
+        <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neonGreen/40 bg-[#071611] p-1.5 shadow-[0_0_20px_rgba(16,185,129,0.28)] transition group-hover:border-neonGreen">
+          <img
+            src="/logo.png"
+            alt="ZCrypt Logo"
+            class="h-full w-full object-contain"
+            onerror="this.onerror=null; this.src='/favicon.png';"
+          />
+        </div>
         <div class="flex flex-col">
           <span style="color: var(--text-primary);" class="font-sans text-sm font-extrabold uppercase leading-tight tracking-wide">
             ZCrypt
@@ -598,16 +619,16 @@
         </div>
 
         <!-- Sculpted Proof Metrics Bar -->
-        <div class="grid grid-cols-3 gap-3 pt-4 sm:gap-4">
-          <div class="glass-card rounded-2xl px-3.5 py-4 text-left sm:px-4">
+        <div class="grid grid-cols-3 gap-3.5 pt-3 sm:gap-5">
+          <div class="glass-card rounded-2xl px-4 py-4 text-left">
             <div class="tabular-nums text-sm font-extrabold text-neonGreen sm:text-lg">&lt; 45 sec</div>
             <div style="color: var(--text-muted);" class="mt-1 text-[11px] font-medium">NUBAN Settlement</div>
           </div>
-          <div class="glass-card rounded-2xl px-3.5 py-4 text-left sm:px-4">
+          <div class="glass-card rounded-2xl px-4 py-4 text-left">
             <div style="color: var(--text-primary);" class="tabular-nums text-sm font-extrabold sm:text-lg">100%</div>
             <div style="color: var(--text-muted);" class="mt-1 text-[11px] font-medium">Self-Custody Keys</div>
           </div>
-          <div class="glass-card rounded-2xl px-3.5 py-4 text-left sm:px-4">
+          <div class="glass-card rounded-2xl px-4 py-4 text-left">
             <div class="tabular-nums text-sm font-extrabold text-neonCyan sm:text-lg">Multi-Chain</div>
             <div style="color: var(--text-muted);" class="mt-1 text-[11px] font-medium">Expanding Chains &amp; NGN</div>
           </div>
@@ -620,8 +641,8 @@
 
       <!-- Right Column: Interactive iPhone 16 Pro Titanium Hardware Frame -->
       <div class="relative flex flex-col items-center lg:col-span-6">
-        <!-- Orbiting Official Crypto & NGN Coins Around the iPhone (Desktop/Tablet) -->
-        <div id="heroOrbitCoins" class="pointer-events-none absolute inset-0 mx-auto hidden max-w-[440px] sm:block" aria-hidden="true"></div>
+        <!-- Orbiting Official Crypto & NGN Coins Around the iPhone -->
+        <div id="heroOrbitCoins" class="pointer-events-none absolute inset-0 mx-auto max-w-[440px]" aria-hidden="true"></div>
 
         <!-- Titanium Finish Selector Pills -->
         <div role="group" aria-label="iPhone Titanium Finish" class="glass-card relative z-10 mb-5 inline-flex items-center gap-1.5 rounded-full p-1.5 text-[11px] font-bold">
@@ -655,6 +676,7 @@
 
         <!-- iPhone 16 Pro Chassis -->
         <div id="iphoneChassis" class="iphone-chassis titanium-desert relative z-10 mx-auto w-full max-w-[332px] sm:max-w-[350px]">
+          <!-- Hardware Side Buttons -->
           <div class="absolute -left-[3px] top-24 h-7 w-[3px] rounded-l bg-white/30"></div>
           <div class="absolute -left-[3px] top-36 h-12 w-[3px] rounded-l bg-white/30"></div>
           <div class="absolute -left-[3px] top-52 h-12 w-[3px] rounded-l bg-white/30"></div>
@@ -662,6 +684,7 @@
 
           <div class="iphone-bezel">
             <div class="iphone-oled flex h-[670px] flex-col justify-between">
+              <!-- Top iOS Status Bar + Dynamic Island -->
               <div class="relative z-20 flex items-center justify-between px-6 pb-2 pt-3 text-[11px] font-semibold text-white">
                 <span class="tabular-nums">22:29</span>
                 <div class="flex h-[24px] w-[96px] items-center justify-between rounded-full bg-black px-2.5 shadow-inner ring-1 ring-white/10">
@@ -676,6 +699,7 @@
                 </div>
               </div>
 
+              <!-- App Header inside Phone -->
               <div class="relative z-10 flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5">
                 <button
                   type="button"
@@ -700,8 +724,11 @@
                 </button>
               </div>
 
+              <!-- Dynamic App Screen Container -->
               <div id="phoneScreenBody" class="phone-scroll relative flex-1 overflow-y-auto px-4 py-3">
+                <!-- TAB 1: WALLET -->
                 <div id="phone-tab-wallet" class="space-y-3.5">
+                  <!-- Total Portfolio Balance Card -->
                   <div class="rounded-2xl border border-emerald-500/25 bg-gradient-to-br from-[#0F241D] via-[#0B131E] to-[#09121C] p-4 shadow-lg">
                     <div class="flex items-center justify-between text-[11px] text-slate-400">
                       <span>Total Sovereign Balance</span>
@@ -717,6 +744,7 @@
                       <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 font-semibold text-neonGreen">+4.82% (24h)</span>
                     </div>
 
+                    <!-- Primary Action Row -->
                     <div class="mt-3.5 grid grid-cols-4 gap-1.5 text-center">
                       <button
                         type="button"
@@ -749,6 +777,7 @@
                     </div>
                   </div>
 
+                  <!-- Multi-Chain Assets List -->
                   <div>
                     <div class="mb-2 flex items-center justify-between">
                       <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Multi-Chain Assets</span>
@@ -757,6 +786,7 @@
                     <div id="phoneAssetList" class="space-y-2"></div>
                   </div>
 
+                  <!-- Recent Activity -->
                   <div class="pt-1">
                     <div class="mb-2 flex items-center justify-between">
                       <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recent Settlements</span>
@@ -768,6 +798,7 @@
                   </div>
                 </div>
 
+                <!-- TAB 2: MARKETS -->
                 <div id="phone-tab-markets" class="hidden space-y-3">
                   <div class="flex items-center justify-between">
                     <div>
@@ -794,6 +825,7 @@
                   <div id="phoneMarketsList" class="space-y-2"></div>
                 </div>
 
+                <!-- TAB 3: SWAP -->
                 <div id="phone-tab-swap" class="hidden space-y-3">
                   <div class="flex items-center justify-between">
                     <h3 class="font-sans text-sm font-extrabold text-white">Instant Multi-Chain Swap</h3>
@@ -802,6 +834,7 @@
                     </span>
                   </div>
 
+                  <!-- From Box -->
                   <div class="rounded-2xl border border-white/10 bg-[#0D131D] p-3">
                     <div class="flex items-center justify-between text-[10px] text-slate-400">
                       <span>You Pay</span>
@@ -822,6 +855,7 @@
                     </div>
                   </div>
 
+                  <!-- Flip Button -->
                   <div class="flex justify-center">
                     <button
                       type="button"
@@ -833,6 +867,7 @@
                     </button>
                   </div>
 
+                  <!-- To Box -->
                   <div class="rounded-2xl border border-white/10 bg-[#0D131D] p-3">
                     <div class="flex items-center justify-between text-[10px] text-slate-400">
                       <span>You Receive (Est.)</span>
@@ -852,6 +887,7 @@
                     </div>
                   </div>
 
+                  <!-- Route Summary -->
                   <div class="space-y-1.5 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 text-[11px]">
                     <div class="flex justify-between text-slate-400">
                       <span>Exchange Rate</span>
@@ -872,6 +908,7 @@
                   </button>
                 </div>
 
+                <!-- TAB 4: ACCOUNT -->
                 <div id="phone-tab-account" class="hidden space-y-3">
                   <div class="rounded-2xl border border-white/10 bg-[#0D131D] p-3.5">
                     <div class="flex items-center gap-3">
@@ -935,7 +972,9 @@
                   <div class="space-y-4">
                     <div class="flex items-center justify-between border-b border-white/10 pb-3">
                       <div class="flex items-center gap-2.5">
-                        <div id="phoneDrawerZCryptMark" class="flex h-8 w-8 shrink-0 items-center justify-center"></div>
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-[#06090F] p-1.5">
+                          <img src="/logo.png" alt="ZCrypt" class="h-full w-full object-contain" onerror="this.onerror=null; this.src='/favicon.png';" />
+                        </div>
                         <div class="flex flex-col">
                           <span class="text-xs font-extrabold uppercase leading-tight tracking-wide text-white">ZCrypt</span>
                           <span class="text-[11px] font-normal leading-tight text-slate-400">ZCrypt Menu</span>
@@ -969,7 +1008,7 @@
                 </div>
               </aside>
 
-              <!-- Interactive Modal Overlay inside iPhone Screen -->
+              <!-- Interactive Modal Overlay inside iPhone Screen (NGN Ramp / KYC / Receive) -->
               <div
                 id="phoneModal"
                 role="dialog"
@@ -984,6 +1023,7 @@
                     <button type="button" onclick="closePhoneModal()" aria-label="Close Dialog" class="rounded-full bg-white/10 px-2.5 py-1 text-xs text-slate-300 hover:bg-white/20">✕</button>
                   </div>
 
+                  <!-- NGN Ramp Content -->
                   <div id="phoneModalRamp" class="space-y-3">
                     <div class="grid grid-cols-2 gap-1.5 rounded-xl bg-white/[0.05] p-1 text-xs font-bold">
                       <button id="rampTabBuy" type="button" onclick="setRampMode('buy')" class="rounded-lg bg-neonGreen py-1.5 text-darkOnNeon">Buy Crypto (NGN)</button>
@@ -1021,6 +1061,7 @@
                     </button>
                   </div>
 
+                  <!-- NIN / Biometric KYC Content -->
                   <div id="phoneModalKyc" class="hidden space-y-3 text-xs">
                     <div class="rounded-xl border border-neonGreen/25 bg-emerald-950/20 p-3 text-slate-200">
                       <div class="font-bold text-neonGreen">NDPA 2023 Compliant Verification</div>
@@ -1044,6 +1085,7 @@
                     </button>
                   </div>
 
+                  <!-- Receive Address Content -->
                   <div id="phoneModalReceive" class="hidden space-y-3 text-xs">
                     <div class="rounded-xl border border-white/10 bg-[#070A10] p-3 text-center">
                       <div class="text-[10px] uppercase tracking-wider text-slate-400">Universal Sovereign Handle</div>
@@ -1109,6 +1151,7 @@
           </p>
         </div>
 
+        <!-- Currency Toggle (NGN vs USD) + Timeframe Selector -->
         <div class="flex flex-wrap items-center gap-2.5">
           <div role="group" aria-label="Quote Currency" style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="inline-flex items-center rounded-full border p-1 text-xs font-bold backdrop-blur-xl">
             <button
@@ -1140,6 +1183,7 @@
         </div>
       </div>
 
+      <!-- Interactive Terminal Card -->
       <div class="glass-card rounded-3xl p-6 sm:p-9">
         <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-borderSubtle pb-6">
           <div id="terminalAssetTabs" class="flex flex-wrap items-center gap-2"></div>
@@ -1171,6 +1215,7 @@
         </div>
       </div>
 
+      <!-- 8-Currency Reference Rates Grid (7 Cryptos + NGN) -->
       <div id="ratesGrid" class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
     </div>
   </section>
@@ -1382,6 +1427,7 @@
 
       <div id="faqAccordion" class="space-y-4"></div>
 
+      <!-- Regulatory & Legal Tabs -->
       <div id="legal" class="glass-card mt-16 rounded-3xl p-7 sm:p-10">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-borderSubtle pb-5">
           <div role="tablist" aria-label="Legal and Compliance Documents" class="flex flex-wrap gap-2 text-xs font-bold">
@@ -1409,7 +1455,7 @@
     <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-6 text-xs sm:flex-row sm:items-center sm:px-10">
       <div class="space-y-1.5">
         <div class="flex items-center gap-2.5">
-          <span id="footerZCryptMark" class="inline-flex h-6 w-6 items-center justify-center"></span>
+          <img src="/logo.png" alt="ZCrypt Logo" class="h-6 w-6 object-contain" onerror="this.onerror=null; this.src='/favicon.png';" />
           <span class="font-display text-xl font-bold text-neonGreen">ZCrypt</span>
           <span style="color: var(--text-muted);">© <span id="footerYear"></span> ZCrypt Labs Limited (zcrypt.ng)</span>
         </div>
@@ -1437,8 +1483,10 @@
     >
       <div class="space-y-6">
         <div class="flex items-center justify-between border-b border-borderSubtle pb-4">
-          <div class="flex items-center gap-2.5">
-            <div id="siteDrawerZCryptMark" class="flex h-9 w-9 shrink-0 items-center justify-center"></div>
+          <div class="flex items-center gap-3">
+            <div style="background-color: var(--bg-card-elevated); border-color: var(--border-hairline);" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border p-1.5">
+              <img src="/logo.png" alt="ZCrypt" class="h-full w-full object-contain" onerror="this.onerror=null; this.src='/favicon.png';" />
+            </div>
             <div class="flex flex-col">
               <span style="color: var(--text-primary);" class="font-sans text-sm font-extrabold uppercase leading-tight tracking-wide">ZCrypt</span>
               <span style="color: var(--text-muted);" class="text-[11px] font-normal leading-tight">ZCrypt Menu</span>
@@ -1460,6 +1508,7 @@
           <a href="#waitlist" onclick="toggleSiteDrawer(false)" class="rounded-xl px-3 py-2 text-neonGreen hover:bg-emerald-500/10">Request Testers Link →</a>
         </nav>
 
+        <!-- Theme Appearance Control (Auto / Light / Dark) -->
         <div class="rounded-2xl border border-borderSubtle p-4">
           <div class="mb-2 flex items-center justify-between text-xs font-bold">
             <span style="color: var(--text-muted);">Appearance Mode</span>
@@ -1492,6 +1541,9 @@
     <div id="toastBody" style="color: var(--text-secondary);" class="mt-0.5 text-xs"></div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE LOGIC, LIVE COINGECKO SYNC & FULL-PAGE CRYPTO CANVAS       -->
+  <!-- ===================================================================== -->
   <script>
     const FX_USD_NGN = 1364.82;
 
@@ -1674,43 +1726,6 @@
       `
     };
 
-    function renderZCryptMark(sizeClass = 'h-7 w-7') {
-      return `
-        <span class="inline-flex ${sizeClass} shrink-0 items-center justify-center select-none" aria-hidden="true">
-          <svg viewBox="0 0 36 36" fill="none" class="h-full w-full">
-            <defs>
-              <linearGradient id="zcMarkGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#10B981" />
-                <stop offset="100%" stop-color="#22D3EE" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M8 9.5H27L11.5 26.5H28"
-              stroke="url(#zcMarkGrad)"
-              stroke-width="3.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <circle cx="27.5" cy="9.5" r="2.3" fill="#34F59B" />
-          </svg>
-        </span>
-      `;
-    }
-
-    function mountBorderlessMarks() {
-      const targets = [
-        { id: 'headerZCryptMark', cls: 'h-7 w-7' },
-        { id: 'ambientZCryptMark', cls: 'h-9 w-9' },
-        { id: 'phoneDrawerZCryptMark', cls: 'h-6 w-6' },
-        { id: 'siteDrawerZCryptMark', cls: 'h-7 w-7' },
-        { id: 'footerZCryptMark', cls: 'h-5 w-5' }
-      ];
-      targets.forEach(({ id, cls }) => {
-        const el = document.getElementById(id);
-        if (el) el.innerHTML = renderZCryptMark(cls);
-      });
-    }
-
     function getTokenFallbackSvg(symbol) {
       const svgs = {
         BTC: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" d="M22.5 14.1c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.6-.4-.7 2.7c-.3-.1-.7-.2-1-.2l-2.2-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c.1 0 .2.1.3.1l-.3-.1-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5c.4.1.8.2 1.2.3l-.7 2.8 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.8c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-3.9 1.1-.3 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .7l.9-3.6c1.1.3 4.6.8 4.1 2.9zm.5-5.3c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.7 3.4 2.5z"/></svg>`,
@@ -1744,6 +1759,7 @@
       `;
     }
 
+    // State Variables
     let walletHidden = false;
     let rateCurrency = 'NGN';
     let selectedTerminalAsset = 'BTC';
@@ -2579,7 +2595,7 @@
       container.innerHTML = nodes
         .map(
           (n) => `
-          <div class="ambient-coin-float ${n.cls} flex items-center justify-center p-1" style="animation-delay:${n.delay}">
+          <div class="ambient-coin-float ${n.cls} flex items-center justify-center border border-white/15 bg-black/25 p-1.5" style="animation-delay:${n.delay}">
             ${renderTokenIcon(n.symbol, 'h-full w-full')}
           </div>
         `
@@ -2682,7 +2698,6 @@
     });
 
     // Boot Sequence
-    mountBorderlessMarks();
     applyThemeMode(currentThemePref);
     document.getElementById('footerYear').textContent = new Date().getFullYear();
 

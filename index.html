@@ -68,9 +68,9 @@
     :root,
     html.dark {
       --bg-page: #05080C;
-      --bg-card: rgba(11, 17, 26, 0.48);
-      --bg-card-elevated: rgba(18, 28, 41, 0.62);
-      --pill-shell: rgba(14, 21, 31, 0.56);
+      --bg-card: rgba(11, 17, 26, 0.54);
+      --bg-card-elevated: rgba(18, 28, 41, 0.68);
+      --pill-shell: rgba(14, 21, 31, 0.62);
       --text-primary: #F8FAFC;
       --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
@@ -83,14 +83,14 @@
       --spotlight-cyan: rgba(34, 211, 238, 0.14);
       --shadow-card: 0 26px 68px -20px rgba(0, 0, 0, 0.78), 0 8px 26px -10px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       --backdrop-visual-opacity: 0.86;
-      --header-bg: rgba(10, 15, 22, 0.56);
+      --header-bg: rgba(10, 15, 22, 0.62);
     }
 
     html.light {
       --bg-page: #EBF3EF;
-      --bg-card: rgba(255, 255, 255, 0.54);
-      --bg-card-elevated: rgba(242, 249, 245, 0.68);
-      --pill-shell: rgba(255, 255, 255, 0.62);
+      --bg-card: rgba(255, 255, 255, 0.62);
+      --bg-card-elevated: rgba(242, 249, 245, 0.76);
+      --pill-shell: rgba(255, 255, 255, 0.68);
       --text-primary: #09111B;
       --text-secondary: #243244;
       --text-muted: #4B5B70;
@@ -103,7 +103,7 @@
       --spotlight-cyan: rgba(2, 132, 199, 0.13);
       --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94);
       --backdrop-visual-opacity: 0.72;
-      --header-bg: rgba(255, 255, 255, 0.60);
+      --header-bg: rgba(255, 255, 255, 0.68);
     }
 
     *, *::before, *::after {
@@ -127,6 +127,14 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent-emerald);
+      outline-offset: 2px;
     }
 
     p {
@@ -303,6 +311,20 @@
       color: var(--accent-cyan);
     }
 
+    /* Theme Pill States */
+    .theme-pill-btn {
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .theme-pill-btn:hover {
+      color: var(--accent-emerald);
+    }
+    .theme-pill-btn[aria-pressed="true"] {
+      background-color: var(--accent-emerald);
+      color: #03150E;
+      font-weight: 800;
+    }
+
     /* Translucent Glassmorphic Cards */
     .glass-card {
       position: relative;
@@ -427,6 +449,16 @@
       animation-play-state: paused;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-coin-float,
+      .ambient-snapshot-card,
+      .coin-drift-a,
+      .coin-drift-b,
+      .ticker-marquee {
+        animation: none;
+      }
+    }
+
     /* Custom Thin Scrollbar inside iPhone Screen */
     .phone-scroll::-webkit-scrollbar { width: 3px; }
     .phone-scroll::-webkit-scrollbar-track { background: transparent; }
@@ -468,10 +500,10 @@
   <!-- ===================================================================== -->
   <!-- 1. FLOATING CAPSULE NAVIGATION BAR (STRICTLY SINGLE-LINE)             -->
   <!-- ===================================================================== -->
-  <header class="sticky top-3 z-50 px-4 sm:px-8">
+  <header class="sticky top-3 z-40 px-4 sm:px-8">
     <div class="floating-pill-header mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full px-3.5 sm:px-5">
       <!-- Left: ZCrypt Logo + Wordmark -->
-      <a href="#showcase" class="flex min-w-0 shrink-0 items-center gap-2.5 group">
+      <a href="#showcase" class="group flex min-w-0 shrink-0 items-center gap-2.5">
         <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neonGreen/40 bg-[#071611] p-1.5 shadow-[0_0_20px_rgba(16,185,129,0.28)] transition group-hover:border-neonGreen">
           <img
             src="/logo.png"
@@ -481,7 +513,7 @@
           />
         </div>
         <div class="flex flex-col">
-          <span style="color: var(--text-primary);" class="font-sans text-sm font-extrabold uppercase tracking-wide leading-tight">
+          <span style="color: var(--text-primary);" class="font-sans text-sm font-extrabold uppercase leading-tight tracking-wide">
             ZCrypt
           </span>
           <span style="color: var(--text-muted);" class="text-[11px] font-normal leading-tight">
@@ -491,7 +523,7 @@
       </a>
 
       <!-- Center: Desktop Navigation Links -->
-      <nav style="color: var(--text-secondary);" class="hidden items-center gap-6 text-xs font-semibold tracking-wide lg:flex">
+      <nav aria-label="Primary Navigation" style="color: var(--text-secondary);" class="hidden items-center gap-6 text-xs font-semibold tracking-wide lg:flex">
         <a href="#showcase" class="transition hover:text-neonGreen">Live App</a>
         <a href="#market-terminal" class="transition hover:text-neonGreen">Markets</a>
         <a href="#daily-briefs" class="transition hover:text-neonGreen">Daily Briefs</a>
@@ -503,17 +535,19 @@
       <!-- Right: Adaptive Theme Switcher + Single Pill CTA + Clean Hamburger Trigger -->
       <div class="flex shrink-0 items-center gap-2">
         <div
+          role="group"
+          aria-label="Theme Mode"
           style="background-color: var(--bg-card); border-color: var(--border-hairline);"
           class="hidden items-center rounded-full border p-0.5 text-[11px] font-bold sm:flex"
           title="Theme Mode (Auto syncs with phone/OS)"
         >
-          <button id="theme-btn-auto" type="button" onclick="setThemePreference('auto')" class="rounded-full px-2.5 py-1 transition">
+          <button id="theme-btn-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto')" class="theme-pill-btn rounded-full px-2.5 py-1">
             Auto
           </button>
-          <button id="theme-btn-light" type="button" onclick="setThemePreference('light')" aria-label="Light Mode" class="rounded-full px-2 py-1 transition">
+          <button id="theme-btn-light" type="button" aria-pressed="false" onclick="setThemePreference('light')" aria-label="Light Mode" class="theme-pill-btn rounded-full px-2 py-1">
             ☀
           </button>
-          <button id="theme-btn-dark" type="button" onclick="setThemePreference('dark')" aria-label="Dark Mode" class="rounded-full px-2 py-1 transition">
+          <button id="theme-btn-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark')" aria-label="Dark Mode" class="theme-pill-btn rounded-full px-2 py-1">
             ☾
           </button>
         </div>
@@ -530,6 +564,7 @@
           type="button"
           onclick="toggleSiteDrawer(true)"
           aria-label="Open Navigation Menu"
+          aria-controls="siteDrawerBackdrop"
           style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);"
           class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition hover:border-neonGreen/60"
         >
@@ -610,7 +645,7 @@
         <div id="heroOrbitCoins" class="pointer-events-none absolute inset-0 mx-auto max-w-[440px]" aria-hidden="true"></div>
 
         <!-- Titanium Finish Selector Pills -->
-        <div class="glass-card relative z-10 mb-5 inline-flex items-center gap-1.5 rounded-full p-1.5 text-[11px] font-bold">
+        <div role="group" aria-label="iPhone Titanium Finish" class="glass-card relative z-10 mb-5 inline-flex items-center gap-1.5 rounded-full p-1.5 text-[11px] font-bold">
           <button
             id="finish-desert"
             type="button"
@@ -650,10 +685,10 @@
           <div class="iphone-bezel">
             <div class="iphone-oled flex h-[670px] flex-col justify-between">
               <!-- Top iOS Status Bar + Dynamic Island -->
-              <div class="relative z-20 flex items-center justify-between px-6 pt-3 pb-2 text-[11px] font-semibold text-white">
+              <div class="relative z-20 flex items-center justify-between px-6 pb-2 pt-3 text-[11px] font-semibold text-white">
                 <span class="tabular-nums">22:29</span>
                 <div class="flex h-[24px] w-[96px] items-center justify-between rounded-full bg-black px-2.5 shadow-inner ring-1 ring-white/10">
-                  <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
                   <span class="h-2.5 w-2.5 rounded-full bg-[#111827] ring-1 ring-indigo-500/40"></span>
                 </div>
                 <div class="flex items-center gap-1.5">
@@ -810,7 +845,9 @@
                         id="swapFromAmount"
                         type="number"
                         value="500"
-                        min="1"
+                        min="0.01"
+                        step="any"
+                        aria-label="Amount to swap"
                         oninput="recalculatePhoneSwap()"
                         class="w-1/2 bg-transparent tabular-nums text-xl font-extrabold text-white focus:outline-none"
                       />
@@ -927,6 +964,7 @@
               <!-- Slide-Out App Menu Drawer (Inside iPhone Screen) -->
               <aside
                 id="phoneDrawer"
+                aria-label="ZCrypt App Menu"
                 class="absolute inset-0 z-30 hidden bg-black/75 backdrop-blur-sm transition-opacity"
                 onclick="if(event.target === this) togglePhoneDrawer(false)"
               >
@@ -938,8 +976,8 @@
                           <img src="/logo.png" alt="ZCrypt" class="h-full w-full object-contain" onerror="this.onerror=null; this.src='/favicon.png';" />
                         </div>
                         <div class="flex flex-col">
-                          <span class="text-xs font-extrabold uppercase tracking-wide text-white leading-tight">ZCrypt</span>
-                          <span class="text-[11px] font-normal text-slate-400 leading-tight">ZCrypt Menu</span>
+                          <span class="text-xs font-extrabold uppercase leading-tight tracking-wide text-white">ZCrypt</span>
+                          <span class="text-[11px] font-normal leading-tight text-slate-400">ZCrypt Menu</span>
                         </div>
                       </div>
                       <button type="button" onclick="togglePhoneDrawer(false)" aria-label="Close App Menu" class="p-1 text-slate-400 transition hover:text-white">
@@ -973,13 +1011,16 @@
               <!-- Interactive Modal Overlay inside iPhone Screen (NGN Ramp / KYC / Receive) -->
               <div
                 id="phoneModal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="phoneModalTitle"
                 class="absolute inset-0 z-40 hidden items-end bg-black/80 p-3 backdrop-blur-sm"
                 onclick="if(event.target === this) closePhoneModal()"
               >
                 <div class="w-full rounded-3xl border border-white/15 bg-[#0B1018] p-4 text-white shadow-2xl">
                   <div class="mb-3 flex items-center justify-between">
                     <span id="phoneModalTitle" class="text-sm font-extrabold text-white">Instant NGN Fiat Ramp</span>
-                    <button type="button" onclick="closePhoneModal()" class="rounded-full bg-white/10 px-2.5 py-1 text-xs text-slate-300">✕</button>
+                    <button type="button" onclick="closePhoneModal()" aria-label="Close Dialog" class="rounded-full bg-white/10 px-2.5 py-1 text-xs text-slate-300 hover:bg-white/20">✕</button>
                   </div>
 
                   <!-- NGN Ramp Content -->
@@ -999,6 +1040,9 @@
                           id="rampNgnInput"
                           type="number"
                           value="150000"
+                          min="100"
+                          step="any"
+                          aria-label="Amount in Nigerian Naira"
                           oninput="recalculatePhoneRamp()"
                           class="w-full bg-transparent tabular-nums text-lg font-extrabold text-white focus:outline-none"
                         />
@@ -1087,7 +1131,7 @@
   <!-- ===================================================================== -->
   <!-- 3. LIVE SCROLLING MARKET TICKER TAPE (ALL 8 CURRENCIES)               -->
   <!-- ===================================================================== -->
-  <div style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="relative z-10 overflow-hidden border-y py-3.5 backdrop-blur-xl">
+  <div aria-label="Live Market Ticker" style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="relative z-10 overflow-hidden border-y py-3.5 backdrop-blur-xl">
     <div id="liveTickerTrack" class="ticker-marquee flex items-center gap-8 px-4 text-xs font-bold"></div>
   </div>
 
@@ -1109,7 +1153,7 @@
 
         <!-- Currency Toggle (NGN vs USD) + Timeframe Selector -->
         <div class="flex flex-wrap items-center gap-2.5">
-          <div style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="inline-flex items-center rounded-full border p-1 text-xs font-bold backdrop-blur-xl">
+          <div role="group" aria-label="Quote Currency" style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="inline-flex items-center rounded-full border p-1 text-xs font-bold backdrop-blur-xl">
             <button
               id="rateBtnNgn"
               type="button"
@@ -1130,11 +1174,11 @@
             </button>
           </div>
 
-          <div style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="inline-flex items-center rounded-full border p-1 text-xs font-bold backdrop-blur-xl">
-            <button type="button" onclick="setTerminalTimeframe('1H')" id="tf-1H" class="rounded-full px-3 py-1.5 transition">1H</button>
+          <div role="group" aria-label="Chart Timeframe" style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="inline-flex items-center rounded-full border p-1 text-xs font-bold backdrop-blur-xl">
+            <button type="button" onclick="setTerminalTimeframe('1H')" id="tf-1H" style="color: var(--text-secondary);" class="rounded-full px-3 py-1.5 transition hover:text-neonGreen">1H</button>
             <button type="button" onclick="setTerminalTimeframe('24H')" id="tf-24H" class="rounded-full bg-neonGreen px-3 py-1.5 text-darkOnNeon transition">24H</button>
-            <button type="button" onclick="setTerminalTimeframe('7D')" id="tf-7D" class="rounded-full px-3 py-1.5 transition">7D</button>
-            <button type="button" onclick="setTerminalTimeframe('1M')" id="tf-1M" class="rounded-full px-3 py-1.5 transition">1M</button>
+            <button type="button" onclick="setTerminalTimeframe('7D')" id="tf-7D" style="color: var(--text-secondary);" class="rounded-full px-3 py-1.5 transition hover:text-neonGreen">7D</button>
+            <button type="button" onclick="setTerminalTimeframe('1M')" id="tf-1M" style="color: var(--text-secondary);" class="rounded-full px-3 py-1.5 transition hover:text-neonGreen">1M</button>
           </div>
         </div>
       </div>
@@ -1144,15 +1188,15 @@
         <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-borderSubtle pb-6">
           <div id="terminalAssetTabs" class="flex flex-wrap items-center gap-2"></div>
           <div class="text-right">
-            <div id="terminalPriceDisplay" style="color: var(--text-primary);" class="tabular-nums text-xl font-extrabold sm:text-2xl">$96,420.00</div>
-            <div id="terminalChangeDisplay" class="tabular-nums text-xs font-bold text-neonGreen">+3.42% (24H) • Live CoinGecko Sync</div>
+            <div id="terminalPriceDisplay" style="color: var(--text-primary);" class="tabular-nums text-xl font-extrabold sm:text-2xl">₦131,595,942.40</div>
+            <div id="terminalChangeDisplay" class="tabular-nums text-xs font-bold text-neonGreen">+3.42% (24H) • Bitcoin Mainnet</div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div class="lg:col-span-8">
             <div class="relative h-[280px] w-full sm:h-[320px]">
-              <canvas id="terminalChartCanvas" class="h-full w-full"></canvas>
+              <canvas id="terminalChartCanvas" aria-label="Asset Price Chart" class="h-full w-full"></canvas>
             </div>
           </div>
           <div class="flex flex-col justify-between space-y-4 lg:col-span-4">
@@ -1352,7 +1396,7 @@
           </button>
         </form>
 
-        <div id="waitlistSuccessBanner" class="mt-7 hidden rounded-2xl border border-emerald-400/40 bg-emerald-500/15 p-4 text-sm">
+        <div id="waitlistSuccessBanner" role="status" aria-live="polite" class="mt-7 hidden rounded-2xl border border-emerald-400/40 bg-emerald-500/15 p-4 text-sm">
           <div class="font-extrabold text-neonGreen">You’re on the Priority Tester Roster!</div>
           <p style="color: var(--text-secondary);" class="mt-1 text-xs leading-relaxed">
             Your testers link request has been logged for <strong id="confirmedHandleText" style="color: var(--text-primary);"></strong> and routed to <span class="font-semibold text-neonGreen">support@zcrypt.ng</span>.
@@ -1386,20 +1430,20 @@
       <!-- Regulatory & Legal Tabs -->
       <div id="legal" class="glass-card mt-16 rounded-3xl p-7 sm:p-10">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-borderSubtle pb-5">
-          <div class="flex flex-wrap gap-2 text-xs font-bold">
-            <button type="button" onclick="switchLegalTab('privacy')" id="legal-tab-privacy" class="rounded-full bg-neonGreen px-4 py-1.5 text-darkOnNeon transition">
+          <div role="tablist" aria-label="Legal and Compliance Documents" class="flex flex-wrap gap-2 text-xs font-bold">
+            <button type="button" role="tab" aria-selected="true" onclick="switchLegalTab('privacy')" id="legal-tab-privacy" class="rounded-full bg-neonGreen px-4 py-1.5 text-darkOnNeon transition">
               Privacy Policy (NDPA 2023)
             </button>
-            <button type="button" onclick="switchLegalTab('terms')" id="legal-tab-terms" class="pill-cta-secondary rounded-full px-4 py-1.5 transition">
+            <button type="button" role="tab" aria-selected="false" onclick="switchLegalTab('terms')" id="legal-tab-terms" class="pill-cta-secondary rounded-full px-4 py-1.5 transition">
               Terms of Service
             </button>
-            <button type="button" onclick="switchLegalTab('aml')" id="legal-tab-aml" class="pill-cta-secondary rounded-full px-4 py-1.5 transition">
+            <button type="button" role="tab" aria-selected="false" onclick="switchLegalTab('aml')" id="legal-tab-aml" class="pill-cta-secondary rounded-full px-4 py-1.5 transition">
               AML / KYC Standards
             </button>
           </div>
           <span style="color: var(--text-muted);" class="text-xs">Compliance &amp; Governance: <strong class="text-neonCyan">admin@zcrypt.ng</strong></span>
         </div>
-        <div id="legalContentBody" style="color: var(--text-secondary);" class="space-y-4 text-sm leading-[1.88]"></div>
+        <div id="legalContentBody" role="tabpanel" style="color: var(--text-secondary);" class="space-y-4 text-sm leading-[1.88]"></div>
       </div>
     </div>
   </section>
@@ -1431,7 +1475,7 @@
   <!-- ===================================================================== -->
   <!-- SITE SLIDE-OUT DRAWER (MOBILE & DESKTOP MENU + THEME SWITCHER)        -->
   <!-- ===================================================================== -->
-  <div id="siteDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm" onclick="if(event.target === this) toggleSiteDrawer(false)">
+  <div id="siteDrawerBackdrop" role="dialog" aria-modal="true" aria-label="Site Navigation" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm" onclick="if(event.target === this) toggleSiteDrawer(false)">
     <div
       id="siteDrawerPanel"
       style="background-color: var(--bg-page); border-color: var(--border-strong);"
@@ -1444,7 +1488,7 @@
               <img src="/logo.png" alt="ZCrypt" class="h-full w-full object-contain" onerror="this.onerror=null; this.src='/favicon.png';" />
             </div>
             <div class="flex flex-col">
-              <span style="color: var(--text-primary);" class="font-sans text-sm font-extrabold uppercase tracking-wide leading-tight">ZCrypt</span>
+              <span style="color: var(--text-primary);" class="font-sans text-sm font-extrabold uppercase leading-tight tracking-wide">ZCrypt</span>
               <span style="color: var(--text-muted);" class="text-[11px] font-normal leading-tight">ZCrypt Menu</span>
             </div>
           </div>
@@ -1470,10 +1514,10 @@
             <span style="color: var(--text-muted);">Appearance Mode</span>
             <span id="activeThemeBadge" class="text-neonGreen">Auto</span>
           </div>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button id="drawer-theme-auto" type="button" onclick="setThemePreference('auto')">Auto</button>
-            <button id="drawer-theme-light" type="button" onclick="setThemePreference('light')">Light</button>
-            <button id="drawer-theme-dark" type="button" onclick="setThemePreference('dark')">Dark</button>
+          <div role="group" aria-label="Drawer Theme Mode" class="grid grid-cols-3 gap-1.5">
+            <button id="drawer-theme-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Auto</button>
+            <button id="drawer-theme-light" type="button" aria-pressed="false" onclick="setThemePreference('light')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Light</button>
+            <button id="drawer-theme-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Dark</button>
           </div>
         </div>
       </div>
@@ -1488,6 +1532,8 @@
   <!-- Luxury Toast Notification -->
   <div
     id="luxuryToast"
+    role="status"
+    aria-live="polite"
     style="background-color: var(--bg-card-elevated); border-color: var(--border-strong);"
     class="pointer-events-none fixed bottom-5 right-5 z-50 max-w-sm translate-y-6 rounded-2xl border p-4 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-300"
   >
@@ -1760,17 +1806,8 @@
         const selected = pref === mode;
         const topBtn = document.getElementById(`theme-btn-${mode}`);
         const drawerBtn = document.getElementById(`drawer-theme-${mode}`);
-        if (topBtn) {
-          topBtn.className = selected
-            ? 'rounded-full bg-neonGreen px-2.5 py-1 text-[11px] font-extrabold text-darkOnNeon transition'
-            : 'rounded-full px-2 py-1 text-[11px] font-bold transition hover:text-neonGreen';
-          topBtn.style.color = selected ? '' : 'var(--text-secondary)';
-        }
-        if (drawerBtn) {
-          drawerBtn.className = selected
-            ? 'rounded-xl bg-neonGreen py-1.5 text-xs font-extrabold text-darkOnNeon transition'
-            : 'rounded-xl border border-borderSubtle py-1.5 text-xs font-bold transition';
-        }
+        if (topBtn) topBtn.setAttribute('aria-pressed', String(selected));
+        if (drawerBtn) drawerBtn.setAttribute('aria-pressed', String(selected));
       });
 
       renderTerminalChart();
@@ -1820,7 +1857,8 @@
     }
 
     function formatMoney(num, decimals = 2) {
-      return Number(num || 0).toLocaleString('en-US', {
+      const safe = Number.isFinite(Number(num)) ? Number(num) : 0;
+      return safe.toLocaleString('en-US', {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
       });
@@ -1939,7 +1977,7 @@
                 <div class="font-bold text-white">${act.title}</div>
                 <div class="text-[10px] text-neonGreen">${act.sub}</div>
               </div>
-              <button type="button" onclick="deletePhoneActivity(${idx})" class="rounded-lg bg-white/5 px-2 py-1 text-[10px] text-slate-400 hover:text-rose-400" title="Remove">
+              <button type="button" onclick="deletePhoneActivity(${idx})" aria-label="Remove settlement" class="rounded-lg bg-white/5 px-2 py-1 text-[10px] text-slate-400 hover:text-rose-400">
                 ✕
               </button>
             </div>
@@ -1959,6 +1997,7 @@
         sub: 'Paystack NUBAN Settled • 18s'
       });
       renderWalletTab();
+      recalculatePhoneSwap();
       showToast('Instant NGN Settlement', `₦250,000 converted to ${formatMoney(usdcCredited, 2)} USDC in 18 seconds.`);
     }
 
@@ -2055,21 +2094,26 @@
     function recalculatePhoneSwap() {
       const fromAsset = ASSETS.find((a) => a.symbol === swapFromSymbol) || ASSETS[3];
       const toAsset = ASSETS.find((a) => a.symbol === swapToSymbol) || ASSETS[4];
-      const amt = parseFloat(document.getElementById('swapFromAmount').value) || 0;
+      const raw = parseFloat(document.getElementById('swapFromAmount').value);
+      const amt = Number.isFinite(raw) && raw > 0 ? raw : 0;
       const rate = (fromAsset.priceUsd / toAsset.priceUsd) * 0.9985;
       const out = amt * rate;
 
-      document.getElementById('swapFromBalance').textContent = `Bal: ${formatMoney(fromAsset.balance, 2)} ${fromAsset.symbol}`;
+      document.getElementById('swapFromBalance').textContent = `Bal: ${formatMoney(fromAsset.balance, fromAsset.symbol === 'BTC' ? 4 : 2)} ${fromAsset.symbol}`;
       document.getElementById('swapToSymbol').textContent = toAsset.symbol;
       document.getElementById('swapToNetwork').textContent = toAsset.network;
       document.getElementById('swapToIcon').innerHTML = renderTokenIcon(toAsset.symbol, 'h-4 w-4');
-      document.getElementById('swapToAmount').textContent = formatMoney(out, out < 1 ? 5 : 2);
+      document.getElementById('swapToAmount').textContent = formatMoney(out, out > 0 && out < 1 ? 5 : 2);
       document.getElementById('swapRateLine').textContent = `1 ${fromAsset.symbol} = ${formatMoney(rate, rate < 0.01 ? 6 : 4)} ${toAsset.symbol}`;
     }
 
     function executePhoneSwap() {
-      const amt = parseFloat(document.getElementById('swapFromAmount').value) || 0;
-      if (amt <= 0) return;
+      const raw = parseFloat(document.getElementById('swapFromAmount').value);
+      const amt = Number.isFinite(raw) && raw > 0 ? raw : 0;
+      if (amt <= 0) {
+        showToast('Enter Swap Amount', 'Enter a positive amount to preview and sign a swap.');
+        return;
+      }
       const outText = document.getElementById('swapToAmount').textContent;
       phoneActivities.unshift({
         title: `Swapped ${formatMoney(amt, 2)} ${swapFromSymbol} → ${outText} ${swapToSymbol}`,
@@ -2116,14 +2160,19 @@
     }
 
     function recalculatePhoneRamp() {
-      const ngn = parseFloat(document.getElementById('rampNgnInput').value) || 0;
+      const raw = parseFloat(document.getElementById('rampNgnInput').value);
+      const ngn = Number.isFinite(raw) && raw > 0 ? raw : 0;
       const usdc = ngn / FX_USD_NGN;
       document.getElementById('rampUsdcOutput').textContent = `${formatMoney(usdc, 2)} USDC`;
     }
 
     function confirmPhoneRamp() {
-      const ngn = parseFloat(document.getElementById('rampNgnInput').value) || 0;
-      if (ngn <= 0) return;
+      const raw = parseFloat(document.getElementById('rampNgnInput').value);
+      const ngn = Number.isFinite(raw) && raw > 0 ? raw : 0;
+      if (ngn <= 0) {
+        showToast('Enter Naira Amount', 'Enter an amount in NGN to simulate a settlement.');
+        return;
+      }
       const usdc = ngn / FX_USD_NGN;
       const usdcAsset = ASSETS.find((a) => a.symbol === 'USDC');
       if (usdcAsset) {
@@ -2137,6 +2186,7 @@
         sub: 'Paystack / NUBAN Instant Rail'
       });
       renderWalletTab();
+      recalculatePhoneSwap();
       closePhoneModal();
       switchPhoneTab('wallet');
       showToast(
@@ -2147,14 +2197,18 @@
 
     function copyWalletAddress() {
       const addr = '0x94F8c21E7bA04D928aE31B89c7210D4F8e91A3C2';
-      const el = document.createElement('textarea');
-      el.value = addr;
-      document.body.appendChild(el);
-      el.select();
-      try {
-        document.execCommand('copy');
-      } catch (_) {}
-      document.body.removeChild(el);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(addr).catch(() => {});
+      } else {
+        const el = document.createElement('textarea');
+        el.value = addr;
+        document.body.appendChild(el);
+        el.select();
+        try {
+          document.execCommand('copy');
+        } catch (_) {}
+        document.body.removeChild(el);
+      }
       closePhoneModal();
       showToast('Sovereign Address Copied', 'Copied 0x94F8...A3C2 to clipboard.');
     }
@@ -2270,14 +2324,14 @@
       if (!canvas) return;
       const rect = canvas.parentElement.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.max(280, Math.round(rect.width * dpr));
-      canvas.height = Math.max(220, Math.round(rect.height * dpr));
+      const w = Math.max(240, Math.round(rect.width));
+      const h = Math.max(200, Math.round(rect.height));
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
 
       const ctx = canvas.getContext('2d');
       ctx.save();
       ctx.scale(dpr, dpr);
-      const w = rect.width;
-      const h = rect.height;
       ctx.clearRect(0, 0, w, h);
 
       const tfFactor = selectedTimeframe === '1H' ? 0.35 : selectedTimeframe === '7D' ? 1.4 : selectedTimeframe === '1M' ? 2.2 : 1;
@@ -2441,6 +2495,9 @@
         <div class="glass-card rounded-2xl">
           <button
             type="button"
+            aria-expanded="false"
+            aria-controls="faq-body-${idx}"
+            id="faq-btn-${idx}"
             onclick="toggleFaq(${idx})"
             class="flex w-full items-center justify-between px-7 py-5 text-left"
           >
@@ -2458,19 +2515,22 @@
     function toggleFaq(idx) {
       const body = document.getElementById(`faq-body-${idx}`);
       const icon = document.getElementById(`faq-icon-${idx}`);
-      const isOpen = !body.classList.contains('hidden');
-      body.classList.toggle('hidden', isOpen);
-      icon.textContent = isOpen ? '+' : '−';
+      const btn = document.getElementById(`faq-btn-${idx}`);
+      const willOpen = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !willOpen);
+      icon.textContent = willOpen ? '−' : '+';
+      if (btn) btn.setAttribute('aria-expanded', String(willOpen));
     }
 
     function switchLegalTab(tab) {
       ['privacy', 'terms', 'aml'].forEach((t) => {
         const btn = document.getElementById(`legal-tab-${t}`);
         if (!btn) return;
-        btn.className =
-          t === tab
-            ? 'rounded-full bg-neonGreen px-4 py-1.5 text-darkOnNeon transition'
-            : 'pill-cta-secondary rounded-full px-4 py-1.5 transition';
+        const active = t === tab;
+        btn.setAttribute('aria-selected', String(active));
+        btn.className = active
+          ? 'rounded-full bg-neonGreen px-4 py-1.5 text-darkOnNeon transition'
+          : 'pill-cta-secondary rounded-full px-4 py-1.5 transition';
       });
       document.getElementById('legalContentBody').innerHTML = LEGAL_DOCS[tab] || LEGAL_DOCS.privacy;
     }
@@ -2508,6 +2568,8 @@
         renderLiveTickerTape();
         renderTerminalChart();
         renderRatesGrid();
+        recalculatePhoneSwap();
+        recalculatePhoneRamp();
         if (manualToast) {
           showToast('Live Markets Synced', 'Updated real-time USD & NGN rates from CoinGecko.');
         }
@@ -2615,6 +2677,25 @@
 
       ctx.restore();
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const phoneModal = document.getElementById('phoneModal');
+        if (phoneModal && !phoneModal.classList.contains('hidden')) {
+          closePhoneModal();
+          return;
+        }
+        const phoneDrawer = document.getElementById('phoneDrawer');
+        if (phoneDrawer && !phoneDrawer.classList.contains('hidden')) {
+          togglePhoneDrawer(false);
+          return;
+        }
+        const siteBackdrop = document.getElementById('siteDrawerBackdrop');
+        if (siteBackdrop && !siteBackdrop.classList.contains('hidden')) {
+          toggleSiteDrawer(false);
+        }
+      }
+    });
 
     // Boot Sequence
     applyThemeMode(currentThemePref);

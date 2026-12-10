@@ -1693,8 +1693,8 @@
     const FX_USD_NGN = 1364.82;
 
     const ZCRYPT_DOWNLOAD_CONFIG = {
-      androidApkUrl: 'https://expo.dev/artifacts/eas/zcrypt-android-preview.apk',
-      iosPreviewUrl: 'https://expo.dev/preview/zcrypt-ios'
+      androidApkUrl: 'https://expo.dev/accounts/tans.the.creator/projects/z-crypt/builds/29226555-d161-439b-86fc-e20ce8eacaa3',
+      iosPreviewUrl: '#waitlist'
     };
 
     const ASSETS = [
@@ -2012,18 +2012,23 @@
       const label = isAndroid ? 'Android APK' : 'iOS Preview / TestFlight';
       const banner = document.getElementById('downloadStatusBanner');
       const statusText = document.getElementById('downloadStatusText');
+      const isExternalUrl = typeof targetUrl === 'string' && targetUrl.startsWith('http');
 
       if (banner && statusText) {
-        statusText.textContent = `${label} link launched: ${targetUrl}`;
+        statusText.textContent = isExternalUrl
+          ? `${label} link launched: ${targetUrl}`
+          : `${label} is coming soon—Android build link is live now.`;
         banner.classList.remove('hidden');
       }
 
       showToast(
-        isAndroid ? 'Android APK Download' : 'iOS Preview Link',
-        `Opening ${label} (${targetUrl}).`
+        isAndroid ? 'Android APK Download' : 'iOS Preview Status',
+        isExternalUrl
+          ? `Opening ${label} (${targetUrl}).`
+          : 'iOS preview build is not published yet. Android build is available.'
       );
 
-      if (targetUrl) {
+      if (isExternalUrl) {
         window.open(targetUrl, '_blank', 'noopener,noreferrer');
       }
     }

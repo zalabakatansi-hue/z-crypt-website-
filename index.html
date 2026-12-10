@@ -1326,108 +1326,96 @@
   <div class="luminous-divider"></div>
 
   <!-- ===================================================================== -->
-  <!-- 8. ZCRYPT APP DOWNLOAD SECTION (ATTACHED SCREENSHOT + CLICKABLE CTAS) -->
+  <!-- 8. ZCRYPT APP DOWNLOAD SCREEN (CLEAN GLASS & NEON ARCHITECTURE)      -->
   <!-- ===================================================================== -->
   <section id="waitlist" class="studio-spotlight-section relative py-24 sm:py-32">
-    <div class="mx-auto max-w-4xl px-6 sm:px-10">
-      <div
-        class="relative overflow-hidden rounded-[36px] border border-emerald-400/20 bg-gradient-to-b from-[#091814]/90 via-[#060E12]/92 to-[#04080C]/95 px-6 py-12 text-center shadow-[0_32px_90px_-20px_rgba(0,0,0,0.85),0_0_70px_-15px_rgba(16,185,129,0.22)] backdrop-blur-2xl sm:px-12 sm:py-14"
-      >
-        <!-- Subtle Emerald Radial Glow -->
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 top-1/2 -z-0 mx-auto h-72 w-[80%] -translate-y-1/2 rounded-full bg-emerald-500/15 blur-3xl"
-        ></div>
-
-        <div class="relative z-10 flex flex-col items-center">
-          <!-- Top Status Pill -->
-          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-950/60 px-4 py-1.5 text-[11px] font-semibold tracking-wide text-emerald-300 shadow-inner">
-            <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34f59b]"></span>
-            <span>Now Live on Android &amp; iOS</span>
+    <div class="mx-auto max-w-5xl px-6 sm:px-10">
+      <div class="glass-card relative rounded-[36px] p-8 sm:p-12 lg:p-14">
+        <!-- Top Status Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-borderSubtle pb-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-neonGreen">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-neonBright"></span>
+            <span>Direct App Distribution • zcrypt.ng</span>
           </div>
+          <span style="color: var(--text-muted);" class="font-mono text-xs">BIP-39 • NUBAN • 15s QUOTE LOCK</span>
+        </div>
 
-          <!-- Main Headline -->
-          <h2 class="mt-5 font-display text-4xl font-bold tracking-tight text-white sm:text-6xl">
+        <!-- Centered Editorial Header & Required Copy -->
+        <div class="mx-auto mt-9 max-w-2xl text-center">
+          <h2 style="color: var(--text-primary);" class="hero-headline font-display font-bold">
             Get the ZCrypt App
           </h2>
-
-          <!-- Subtitle -->
-          <p class="mt-4 max-w-xl text-xs leading-relaxed text-slate-300 sm:text-sm">
+          <p style="color: var(--text-secondary);" class="mt-4 text-sm leading-[1.9] sm:text-base">
             Send, Receive and Swap BTC, ETH, SOL, and USDC in seconds, 15-second locked quotes, and sell your crypto for cash instantly.
           </p>
 
-          <!-- Side-by-Side Clickable Download Pill Buttons -->
-          <div class="mt-7 flex w-full flex-col items-center justify-center gap-3.5 sm:w-auto sm:flex-row">
+          <!-- Download Action Buttons -->
+          <div class="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <button
               type="button"
               onclick="triggerDirectAppDownload('android')"
-              class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#10B981] to-[#34F59B] px-6 py-3 text-xs font-extrabold text-[#03150E] shadow-[0_10px_28px_-6px_rgba(16,185,129,0.55)] transition hover:brightness-105 sm:w-auto sm:text-sm"
+              class="pill-cta-primary inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full py-3.5 pl-6 pr-4 text-xs font-extrabold tracking-wide sm:w-auto sm:text-sm"
             >
               <span>Download for Android (APK)</span>
-              <span aria-hidden="true">↓</span>
+              <span class="flex h-6 w-6 items-center justify-center rounded-full bg-black/15 text-xs font-black">↓</span>
             </button>
 
             <button
               type="button"
               onclick="triggerDirectAppDownload('ios')"
-              class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-6 py-3 text-xs font-bold text-slate-100 backdrop-blur-md transition hover:border-emerald-400/50 hover:text-white sm:w-auto sm:text-sm"
+              class="pill-cta-secondary inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs font-bold tracking-wide sm:w-auto sm:text-sm"
             >
               <span>Download for iOS (Preview)</span>
-              <span aria-hidden="true">↗</span>
+              <span class="text-neonCyan">↗</span>
             </button>
           </div>
 
-          <!-- Download Feedback Banner -->
+          <!-- Download Status Banner -->
           <div
             id="downloadStatusBanner"
             role="status"
             aria-live="polite"
-            class="mt-4 hidden w-full max-w-md rounded-2xl border border-emerald-400/35 bg-emerald-950/40 px-4 py-2.5 text-xs text-slate-200"
+            style="background-color: var(--bg-card-elevated);"
+            class="mx-auto mt-5 hidden max-w-lg rounded-2xl border border-neonGreen/35 px-4 py-3 text-left text-xs"
           >
-            <span class="font-extrabold text-emerald-300">Direct Build Link: </span>
-            <span id="downloadStatusText"></span>
+            <span class="font-extrabold text-neonGreen">Build Dispatch: </span>
+            <span id="downloadStatusText" style="color: var(--text-secondary);"></span>
+          </div>
+        </div>
+
+        <!-- 3 Clean Glass Capability Tiles (Zero Phone Frames, Zero Images) -->
+        <div class="mt-11 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div style="background-color: var(--bg-card-elevated); border-color: var(--border-hairline);" class="rounded-2xl border p-6 text-left">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-neonGreen">01 / RAILS</span>
+              <span class="tabular-nums text-xs font-extrabold text-neonGreen">&lt; 45s</span>
+            </div>
+            <h3 style="color: var(--text-primary);" class="card-headline mt-3 font-display font-bold">Instant Naira Cash-Out</h3>
+            <p style="color: var(--text-secondary);" class="mt-2 text-xs leading-[1.85]">
+              Convert BTC, ETH, SOL, or USDC into NGN and settle directly to Nigerian bank accounts.
+            </p>
           </div>
 
-          <!-- Attached Waitlist Screen Preview -->
-          <div class="mt-10 w-full max-w-[460px] overflow-hidden rounded-3xl border border-white/15 bg-[#060C12] shadow-[0_30px_70px_rgba(0,0,0,0.85)]">
-            <img
-              src="/waitlist-screen.jpg"
-              alt="ZCrypt Wallet and Live Markets app screen"
-              class="h-auto w-full object-cover"
-            />
+          <div style="background-color: var(--bg-card-elevated); border-color: var(--border-hairline);" class="rounded-2xl border p-6 text-left">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-neonCyan">02 / EXECUTION</span>
+              <span class="tabular-nums text-xs font-extrabold text-neonCyan">15s LOCK</span>
+            </div>
+            <h3 style="color: var(--text-primary);" class="card-headline mt-3 font-display font-bold">Locked Swap Quotes</h3>
+            <p style="color: var(--text-secondary);" class="mt-2 text-xs leading-[1.85]">
+              Send, receive, and swap across supported chains with transparent 15-second rate locks.
+            </p>
           </div>
 
-          <!-- Bottom 3 Key Highlights -->
-          <div class="mt-10 grid w-full max-w-2xl grid-cols-1 gap-6 border-t border-white/10 pt-7 text-left sm:grid-cols-3">
-            <div class="flex items-center gap-3">
-              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-500/10 text-sm text-emerald-400">
-                ⚡
-              </div>
-              <div>
-                <div class="tabular-nums text-xs font-extrabold text-white sm:text-sm">&lt; 45 sec</div>
-                <div class="text-[11px] text-slate-400">NUBAN Settlement</div>
-              </div>
+          <div style="background-color: var(--bg-card-elevated); border-color: var(--border-hairline);" class="rounded-2xl border p-6 text-left">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-neonGreen">03 / CUSTODY</span>
+              <span class="tabular-nums text-xs font-extrabold text-neonGreen">100% SELF</span>
             </div>
-
-            <div class="flex items-center gap-3">
-              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-cyan-400/25 bg-cyan-500/10 text-sm text-cyan-300">
-                🔑
-              </div>
-              <div>
-                <div class="tabular-nums text-xs font-extrabold text-white sm:text-sm">100%</div>
-                <div class="text-[11px] text-slate-400">Self-Custody Keys</div>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-400/25 bg-emerald-500/10 text-sm text-emerald-400">
-                ⛓
-              </div>
-              <div>
-                <div class="text-xs font-extrabold text-white sm:text-sm">Multi-Chain</div>
-                <div class="text-[11px] text-slate-400">Instant Conversions</div>
-              </div>
-            </div>
+            <h3 style="color: var(--text-primary);" class="card-headline mt-3 font-display font-bold">Biometric Key Control</h3>
+            <p style="color: var(--text-secondary);" class="mt-2 text-xs leading-[1.85]">
+              Your keys stay on your device under hardware biometric protection—never held by third parties.
+            </p>
           </div>
         </div>
       </div>

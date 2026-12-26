@@ -1241,9 +1241,9 @@
     const WALLET_BALANCES = ASSETS.reduce((acc, a) => { acc[a.symbol] = a.balance; return acc; }, {});
 
     const DAILY_BRIEFS = [
-      { category: 'naira', tag: 'NGN LIQUIDITY DESK', time: 'Updated 18 mins ago', title: 'USD/NGN Desk Holds Firm at ₦1,364.82 Amid Strong Stablecoin Inflows', summary: 'Automated Paystack and NUBAN settlement corridors on ZCrypt process sub-45-second USDC/NGN conversions with tight institutional spreads.', url: '#market-terminal' },
-      { category: 'onchain', tag: 'BITCOIN & SOLANA', time: 'Updated 1 hour ago', title: 'BTC Consolidates Above $96,400 While Solana Leads High-Speed Retail Transfers', summary: 'Self-custodial wallet activity across West Africa continues shifting toward low-latency SPL and SegWit rails for peer-to-peer settlement.', url: '#market-terminal' },
-      { category: 'onchain', tag: 'SECURITY & CUSTODY', time: 'Daily Protocol Note', title: 'Hardware-Backed Biometric Signing Eliminates Centralized Exchange Freeze Risk', summary: 'Every ZCrypt wallet signs transactions locally on-device via BIP-39 / SLIP-0010 keys, ensuring users retain unilateral control 24/7.', url: '#features' }
+      { category: 'naira', tag: 'NGN LIQUIDITY DESK', time: 'Updated 18 mins ago', title: 'USD/NGN Desk Holds Firm at ₦1,364.82 Amid Strong Stablecoin Inflows', summary: 'Automated Paystack and NUBAN settlement corridors on ZCrypt processed sub-45-second USDC/NGN conversions with 0.12% tight institutional spreads.', url: '/briefs/usd-ngn-stablecoin-inflows/' },
+      { category: 'onchain', tag: 'BITCOIN & SOLANA', time: 'Updated 1 hour ago', title: 'BTC Consolidates Above $96,400 While Solana Leads High-Speed Retail Transfers', summary: 'Self-custodial wallet activity across West Africa continues shifting toward low-latency SPL and SegWit rails for peer-to-peer treasury settlement.', url: '/briefs/' },
+      { category: 'onchain', tag: 'SECURITY & CUSTODY', time: 'Daily Protocol Note', title: 'Hardware-Backed Biometric Signing Eliminates Centralized Exchange Freeze Risk', summary: 'Every ZCrypt wallet signs transactions locally on-device via BIP-39 / SLIP-0010 keys, ensuring users retain unilateral control 24/7.', url: '/briefs/' }
     ];
 
     const FAQS = [
@@ -1886,7 +1886,7 @@
             <p style="color: var(--text-secondary);" class="mt-3.5 text-sm leading-[1.88]">${b.summary}</p>
           </div>
           <div class="mt-7 border-t border-borderSubtle pt-4">
-            <a href="${b.url}" class="text-xs font-extrabold text-neonCyan hover:underline">Explore Details →</a>
+            <a href="${b.url}" class="text-xs font-extrabold text-neonCyan hover:underline">Read Dispatch Notes →</a>
           </div>
         </article>
       `).join('');

@@ -296,7 +296,22 @@
 
   <!-- Live Scrolling Market Ribbon -->
   <div style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="relative z-10 mt-4 overflow-hidden border-y py-3.5 backdrop-blur-xl">
-    <div id="liveTickerTrack" class="ticker-marquee flex items-center gap-8 px-4 text-xs font-bold"></div>
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
+      <div class="min-w-0 flex-1 overflow-hidden">
+        <div id="liveTickerTrack" class="ticker-marquee flex items-center gap-8 text-xs font-bold"></div>
+      </div>
+      <div class="flex shrink-0 items-center gap-2.5 text-[11px] font-mono">
+        <span id="tickerStatusLabel" style="color: var(--text-muted);">Syncing live rates…</span>
+        <button
+          id="retryTickerBtn"
+          type="button"
+          onclick="loadLiveTicker(true)"
+          class="rounded-full border border-borderStrong px-2.5 py-0.5 font-bold text-neonGreen transition hover:border-neonGreen"
+        >
+          Retry
+        </button>
+      </div>
+    </div>
   </div>
 
   <!-- Main Briefs Section -->
@@ -350,17 +365,17 @@
   <script>
     (() => {
       const STORAGE_KEY = 'zcrypt_theme_pref';
-      const FX_USD_NGN = 1364.82;
+      const POLL_MS = 60000;
 
       const ASSETS = [
-        { symbol: 'BTC', name: 'Bitcoin', cdnIcon: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', priceUsd: 96420.00, change24h: 3.42 },
-        { symbol: 'ETH', name: 'Ethereum', cdnIcon: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', priceUsd: 3485.00, change24h: 2.18 },
-        { symbol: 'SOL', name: 'Solana', cdnIcon: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', priceUsd: 218.40, change24h: 5.74 },
-        { symbol: 'USDC', name: 'USD Coin', cdnIcon: 'https://assets.coingecko.com/coins/images/6319/large/usdc.png', priceUsd: 1.00, change24h: 0.02 },
-        { symbol: 'USDT', name: 'Tether USD', cdnIcon: 'https://assets.coingecko.com/coins/images/325/large/Tether.png', priceUsd: 1.00, change24h: 0.01 },
-        { symbol: 'BNB', name: 'BNB', cdnIcon: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png', priceUsd: 684.20, change24h: 1.85 },
-        { symbol: 'TON', name: 'Toncoin', cdnIcon: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png', priceUsd: 6.45, change24h: 4.12 },
-        { symbol: 'NGN', name: 'Nigerian Naira', cdnIcon: null, priceUsd: 1 / FX_USD_NGN, change24h: 0.14 }
+        { symbol: 'BTC', name: 'Bitcoin', coingeckoId: 'bitcoin', cdnIcon: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', priceUsd: null, priceNgn: null, change24h: null },
+        { symbol: 'ETH', name: 'Ethereum', coingeckoId: 'ethereum', cdnIcon: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', priceUsd: null, priceNgn: null, change24h: null },
+        { symbol: 'SOL', name: 'Solana', coingeckoId: 'solana', cdnIcon: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', priceUsd: null, priceNgn: null, change24h: null },
+        { symbol: 'USDC', name: 'USD Coin', coingeckoId: 'usd-coin', cdnIcon: 'https://assets.coingecko.com/coins/images/6319/large/usdc.png', priceUsd: null, priceNgn: null, change24h: null },
+        { symbol: 'USDT', name: 'Tether USD', coingeckoId: 'tether', cdnIcon: 'https://assets.coingecko.com/coins/images/325/large/Tether.png', priceUsd: null, priceNgn: null, change24h: null },
+        { symbol: 'BNB', name: 'BNB', coingeckoId: 'binancecoin', cdnIcon: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png', priceUsd: null, priceNgn: null, change24h: null },
+        { symbol: 'TON', name: 'Toncoin', coingeckoId: 'the-open-network', cdnIcon: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png', priceUsd: null, priceNgn: null, change24h: null },
+        { symbol: 'NGN', name: 'Nigerian Naira', coingeckoId: null, cdnIcon: null, priceUsd: null, priceNgn: 1, change24h: null }
       ];
 
       const BRIEFS = [
@@ -400,8 +415,15 @@
       let currentPref = document.documentElement.dataset.themePref || 'auto';
       let resizeTimer = null;
       let transitionTimer = null;
+      let liveReady = false;
+      let liveFxUsdNgn = null;
+      let isFetchingTicker = false;
 
       const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function isPosNum(v) {
+        return typeof v === 'number' && Number.isFinite(v) && v > 0;
+      }
 
       function readStoredPref() {
         try {
@@ -448,13 +470,73 @@
         const track = document.getElementById('liveTickerTrack');
         if (!track) return;
         const html = ASSETS.map((a) => {
-          const up = a.change24h >= 0;
-          const label = a.symbol === 'NGN'
-            ? `₦${formatMoney(FX_USD_NGN, 2)} / $1`
-            : `₦${formatMoney(a.priceUsd * FX_USD_NGN, a.priceUsd < 10 ? 2 : 0)}`;
-          return `<div class="flex items-center gap-2.5 whitespace-nowrap">${renderTokenIcon(a.symbol, 'h-5 w-5')}<span style="color:var(--text-primary)" class="font-extrabold">${a.symbol}</span><span style="color:var(--text-secondary)" class="tabular-nums">${label}</span><span class="tabular-nums ${up ? 'text-neonGreen' : 'text-rose-400'}">${up ? '▲' : '▼'} ${Math.abs(a.change24h).toFixed(2)}%</span></div>`;
+          const hasChange = typeof a.change24h === 'number' && Number.isFinite(a.change24h);
+          const up = hasChange && a.change24h >= 0;
+          let label = liveReady ? '—' : 'Syncing…';
+          if (a.symbol === 'NGN') {
+            label = isPosNum(liveFxUsdNgn) ? `₦${formatMoney(liveFxUsdNgn, 2)} / $1` : (liveReady ? '—' : 'Syncing…');
+          } else if (isPosNum(a.priceNgn)) {
+            label = `₦${formatMoney(a.priceNgn, a.priceNgn < 10 ? 2 : 0)}`;
+          } else if (isPosNum(a.priceUsd)) {
+            label = `$${formatMoney(a.priceUsd, 2)}`;
+          }
+          return `<div class="flex items-center gap-2.5 whitespace-nowrap">${renderTokenIcon(a.symbol, 'h-5 w-5')}<span style="color:var(--text-primary)" class="font-extrabold">${a.symbol}</span><span style="color:var(--text-secondary)" class="tabular-nums">${label}</span>${hasChange ? `<span class="tabular-nums ${up ? 'text-neonGreen' : 'text-rose-400'}">${up ? '▲' : '▼'} ${Math.abs(a.change24h).toFixed(2)}%</span>` : ''}</div>`;
         }).join('<span class="opacity-30">•</span>');
         track.innerHTML = `${html}<span class="opacity-30">•</span>${html}`;
+      }
+
+      async function loadLiveTicker(manual = false) {
+        if (isFetchingTicker) return;
+        isFetchingTicker = true;
+        const statusEl = document.getElementById('tickerStatusLabel');
+        const retryBtn = document.getElementById('retryTickerBtn');
+        if (!liveReady && statusEl) statusEl.textContent = 'Syncing live rates…';
+        if (retryBtn) retryBtn.disabled = true;
+
+        try {
+          const ids = ASSETS.filter((a) => a.coingeckoId).map((a) => a.coingeckoId).join(',');
+          const res = await fetch(
+            `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd,ngn&include_24hr_change=true`,
+            { cache: 'no-store' }
+          );
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+
+          ASSETS.forEach((a) => {
+            if (!a.coingeckoId) return;
+            const row = json[a.coingeckoId];
+            if (row) {
+              a.priceUsd = isPosNum(Number(row.usd)) ? Number(row.usd) : null;
+              a.priceNgn = isPosNum(Number(row.ngn)) ? Number(row.ngn) : null;
+              a.change24h = Number.isFinite(Number(row.usd_24h_change)) ? Number(row.usd_24h_change) : null;
+            }
+          });
+
+          const usdcRow = json['usd-coin'];
+          if (usdcRow && isPosNum(Number(usdcRow.ngn)) && isPosNum(Number(usdcRow.usd))) {
+            liveFxUsdNgn = Number(usdcRow.ngn) / Number(usdcRow.usd);
+          } else {
+            liveFxUsdNgn = null;
+          }
+
+          liveReady = true;
+          const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          if (statusEl) statusEl.textContent = `Live CoinGecko • ${timeStr}`;
+          renderTicker();
+        } catch (_) {
+          liveReady = false;
+          liveFxUsdNgn = null;
+          ASSETS.forEach((a) => {
+            a.priceUsd = null;
+            a.priceNgn = a.symbol === 'NGN' ? 1 : null;
+            a.change24h = null;
+          });
+          if (statusEl) statusEl.textContent = manual ? 'Retry failed — live rate unavailable' : 'Live rate unavailable';
+          renderTicker();
+        } finally {
+          isFetchingTicker = false;
+          if (retryBtn) retryBtn.disabled = false;
+        }
       }
 
       function renderBriefs() {
@@ -579,6 +661,7 @@
       }
 
       window.filterBriefs = filterBriefs;
+      window.loadLiveTicker = loadLiveTicker;
       window.setThemePreference = setThemePreference;
       window.applyTheme = (pref) => setThemePreference(pref, true);
 
@@ -607,6 +690,8 @@
         renderAmbientCoins();
         filterBriefs('all');
         setThemePreference(readStoredPref(), false);
+        loadLiveTicker(false);
+        setInterval(() => loadLiveTicker(false), POLL_MS);
       }
 
       if (document.readyState === 'loading') {

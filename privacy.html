@@ -4,25 +4,230 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Notice — ZCrypt (zcrypt.ng)</title>
+  <meta name="description" content="NDPA 2023 Privacy Notice for ZCrypt (zcrypt.ng), operated by ZCRYPT LABS LIMITED (RC 10073073)." />
+  <link rel="canonical" href="https://zcrypt.ng/privacy" />
+
   <link rel="icon" href="/favicon.png" sizes="192x192" type="image/png" />
+  <link rel="shortcut icon" href="/favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+
+  <meta property="og:site_name" content="ZCrypt" />
+  <meta property="og:title" content="Privacy Notice — ZCrypt" />
+  <meta property="og:description" content="NDPA 2023 Privacy Notice for ZCrypt (zcrypt.ng), operated by ZCRYPT LABS LIMITED (RC 10073073)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zcrypt.ng/privacy" />
+  <meta property="og:image" content="https://zcrypt.ng/logo.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <script>
     (() => {
       try {
         const pref = localStorage.getItem('zcrypt_theme_pref') || 'auto';
-        const isDark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const isDark =
+          pref === 'dark' ||
+          (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', isDark);
         document.documentElement.classList.toggle('light', !isDark);
         document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
       } catch (_) {}
     })();
   </script>
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: 'var(--bg-page)',
+            card: 'var(--bg-card)',
+            cardElevated: 'var(--bg-card-elevated)',
+            neonGreen: 'var(--accent-emerald)',
+            neonBright: 'var(--accent-bright)',
+            neonCyan: 'var(--accent-cyan)',
+            darkOnNeon: '#03150E',
+            borderSubtle: 'var(--border-hairline)',
+          },
+        },
+      },
+    };
+  </script>
+
   <link rel="stylesheet" href="/zcrypt-legal.css" />
+  <style>
+    :root,
+    html.dark {
+      --bg-page: #05080C;
+      --bg-card: rgba(11, 17, 26, 0.56);
+      --bg-card-elevated: rgba(18, 28, 41, 0.72);
+      --pill-shell: rgba(14, 21, 31, 0.64);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-hairline: rgba(255, 255, 255, 0.13);
+      --border-strong: rgba(255, 255, 255, 0.24);
+      --accent-emerald: #10B981;
+      --accent-bright: #34F59B;
+      --accent-cyan: #22D3EE;
+      --spotlight-emerald: rgba(16, 185, 129, 0.22);
+      --spotlight-cyan: rgba(34, 211, 238, 0.14);
+      --shadow-card: 0 26px 68px -20px rgba(0, 0, 0, 0.78), 0 8px 26px -10px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      --backdrop-visual-opacity: 0.84;
+      --header-bg: rgba(10, 15, 22, 0.64);
+    }
+
+    html.light {
+      --bg-page: #EBF3EF;
+      --bg-card: rgba(255, 255, 255, 0.66);
+      --bg-card-elevated: rgba(242, 249, 245, 0.82);
+      --pill-shell: rgba(255, 255, 255, 0.72);
+      --text-primary: #09111B;
+      --text-secondary: #243244;
+      --text-muted: #4B5B70;
+      --border-hairline: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(15, 23, 42, 0.22);
+      --accent-emerald: #059669;
+      --accent-bright: #10B981;
+      --accent-cyan: #0284C7;
+      --spotlight-emerald: rgba(16, 185, 129, 0.17);
+      --spotlight-cyan: rgba(2, 132, 199, 0.13);
+      --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      --backdrop-visual-opacity: 0.70;
+      --header-bg: rgba(255, 255, 255, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.85;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .font-mono, code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    #fullPageCryptoCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: var(--backdrop-visual-opacity);
+    }
+
+    .studio-spotlight-page {
+      position: relative;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse 68% 52% at 18% 12%, var(--spotlight-emerald) 0%, transparent 66%),
+        radial-gradient(ellipse 58% 48% at 86% 24%, var(--spotlight-cyan) 0%, transparent 66%);
+    }
+
+    .floating-pill-header {
+      background: var(--header-bg);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+    }
+
+    .pill-cta-primary {
+      background: linear-gradient(135deg, #10B981 0%, #34F59B 100%);
+      color: #03150E;
+      box-shadow: 0 10px 28px -6px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.58);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .pill-cta-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    .theme-pill-btn {
+      color: var(--text-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .theme-pill-btn:hover { color: var(--accent-emerald); }
+    .theme-pill-btn[aria-pressed="true"] {
+      background-color: var(--accent-emerald);
+      color: #03150E;
+      font-weight: 800;
+    }
+
+    .glass-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+    }
+
+    .doc-prose h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 2rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .doc-prose p, .doc-prose li {
+      color: var(--text-secondary);
+      line-height: 1.85;
+    }
+
+    .doc-prose ul {
+      list-style: disc;
+      padding-left: 1.35rem;
+      margin-top: 0.5rem;
+    }
+
+    .doc-prose li + li {
+      margin-top: 0.45rem;
+    }
+
+    .doc-prose a {
+      color: var(--accent-cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .doc-prose code {
+      font-size: 0.85em;
+      padding: 0.12rem 0.4rem;
+      border-radius: 0.4rem;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-emerald);
+    }
+  </style>
 </head>
-<body>
+<body class="selection:bg-neonGreen selection:text-darkOnNeon">
+  <canvas id="fullPageCryptoCanvas" aria-hidden="true"></canvas>
+
   <header class="sticky top-3 z-40 px-4 sm:px-8">
     <div class="floating-pill-header mx-auto flex h-16 max-w-5xl items-center justify-between rounded-full px-4 sm:px-5">
       <a href="/" class="flex items-center gap-2.5">
@@ -30,10 +235,11 @@
           <img src="/logo.png" alt="ZCrypt Logo" class="h-full w-full object-contain" onerror="this.onerror=null;this.src='/favicon.png';" />
         </div>
         <div class="flex flex-col">
-          <span class="text-sm font-extrabold uppercase tracking-wide">ZCrypt</span>
+          <span style="color: var(--text-primary);" class="text-sm font-extrabold uppercase tracking-wide">ZCrypt</span>
           <span style="color: var(--text-muted);" class="text-[11px]">Privacy Notice</span>
         </div>
       </a>
+
       <div class="flex items-center gap-2">
         <div role="group" aria-label="Theme Mode" style="background: var(--bg-card); border-color: var(--border-hairline);" class="flex items-center rounded-full border p-0.5 text-[11px] font-bold">
           <button id="theme-auto" type="button" onclick="applyTheme('auto')" aria-pressed="false" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
@@ -45,16 +251,20 @@
     </div>
   </header>
 
-  <main class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
+  <main class="studio-spotlight-page mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
     <div class="glass-card doc-prose rounded-3xl p-7 sm:p-12">
       <a href="/" style="color: var(--text-muted);" class="text-xs font-semibold hover:underline">&larr; Back to ZCrypt</a>
-      <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Privacy Notice</h1>
+      <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-neonGreen">
+        <span class="h-1.5 w-1.5 rounded-full bg-neonBright"></span>
+        <span>NDPA 2023 • Data Protection</span>
+      </div>
+      <h1 style="color: var(--text-primary);" class="mt-3 text-4xl font-bold sm:text-5xl">Privacy Notice</h1>
       <p style="color: var(--text-muted);" class="mt-1 text-xs font-mono">Last updated: December 26, 2026 &bull; NDPA 2023</p>
 
       <div style="background: var(--bg-card-elevated); border-color: var(--border-hairline);" class="mt-6 rounded-2xl border p-4 text-xs sm:text-sm">
-        <strong>Controller:</strong> ZCRYPT LABS LIMITED (<code>RC 10073073</code>)<br />
-        <strong>Registered Office:</strong> Flat No. 4, Fudawa, Jos, Jos North, Plateau State, Nigeria<br />
-        <strong>Contact:</strong> <a href="mailto:admin@zcrypt.ng">admin@zcrypt.ng</a> &bull; <a href="mailto:support@zcrypt.ng">support@zcrypt.ng</a>
+        <strong style="color: var(--text-primary);">Controller:</strong> ZCRYPT LABS LIMITED (<code>RC 10073073</code>)<br />
+        <strong style="color: var(--text-primary);">Registered Office:</strong> Flat No. 4, Fudawa, Jos, Jos North, Plateau State, Nigeria<br />
+        <strong style="color: var(--text-primary);">Contact:</strong> <a href="mailto:admin@zcrypt.ng">admin@zcrypt.ng</a> &bull; <a href="mailto:support@zcrypt.ng">support@zcrypt.ng</a>
       </div>
 
       <h2>1. Scope &amp; Non-Custodial Keys</h2>
@@ -73,13 +283,25 @@
       <h2>4. Your Rights &amp; Deletion</h2>
       <p>You may withdraw consent or request access, correction, or deletion via <a href="/delete-account">Account Deletion</a> or <a href="mailto:admin@zcrypt.ng">admin@zcrypt.ng</a>.</p>
 
-      <div style="border-color: var(--border-hairline);" class="mt-10 flex flex-wrap gap-5 border-t pt-5 text-xs font-semibold">
+      <div style="border-color: var(--border-hairline); color: var(--text-secondary);" class="mt-10 flex flex-wrap gap-5 border-t pt-5 text-xs font-semibold">
         <a href="/privacy">Privacy Notice</a>
         <a href="/terms">Terms of Service</a>
         <a href="/delete-account">Delete Account</a>
       </div>
     </div>
   </main>
+
+  <footer style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="relative z-10 border-t py-10 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-5 text-xs sm:flex-row sm:items-center sm:px-8">
+      <div style="color: var(--text-muted);">
+        © <span id="footerYear"></span> ZCRYPT LABS LIMITED (RC 10073073) • Flat No. 4, Fudawa, Jos, Plateau State, Nigeria
+      </div>
+      <div style="color: var(--text-secondary);" class="flex flex-wrap items-center gap-5 font-semibold">
+        <a href="mailto:support@zcrypt.ng" class="hover:text-neonGreen">support@zcrypt.ng</a>
+        <a href="mailto:admin@zcrypt.ng" class="hover:text-neonCyan">admin@zcrypt.ng</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
     (() => {
@@ -111,6 +333,57 @@
         }
       }
 
+      function renderBackdropCanvas() {
+        const canvas = document.getElementById('fullPageCryptoCanvas');
+        if (!canvas) return;
+        const dpr = window.devicePixelRatio || 1;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (w <= 0 || h <= 0) return;
+
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+
+        const ctx = canvas.getContext('2d');
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        const isDark = document.documentElement.classList.contains('dark');
+        ctx.strokeStyle = isDark ? 'rgba(16, 185, 129, 0.065)' : 'rgba(5, 150, 105, 0.075)';
+        ctx.lineWidth = 1;
+        const step = 76;
+        for (let x = 0; x < w; x += step) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let y = 0; y < h; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        const waveGrad = ctx.createLinearGradient(0, 0, w, 0);
+        waveGrad.addColorStop(0, 'rgba(16, 185, 129, 0.08)');
+        waveGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.28)');
+        waveGrad.addColorStop(1, 'rgba(34, 211, 238, 0.20)');
+
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 24) {
+          const nx = x / Math.max(1, w);
+          const y = h * 0.54 + Math.sin(nx * Math.PI * 3.2) * (h * 0.12) + Math.cos(nx * Math.PI * 1.5) * 28;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = waveGrad;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
       function applyTheme(next = pref) {
         pref = next === 'auto' || next === 'light' || next === 'dark' ? next : 'auto';
         try {
@@ -124,10 +397,14 @@
         root.dataset.theme = effective;
 
         syncButtons(pref, effective);
+        renderBackdropCanvas();
       }
 
       window.setThemePreference = applyTheme;
       window.applyTheme = applyTheme;
+
+      const yearEl = document.getElementById('footerYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
       if (mq) {
         const onChange = () => {
@@ -136,6 +413,8 @@
         if (mq.addEventListener) mq.addEventListener('change', onChange);
         else if (mq.addListener) mq.addListener(onChange);
       }
+
+      window.addEventListener('resize', renderBackdropCanvas);
 
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', () => applyTheme(pref), { once: true });

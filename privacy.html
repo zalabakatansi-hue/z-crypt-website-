@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Notice — ZCrypt (zcrypt.ng)</title>
+  <link rel="icon" href="/favicon.png" sizes="192x192" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/zcrypt-legal.css" />
+</head>
+<body>
+  <header class="sticky top-3 z-40 px-4 sm:px-8">
+    <div class="floating-pill-header mx-auto flex h-16 max-w-5xl items-center justify-between rounded-full px-4 sm:px-5">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/40 bg-[#071611] p-1.5">
+          <img src="/logo.png" alt="ZCrypt Logo" class="h-full w-full object-contain" onerror="this.onerror=null;this.src='/favicon.png';" />
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold uppercase tracking-wide">ZCrypt</span>
+          <span style="color: var(--text-muted);" class="text-[11px]">Privacy Notice</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <div role="group" aria-label="Theme Mode" style="background: var(--bg-card); border-color: var(--border-hairline);" class="flex items-center rounded-full border p-0.5 text-[11px] font-bold">
+          <button id="theme-auto" type="button" onclick="applyTheme('auto')" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
+          <button id="theme-light" type="button" onclick="applyTheme('light')" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
+          <button id="theme-dark" type="button" onclick="applyTheme('dark')" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
+        </div>
+        <a href="/#waitlist" class="pill-cta-primary hidden h-9 items-center rounded-full px-4 text-xs font-extrabold sm:inline-flex">Get App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
+    <div class="glass-card doc-prose rounded-3xl p-7 sm:p-12">
+      <a href="/" style="color: var(--text-muted);" class="text-xs font-semibold hover:underline">&larr; Back to ZCrypt</a>
+      <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Privacy Notice</h1>
+      <p style="color: var(--text-muted);" class="mt-1 text-xs font-mono">Last updated: December 26, 2026 &bull; NDPA 2023</p>
+
+      <div style="background: var(--bg-card-elevated); border-color: var(--border-hairline);" class="mt-6 rounded-2xl border p-4 text-xs sm:text-sm">
+        <strong>Controller:</strong> ZCRYPT LABS LIMITED (<code>RC 10073073</code>)<br />
+        <strong>Registered Office:</strong> Flat No. 4, Fudawa, Jos, Jos North, Plateau State, Nigeria<br />
+        <strong>Contact:</strong> <a href="mailto:admin@zcrypt.ng">admin@zcrypt.ng</a> &bull; <a href="mailto:support@zcrypt.ng">support@zcrypt.ng</a>
+      </div>
+
+      <h2>1. Scope &amp; Non-Custodial Keys</h2>
+      <p>This notice explains how ZCRYPT LABS LIMITED processes personal data for the ZCrypt mobile application and <code>zcrypt.ng</code>. Self-custodial private keys and BIP-39 recovery material remain on your device.</p>
+
+      <h2>2. Information We Collect &amp; NIN Verification</h2>
+      <ul>
+        <li><strong>Account &amp; Contact Data:</strong> Email address, phone number, and authentication metadata.</li>
+        <li><strong>Identity Attestation (NIN):</strong> With your explicit, unchecked consent at sign-up, we verify your 11-digit NIN via <strong>Ninja</strong> (<code>ninja.ng</code>). Depending on enabled checks, we may receive confirmation fields including name, gender, age, date of birth, and selfie/photo match results.</li>
+        <li><strong>Settlement &amp; Ramp Data:</strong> Bank account details, NUBAN references, and order records processed with liquidity and payment partners (such as Quidax and Paystack).</li>
+      </ul>
+
+      <h2>3. Lawful Basis, Security &amp; Retention</h2>
+      <p>Processing relies on consent, contractual necessity, and fraud prevention under the Nigeria Data Protection Act (NDPA) 2023. Data is encrypted in transit and at rest, and verification artifacts are not kept longer than needed for verification or legal duties.</p>
+
+      <h2>4. Your Rights &amp; Deletion</h2>
+      <p>You may withdraw consent or request access, correction, or deletion via <a href="/delete-account">Account Deletion</a> or <a href="mailto:admin@zcrypt.ng">admin@zcrypt.ng</a>.</p>
+
+      <div style="border-color: var(--border-hairline);" class="mt-10 flex flex-wrap gap-5 border-t pt-5 text-xs font-semibold">
+        <a href="/privacy">Privacy Notice</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/delete-account">Delete Account</a>
+      </div>
+    </div>
+  </main>
+  <!-- Paste shared theme <script> here -->
+</body>
+</html>

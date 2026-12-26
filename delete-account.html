@@ -8,6 +8,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (() => {
+      try {
+        const pref = localStorage.getItem('zcrypt_theme_pref') || 'auto';
+        const isDark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.classList.toggle('light', !isDark);
+        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+      } catch (_) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="/zcrypt-legal.css" />
 </head>
@@ -25,9 +36,9 @@
       </a>
       <div class="flex items-center gap-2">
         <div role="group" aria-label="Theme Mode" style="background: var(--bg-card); border-color: var(--border-hairline);" class="flex items-center rounded-full border p-0.5 text-[11px] font-bold">
-          <button id="theme-auto" type="button" onclick="applyTheme('auto')" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
-          <button id="theme-light" type="button" onclick="applyTheme('light')" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
-          <button id="theme-dark" type="button" onclick="applyTheme('dark')" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
+          <button id="theme-auto" type="button" onclick="applyTheme('auto')" aria-pressed="false" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
+          <button id="theme-light" type="button" onclick="applyTheme('light')" aria-pressed="false" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
+          <button id="theme-dark" type="button" onclick="applyTheme('dark')" aria-pressed="false" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
         </div>
         <a href="/#waitlist" class="pill-cta-primary hidden h-9 items-center rounded-full px-4 text-xs font-extrabold sm:inline-flex">Get App</a>
       </div>
@@ -61,6 +72,69 @@
       </div>
     </div>
   </main>
-  <!-- Paste shared theme <script> here -->
+
+  <script>
+    (() => {
+      const STORAGE_KEY = 'zcrypt_theme_pref';
+      const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      let pref = 'auto';
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'auto' || saved === 'light' || saved === 'dark') {
+          pref = saved;
+        }
+      } catch (_) {}
+
+      function resolveTheme(next) {
+        if (next === 'light' || next === 'dark') return next;
+        return mq && mq.matches ? 'dark' : 'light';
+      }
+
+      function syncButtons(next, effective) {
+        ['auto', 'light', 'dark'].forEach((mode) => {
+          const btn = document.getElementById(`theme-${mode}`) || document.getElementById(`theme-btn-${mode}`);
+          if (btn) btn.setAttribute('aria-pressed', String(next === mode));
+        });
+
+        const badge = document.getElementById('activeThemeBadge');
+        if (badge) {
+          badge.textContent = next === 'auto' ? `Auto (${effective})` : next[0].toUpperCase() + next.slice(1);
+        }
+      }
+
+      function applyTheme(next = pref) {
+        pref = next === 'auto' || next === 'light' || next === 'dark' ? next : 'auto';
+        try {
+          localStorage.setItem(STORAGE_KEY, pref);
+        } catch (_) {}
+
+        const effective = resolveTheme(pref);
+        const root = document.documentElement;
+        root.classList.toggle('dark', effective === 'dark');
+        root.classList.toggle('light', effective === 'light');
+        root.dataset.theme = effective;
+
+        syncButtons(pref, effective);
+      }
+
+      window.setThemePreference = applyTheme;
+      window.applyTheme = applyTheme;
+
+      if (mq) {
+        const onChange = () => {
+          if (pref === 'auto') applyTheme('auto');
+        };
+        if (mq.addEventListener) mq.addEventListener('change', onChange);
+        else if (mq.addListener) mq.addListener(onChange);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => applyTheme(pref), { once: true });
+      } else {
+        applyTheme(pref);
+      }
+    })();
+  </script>
 </body>
 </html>

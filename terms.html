@@ -18,20 +18,25 @@
   <meta property="og:url" content="https://zcrypt.ng/terms" />
   <meta property="og:image" content="https://zcrypt.ng/logo.png" />
 
+  <!-- Synchronous pre-paint theme resolver (matches index.html, /briefs/, /delete-account, /privacy & bfcache restores) -->
+  <script>
+    (function () {
+      var pref = 'auto';
+      try { pref = localStorage.getItem('zcrypt_theme_pref') || 'auto'; } catch (_) {}
+      if (pref !== 'auto' && pref !== 'light' && pref !== 'dark') pref = 'auto';
+      var prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var effective = (pref === 'dark' || (pref === 'auto' && prefersDark)) ? 'dark' : 'light';
+      var root = document.documentElement;
+      root.classList.remove('dark', 'light');
+      root.classList.add(effective);
+      root.dataset.themePref = pref;
+      root.dataset.theme = effective;
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    (() => {
-      try {
-        const pref = localStorage.getItem('zcrypt_theme_pref') || 'auto';
-        const isDark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('dark', isDark);
-        document.documentElement.classList.toggle('light', !isDark);
-      } catch (_) {}
-    })();
-  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -63,9 +68,9 @@
     :root,
     html.dark {
       --bg-page: #05080C;
-      --bg-card: rgba(11, 17, 26, 0.54);
-      --bg-card-elevated: rgba(18, 28, 41, 0.68);
-      --pill-shell: rgba(14, 21, 31, 0.62);
+      --bg-card: rgba(11, 17, 26, 0.62);
+      --bg-card-elevated: rgba(18, 28, 41, 0.76);
+      --pill-shell: rgba(14, 21, 31, 0.68);
       --text-primary: #F8FAFC;
       --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
@@ -74,31 +79,31 @@
       --accent-emerald: #10B981;
       --accent-bright: #34F59B;
       --accent-cyan: #22D3EE;
-      --spotlight-emerald: rgba(16, 185, 129, 0.22);
-      --spotlight-cyan: rgba(34, 211, 238, 0.14);
+      --spotlight-emerald: rgba(16, 185, 129, 0.20);
+      --spotlight-cyan: rgba(34, 211, 238, 0.13);
       --shadow-card: 0 26px 68px -20px rgba(0, 0, 0, 0.78), 0 8px 26px -10px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      --backdrop-visual-opacity: 0.86;
-      --header-bg: rgba(10, 15, 22, 0.62);
+      --backdrop-visual-opacity: 0.78;
+      --header-bg: rgba(10, 15, 22, 0.72);
     }
 
     html.light {
-      --bg-page: #EBF3EF;
-      --bg-card: rgba(255, 255, 255, 0.62);
-      --bg-card-elevated: rgba(242, 249, 245, 0.76);
-      --pill-shell: rgba(255, 255, 255, 0.68);
+      --bg-page: #E8F1EC;
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-card-elevated: rgba(246, 251, 248, 0.94);
+      --pill-shell: rgba(255, 255, 255, 0.88);
       --text-primary: #09111B;
-      --text-secondary: #243244;
-      --text-muted: #4B5B70;
+      --text-secondary: #1E293B;
+      --text-muted: #334155;
       --border-hairline: rgba(15, 23, 42, 0.12);
       --border-strong: rgba(15, 23, 42, 0.22);
-      --accent-emerald: #059669;
-      --accent-bright: #10B981;
-      --accent-cyan: #0284C7;
-      --spotlight-emerald: rgba(16, 185, 129, 0.17);
-      --spotlight-cyan: rgba(2, 132, 199, 0.13);
-      --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94);
-      --backdrop-visual-opacity: 0.72;
-      --header-bg: rgba(255, 255, 255, 0.68);
+      --accent-emerald: #047857;
+      --accent-bright: #059669;
+      --accent-cyan: #0369A1;
+      --spotlight-emerald: rgba(16, 185, 129, 0.10);
+      --spotlight-cyan: rgba(2, 132, 199, 0.08);
+      --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --backdrop-visual-opacity: 0.42;
+      --header-bg: rgba(255, 255, 255, 0.86);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -114,7 +119,14 @@
       letter-spacing: 0.006em;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    html.theme-transitioning,
+    html.theme-transitioning body,
+    html.theme-transitioning #fullPageCryptoCanvas,
+    html.theme-transitioning #fullPageCryptoOverlay,
+    html.theme-transitioning .glass-card {
+      transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -133,7 +145,6 @@
       z-index: 0;
       pointer-events: none;
       opacity: var(--backdrop-visual-opacity);
-      transition: opacity 0.35s ease;
     }
 
     #fullPageCryptoOverlay {
@@ -143,7 +154,6 @@
       pointer-events: none;
       overflow: hidden;
       opacity: var(--backdrop-visual-opacity);
-      transition: opacity 0.35s ease;
     }
 
     .ambient-coin-float {
@@ -225,7 +235,7 @@
       backdrop-filter: blur(22px) saturate(165%);
       -webkit-backdrop-filter: blur(22px) saturate(165%);
       overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .doc-prose h2 {
@@ -293,9 +303,9 @@
 
       <div class="flex shrink-0 items-center gap-2">
         <div role="group" aria-label="Theme Mode" style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="hidden items-center rounded-full border p-0.5 text-[11px] font-bold sm:flex">
-          <button id="theme-btn-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto')" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
-          <button id="theme-btn-light" type="button" aria-pressed="false" onclick="setThemePreference('light')" aria-label="Light Mode" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
-          <button id="theme-btn-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark')" aria-label="Dark Mode" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
+          <button id="theme-btn-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto', true)" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
+          <button id="theme-btn-light" type="button" aria-pressed="false" onclick="setThemePreference('light', true)" aria-label="Light Mode" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
+          <button id="theme-btn-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark', true)" aria-label="Dark Mode" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
         </div>
 
         <a href="/#waitlist" class="pill-cta-primary inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full pl-4 pr-2.5 text-xs font-extrabold sm:text-sm">
@@ -414,9 +424,9 @@
             <span id="activeThemeBadge" class="text-neonGreen">Auto</span>
           </div>
           <div role="group" aria-label="Drawer Theme Mode" class="grid grid-cols-3 gap-1.5">
-            <button id="drawer-theme-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Auto</button>
-            <button id="drawer-theme-light" type="button" aria-pressed="false" onclick="setThemePreference('light')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Light</button>
-            <button id="drawer-theme-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Dark</button>
+            <button id="drawer-theme-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto', true)" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Auto</button>
+            <button id="drawer-theme-light" type="button" aria-pressed="false" onclick="setThemePreference('light', true)" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Light</button>
+            <button id="drawer-theme-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark', true)" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Dark</button>
           </div>
         </div>
       </div>
@@ -429,182 +439,217 @@
   </div>
 
   <script>
-    const ASSETS = [
-      { symbol: 'BTC', name: 'Bitcoin', cdnIcon: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png' },
-      { symbol: 'ETH', name: 'Ethereum', cdnIcon: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png' },
-      { symbol: 'SOL', name: 'Solana', cdnIcon: 'https://assets.coingecko.com/coins/images/4128/large/solana.png' },
-      { symbol: 'USDC', name: 'USD Coin', cdnIcon: 'https://assets.coingecko.com/coins/images/6319/large/usdc.png' },
-      { symbol: 'BNB', name: 'BNB', cdnIcon: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png' },
-      { symbol: 'TON', name: 'Toncoin', cdnIcon: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png' },
-      { symbol: 'NGN', name: 'Nigerian Naira', cdnIcon: null }
-    ];
-
-    function getTokenFallbackSvg(symbol) {
-      const svgs = {
-        BTC: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" d="M22.5 14.1c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.6-.4-.7 2.7c-.3-.1-.7-.2-1-.2l-2.2-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c.1 0 .2.1.3.1l-.3-.1-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5c.4.1.8.2 1.2.3l-.7 2.8 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.8c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-3.9 1.1-.3 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .7l.9-3.6c1.1.3 4.6.8 4.1 2.9zm.5-5.3c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.7 3.4 2.5z"/></svg>`,
-        ETH: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#627EEA"/><path fill="#FFF" fill-opacity=".6" d="M16.5 4v8.9l7.5 3.3z"/><path fill="#FFF" d="M16.5 4L9 16.2l7.5-3.3z"/><path fill="#FFF" fill-opacity=".6" d="M16.5 22v6l7.5-10.4z"/><path fill="#FFF" d="M16.5 28v-6L9 17.6z"/><path fill="#FFF" fill-opacity=".2" d="M16.5 20.6l7.5-4.4-7.5-3.3z"/><path fill="#FFF" fill-opacity=".6" d="M9 16.2l7.5 4.4v-7.7z"/></svg>`,
-        SOL: `<svg viewBox="0 0 32 32" class="h-full w-full"><defs><linearGradient id="solG" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#9945FF"/><stop offset="100%" stop-color="#14F195"/></linearGradient></defs><circle cx="16" cy="16" r="16" fill="#0B101B"/><path fill="url(#solG)" d="M9.5 20.5h11.2l2.3-2.3H11.8l-2.3 2.3zm0-9.2h11.2l2.3 2.3H11.8L9.5 11.3zm13.5 4.6H11.8l-2.3 2.3h11.2l2.3-2.3z"/></svg>`,
-        USDC: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#2775CA"/><path fill="#FFF" d="M16 6.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm.8 14.3v1.5h-1.6v-1.5c-1.7-.2-2.9-1.1-3.1-2.5h1.7c.2.8.8 1.2 2.2 1.2 1.3 0 2-.5 2-1.3 0-.7-.5-1.1-2.1-1.4-2.1-.4-3.5-1.1-3.5-2.8 0-1.4 1.1-2.4 2.8-2.6V9.7h1.6v1.5c1.5.2 2.6 1.1 2.8 2.4h-1.7c-.2-.7-.8-1.1-1.9-1.1-1.2 0-1.8.5-1.8 1.2 0 .7.6 1 2.1 1.3 2.2.4 3.5 1.1 3.5 2.9 0 1.5-1.2 2.5-3 2.7z"/></svg>`,
-        BNB: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#F3BA2F"/><path fill="#FFF" d="M16 7.5l2.6 2.6-4.7 4.7-2.6-2.6L16 7.5zm5.9 5.9l2.6 2.6-8.5 8.5-8.5-8.5 2.6-2.6 5.9 5.9 5.9-5.9zM7.5 16l2.6-2.6 2.6 2.6-2.6 2.6L7.5 16zm11.8 0l2.6-2.6 2.6 2.6-2.6 2.6-2.6-2.6z"/></svg>`,
-        TON: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#0098EA"/><path fill="#FFF" d="M21.8 9.5H10.2c-1.5 0-2.4 1.6-1.7 2.9l6.7 11.4c.4.7 1.3.7 1.7 0l6.7-11.4c.7-1.3-.2-2.9-1.8-2.9zm-6.5 10.7l-4.2-7.3c-.2-.4.1-.9.5-.9h3.7v8.2zm5.6-7.3l-4.2 7.3V12h3.7c.4 0 .7.5.5.9z"/></svg>`,
-        NGN: `<svg viewBox="0 0 32 32" class="h-full w-full"><defs><linearGradient id="ngnG" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs><circle cx="16" cy="16" r="16" fill="url(#ngnG)"/><path fill="#FFF" d="M10.5 23V9h2.4l6.2 9.4V9h2.4v14h-2.3l-6.3-9.5V23h-2.4z"/><rect x="8.5" y="13.5" width="15" height="1.6" fill="#FFF"/><rect x="8.5" y="16.9" width="15" height="1.6" fill="#FFF"/></svg>`
-      };
-      return svgs[symbol] || svgs.USDC;
-    }
-
-    function renderTokenIcon(symbol, sizeClass = 'h-7 w-7') {
-      const asset = ASSETS.find((a) => a.symbol === symbol);
-      const fallbackSvg = getTokenFallbackSvg(symbol);
-      if (!asset || !asset.cdnIcon) {
-        return `<span class="inline-flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-full">${fallbackSvg}</span>`;
-      }
-      return `
-        <span class="relative inline-flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-full bg-black/20">
-          <img src="${asset.cdnIcon}" alt="${asset.name} icon" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-          <span style="display:none" class="h-full w-full items-center justify-center">${fallbackSvg}</span>
-        </span>
-      `;
-    }
-
-    const SYSTEM_DARK_QUERY = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-    let currentThemePref = 'auto';
-    try { currentThemePref = localStorage.getItem('zcrypt_theme_pref') || 'auto'; } catch (_) {}
-
-    function resolveEffectiveTheme(pref) {
-      if (pref === 'light' || pref === 'dark') return pref;
-      return SYSTEM_DARK_QUERY && SYSTEM_DARK_QUERY.matches ? 'dark' : 'light';
-    }
-
-    function applyThemeMode(pref) {
-      currentThemePref = pref;
-      try { localStorage.setItem('zcrypt_theme_pref', pref); } catch (_) {}
-      const effective = resolveEffectiveTheme(pref);
-      const root = document.documentElement;
-      root.classList.toggle('dark', effective === 'dark');
-      root.classList.toggle('light', effective !== 'dark');
-
-      const badge = document.getElementById('activeThemeBadge');
-      if (badge) badge.textContent = pref === 'auto' ? `Auto (${effective})` : pref.charAt(0).toUpperCase() + pref.slice(1);
-
-      ['auto', 'light', 'dark'].forEach((mode) => {
-        const selected = pref === mode;
-        const topBtn = document.getElementById(`theme-btn-${mode}`);
-        const drawerBtn = document.getElementById(`drawer-theme-${mode}`);
-        if (topBtn) topBtn.setAttribute('aria-pressed', String(selected));
-        if (drawerBtn) drawerBtn.setAttribute('aria-pressed', String(selected));
-      });
-      renderFullPageCryptoCanvas();
-    }
-
-    function setThemePreference(pref) { applyThemeMode(pref); }
-
-    if (SYSTEM_DARK_QUERY && SYSTEM_DARK_QUERY.addEventListener) {
-      SYSTEM_DARK_QUERY.addEventListener('change', () => { if (currentThemePref === 'auto') applyThemeMode('auto'); });
-    }
-
-    function toggleSiteDrawer(open) {
-      const backdrop = document.getElementById('siteDrawerBackdrop');
-      const panel = document.getElementById('siteDrawerPanel');
-      if (open) {
-        backdrop.classList.remove('hidden');
-        backdrop.setAttribute('aria-hidden', 'false');
-        requestAnimationFrame(() => panel.classList.remove('translate-x-full'));
-      } else {
-        panel.classList.add('translate-x-full');
-        backdrop.setAttribute('aria-hidden', 'true');
-        setTimeout(() => backdrop.classList.add('hidden'), 280);
-      }
-    }
-
-    function renderAmbientCoinNodes() {
-      const container = document.getElementById('ambientCoinNodesContainer');
-      if (!container) return;
-      const nodes = [
-        { symbol: 'BTC', cls: 'right-[6%] top-[20%] h-12 w-12', delay: '0.8s' },
-        { symbol: 'ETH', cls: 'left-[7%] top-[48%] h-11 w-11', delay: '2.1s' },
-        { symbol: 'SOL', cls: 'right-[8%] top-[56%] h-11 w-11', delay: '3.4s' },
-        { symbol: 'USDC', cls: 'left-[5%] top-[76%] h-10 w-10', delay: '1.5s' },
-        { symbol: 'NGN', cls: 'right-[6%] top-[80%] h-11 w-11', delay: '2.9s' },
-        { symbol: 'BNB', cls: 'left-[48%] top-[28%] h-10 w-10 hidden lg:flex', delay: '4.1s' },
-        { symbol: 'TON', cls: 'right-[44%] bottom-[12%] h-10 w-10 hidden lg:flex', delay: '1.9s' }
+    (() => {
+      const STORAGE_KEY = 'zcrypt_theme_pref';
+      const ASSETS = [
+        { symbol: 'BTC', name: 'Bitcoin', cdnIcon: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png' },
+        { symbol: 'ETH', name: 'Ethereum', cdnIcon: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png' },
+        { symbol: 'SOL', name: 'Solana', cdnIcon: 'https://assets.coingecko.com/coins/images/4128/large/solana.png' },
+        { symbol: 'USDC', name: 'USD Coin', cdnIcon: 'https://assets.coingecko.com/coins/images/6319/large/usdc.png' },
+        { symbol: 'BNB', name: 'BNB', cdnIcon: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png' },
+        { symbol: 'TON', name: 'Toncoin', cdnIcon: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png' },
+        { symbol: 'NGN', name: 'Nigerian Naira', cdnIcon: null }
       ];
-      container.innerHTML = nodes.map((n) => `
-        <div class="ambient-coin-float ${n.cls} flex items-center justify-center border border-white/15 bg-black/25 p-1.5" style="animation-delay:${n.delay}">
-          ${renderTokenIcon(n.symbol, 'h-full w-full')}
-        </div>
-      `).join('');
-    }
 
-    function renderFullPageCryptoCanvas() {
-      const canvas = document.getElementById('fullPageCryptoCanvas');
-      if (!canvas) return;
-      const dpr = window.devicePixelRatio || 1;
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      if (w <= 0 || h <= 0) return;
+      let currentThemePref = document.documentElement.dataset.themePref || 'auto';
+      let transitionTimer = null;
+      let resizeTimer = null;
 
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+      const SYSTEM_DARK_QUERY = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-      const ctx = canvas.getContext('2d');
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, w, h);
-
-      const isDark = document.documentElement.classList.contains('dark');
-      const gridStroke = isDark ? 'rgba(16, 185, 129, 0.065)' : 'rgba(5, 150, 105, 0.075)';
-      const candleBull = isDark ? 'rgba(16, 185, 129, 0.24)' : 'rgba(5, 150, 105, 0.19)';
-      const candleCyan = isDark ? 'rgba(34, 211, 238, 0.22)' : 'rgba(2, 132, 199, 0.17)';
-
-      ctx.strokeStyle = gridStroke;
-      ctx.lineWidth = 1;
-      const step = 76;
-      for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-      for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-
-      const candleCount = Math.max(8, Math.floor(w / 105));
-      for (let i = 0; i < candleCount; i++) {
-        const cx = 56 + i * ((w - 112) / Math.max(1, candleCount - 1));
-        const baseY = h * 0.48 + Math.sin(i * 0.85) * (h * 0.16);
-        const bodyH = 26 + ((i * 19) % 48);
-        const wickH = bodyH + 24 + ((i * 11) % 26);
-        const isCyan = i % 3 === 1;
-        ctx.strokeStyle = isCyan ? candleCyan : candleBull;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.moveTo(cx, baseY - wickH * 0.5); ctx.lineTo(cx, baseY + wickH * 0.5); ctx.stroke();
-        ctx.fillStyle = isCyan ? candleCyan : candleBull;
-        ctx.fillRect(cx - 6, baseY - bodyH * 0.5, 12, bodyH);
+      function readStoredPref() {
+        try {
+          const p = localStorage.getItem(STORAGE_KEY) || 'auto';
+          return (p === 'auto' || p === 'light' || p === 'dark') ? p : 'auto';
+        } catch (_) {
+          return 'auto';
+        }
       }
 
-      const waveGrad = ctx.createLinearGradient(0, 0, w, 0);
-      waveGrad.addColorStop(0, 'rgba(16, 185, 129, 0.08)');
-      waveGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.30)');
-      waveGrad.addColorStop(1, 'rgba(34, 211, 238, 0.20)');
-
-      ctx.beginPath();
-      for (let x = 0; x <= w; x += 24) {
-        const nx = x / Math.max(1, w);
-        const y = h * 0.54 + Math.sin(nx * Math.PI * 3.2) * (h * 0.12) + Math.cos(nx * Math.PI * 1.5) * 28;
-        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      function getTokenFallbackSvg(symbol) {
+        const svgs = {
+          BTC: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" d="M22.5 14.1c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.6-.4-.7 2.7c-.3-.1-.7-.2-1-.2l-2.2-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c.1 0 .2.1.3.1l-.3-.1-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5c.4.1.8.2 1.2.3l-.7 2.8 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.8c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-3.9 1.1-.3 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .7l.9-3.6c1.1.3 4.6.8 4.1 2.9zm.5-5.3c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.7 3.4 2.5z"/></svg>`,
+          ETH: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#627EEA"/><path fill="#FFF" fill-opacity=".6" d="M16.5 4v8.9l7.5 3.3z"/><path fill="#FFF" d="M16.5 4L9 16.2l7.5-3.3z"/><path fill="#FFF" fill-opacity=".6" d="M16.5 22v6l7.5-10.4z"/><path fill="#FFF" d="M16.5 28v-6L9 17.6z"/><path fill="#FFF" fill-opacity=".2" d="M16.5 20.6l7.5-4.4-7.5-3.3z"/><path fill="#FFF" fill-opacity=".6" d="M9 16.2l7.5 4.4v-7.7z"/></svg>`,
+          SOL: `<svg viewBox="0 0 32 32" class="h-full w-full"><defs><linearGradient id="solG" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#9945FF"/><stop offset="100%" stop-color="#14F195"/></linearGradient></defs><circle cx="16" cy="16" r="16" fill="#0B101B"/><path fill="url(#solG)" d="M9.5 20.5h11.2l2.3-2.3H11.8l-2.3 2.3zm0-9.2h11.2l2.3 2.3H11.8L9.5 11.3zm13.5 4.6H11.8l-2.3 2.3h11.2l2.3-2.3z"/></svg>`,
+          USDC: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#2775CA"/><path fill="#FFF" d="M16 6.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm.8 14.3v1.5h-1.6v-1.5c-1.7-.2-2.9-1.1-3.1-2.5h1.7c.2.8.8 1.2 2.2 1.2 1.3 0 2-.5 2-1.3 0-.7-.5-1.1-2.1-1.4-2.1-.4-3.5-1.1-3.5-2.8 0-1.4 1.1-2.4 2.8-2.6V9.7h1.6v1.5c1.5.2 2.6 1.1 2.8 2.4h-1.7c-.2-.7-.8-1.1-1.9-1.1-1.2 0-1.8.5-1.8 1.2 0 .7.6 1 2.1 1.3 2.2.4 3.5 1.1 3.5 2.9 0 1.5-1.2 2.5-3 2.7z"/></svg>`,
+          BNB: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#F3BA2F"/><path fill="#FFF" d="M16 7.5l2.6 2.6-4.7 4.7-2.6-2.6L16 7.5zm5.9 5.9l2.6 2.6-8.5 8.5-8.5-8.5 2.6-2.6 5.9 5.9 5.9-5.9zM7.5 16l2.6-2.6 2.6 2.6-2.6 2.6L7.5 16zm11.8 0l2.6-2.6 2.6 2.6-2.6 2.6-2.6-2.6z"/></svg>`,
+          TON: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#0098EA"/><path fill="#FFF" d="M21.8 9.5H10.2c-1.5 0-2.4 1.6-1.7 2.9l6.7 11.4c.4.7 1.3.7 1.7 0l6.7-11.4c.7-1.3-.2-2.9-1.8-2.9zm-6.5 10.7l-4.2-7.3c-.2-.4.1-.9.5-.9h3.7v8.2zm5.6-7.3l-4.2 7.3V12h3.7c.4 0 .7.5.5.9z"/></svg>`,
+          NGN: `<svg viewBox="0 0 32 32" class="h-full w-full"><defs><linearGradient id="ngnG" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs><circle cx="16" cy="16" r="16" fill="url(#ngnG)"/><path fill="#FFF" d="M10.5 23V9h2.4l6.2 9.4V9h2.4v14h-2.3l-6.3-9.5V23h-2.4z"/><rect x="8.5" y="13.5" width="15" height="1.6" fill="#FFF"/><rect x="8.5" y="16.9" width="15" height="1.6" fill="#FFF"/></svg>`
+        };
+        return svgs[symbol] || svgs.USDC;
       }
-      ctx.strokeStyle = waveGrad;
-      ctx.lineWidth = 2.2;
-      ctx.stroke();
-      ctx.restore();
-    }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        const siteBackdrop = document.getElementById('siteDrawerBackdrop');
-        if (siteBackdrop && !siteBackdrop.classList.contains('hidden')) toggleSiteDrawer(false);
+      function renderTokenIcon(symbol, sizeClass = 'h-7 w-7') {
+        const asset = ASSETS.find((a) => a.symbol === symbol);
+        const fallbackSvg = getTokenFallbackSvg(symbol);
+        if (!asset || !asset.cdnIcon) {
+          return `<span class="inline-flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-full">${fallbackSvg}</span>`;
+        }
+        return `
+          <span class="relative inline-flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-full bg-black/20">
+            <img src="${asset.cdnIcon}" alt="${asset.name} icon" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span style="display:none" class="h-full w-full items-center justify-center">${fallbackSvg}</span>
+          </span>
+        `;
       }
-    });
 
-    applyThemeMode(currentThemePref);
-    document.getElementById('footerYear').textContent = new Date().getFullYear();
-    renderAmbientCoinNodes();
-    renderFullPageCryptoCanvas();
-    window.addEventListener('resize', renderFullPageCryptoCanvas);
+      function resolveEffectiveTheme(pref) {
+        if (pref === 'light' || pref === 'dark') return pref;
+        return SYSTEM_DARK_QUERY && SYSTEM_DARK_QUERY.matches ? 'dark' : 'light';
+      }
+
+      function applyThemeMode(pref, animate = false) {
+        currentThemePref = (pref === 'auto' || pref === 'light' || pref === 'dark') ? pref : 'auto';
+        try { localStorage.setItem(STORAGE_KEY, currentThemePref); } catch (_) {}
+
+        const root = document.documentElement;
+        if (animate) {
+          root.classList.add('theme-transitioning');
+          clearTimeout(transitionTimer);
+          transitionTimer = setTimeout(() => root.classList.remove('theme-transitioning'), 280);
+        }
+
+        const effective = resolveEffectiveTheme(currentThemePref);
+        root.classList.toggle('dark', effective === 'dark');
+        root.classList.toggle('light', effective !== 'dark');
+        root.dataset.themePref = currentThemePref;
+        root.dataset.theme = effective;
+
+        const badge = document.getElementById('activeThemeBadge');
+        if (badge) badge.textContent = currentThemePref === 'auto' ? `Auto (${effective})` : currentThemePref.charAt(0).toUpperCase() + currentThemePref.slice(1);
+
+        ['auto', 'light', 'dark'].forEach((mode) => {
+          const selected = currentThemePref === mode;
+          const topBtn = document.getElementById(`theme-btn-${mode}`);
+          const drawerBtn = document.getElementById(`drawer-theme-${mode}`);
+          if (topBtn) topBtn.setAttribute('aria-pressed', String(selected));
+          if (drawerBtn) drawerBtn.setAttribute('aria-pressed', String(selected));
+        });
+        requestAnimationFrame(renderFullPageCryptoCanvas);
+      }
+
+      function setThemePreference(pref, animate = true) { applyThemeMode(pref, animate); }
+      window.setThemePreference = setThemePreference;
+
+      if (SYSTEM_DARK_QUERY && SYSTEM_DARK_QUERY.addEventListener) {
+        SYSTEM_DARK_QUERY.addEventListener('change', () => { if (currentThemePref === 'auto') applyThemeMode('auto', false); });
+      }
+
+      function toggleSiteDrawer(open) {
+        const backdrop = document.getElementById('siteDrawerBackdrop');
+        const panel = document.getElementById('siteDrawerPanel');
+        if (!backdrop || !panel) return;
+        if (open) {
+          backdrop.classList.remove('hidden');
+          backdrop.setAttribute('aria-hidden', 'false');
+          requestAnimationFrame(() => panel.classList.remove('translate-x-full'));
+        } else {
+          panel.classList.add('translate-x-full');
+          backdrop.setAttribute('aria-hidden', 'true');
+          setTimeout(() => backdrop.classList.add('hidden'), 280);
+        }
+      }
+      window.toggleSiteDrawer = toggleSiteDrawer;
+
+      function renderAmbientCoinNodes() {
+        const container = document.getElementById('ambientCoinNodesContainer');
+        if (!container) return;
+        const nodes = [
+          { symbol: 'BTC', cls: 'right-[6%] top-[20%] h-12 w-12', delay: '0.8s' },
+          { symbol: 'ETH', cls: 'left-[7%] top-[48%] h-11 w-11', delay: '2.1s' },
+          { symbol: 'SOL', cls: 'right-[8%] top-[56%] h-11 w-11', delay: '3.4s' },
+          { symbol: 'USDC', cls: 'left-[5%] top-[76%] h-10 w-10', delay: '1.5s' },
+          { symbol: 'NGN', cls: 'right-[6%] top-[80%] h-11 w-11', delay: '2.9s' },
+          { symbol: 'BNB', cls: 'left-[48%] top-[28%] h-10 w-10 hidden lg:flex', delay: '4.1s' },
+          { symbol: 'TON', cls: 'right-[44%] bottom-[12%] h-10 w-10 hidden lg:flex', delay: '1.9s' }
+        ];
+        container.innerHTML = nodes.map((n) => `
+          <div class="ambient-coin-float ${n.cls} flex items-center justify-center border border-white/15 bg-black/25 p-1.5" style="animation-delay:${n.delay}">
+            ${renderTokenIcon(n.symbol, 'h-full w-full')}
+          </div>
+        `).join('');
+      }
+
+      function renderFullPageCryptoCanvas() {
+        const canvas = document.getElementById('fullPageCryptoCanvas');
+        if (!canvas) return;
+        const dpr = window.devicePixelRatio || 1;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        if (w <= 0 || h <= 0) return;
+
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        const isDark = document.documentElement.classList.contains('dark');
+        const gridStroke = isDark ? 'rgba(16, 185, 129, 0.065)' : 'rgba(5, 150, 105, 0.075)';
+        const candleBull = isDark ? 'rgba(16, 185, 129, 0.24)' : 'rgba(5, 150, 105, 0.19)';
+        const candleCyan = isDark ? 'rgba(34, 211, 238, 0.22)' : 'rgba(2, 132, 199, 0.17)';
+
+        ctx.strokeStyle = gridStroke;
+        ctx.lineWidth = 1;
+        const step = 76;
+        for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+        for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+        const candleCount = Math.max(8, Math.floor(w / 105));
+        for (let i = 0; i < candleCount; i++) {
+          const cx = 56 + i * ((w - 112) / Math.max(1, candleCount - 1));
+          const baseY = h * 0.48 + Math.sin(i * 0.85) * (h * 0.16);
+          const bodyH = 26 + ((i * 19) % 48);
+          const wickH = bodyH + 24 + ((i * 11) % 26);
+          const isCyan = i % 3 === 1;
+          ctx.strokeStyle = isCyan ? candleCyan : candleBull;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(cx, baseY - wickH * 0.5); ctx.lineTo(cx, baseY + wickH * 0.5); ctx.stroke();
+          ctx.fillStyle = isCyan ? candleCyan : candleBull;
+          ctx.fillRect(cx - 6, baseY - bodyH * 0.5, 12, bodyH);
+        }
+
+        const waveGrad = ctx.createLinearGradient(0, 0, w, 0);
+        waveGrad.addColorStop(0, 'rgba(16, 185, 129, 0.08)');
+        waveGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.30)');
+        waveGrad.addColorStop(1, 'rgba(34, 211, 238, 0.20)');
+
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 24) {
+          const nx = x / Math.max(1, w);
+          const y = h * 0.54 + Math.sin(nx * Math.PI * 3.2) * (h * 0.12) + Math.cos(nx * Math.PI * 1.5) * 28;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = waveGrad;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const siteBackdrop = document.getElementById('siteDrawerBackdrop');
+          if (siteBackdrop && !siteBackdrop.classList.contains('hidden')) toggleSiteDrawer(false);
+        }
+      });
+
+      window.addEventListener('pageshow', () => {
+        applyThemeMode(readStoredPref(), false);
+      });
+
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(renderFullPageCryptoCanvas, 100);
+      });
+
+      const footerYear = document.getElementById('footerYear');
+      if (footerYear) footerYear.textContent = String(new Date().getFullYear());
+      renderAmbientCoinNodes();
+      applyThemeMode(readStoredPref(), false);
+    })();
   </script>
 </body>
 </html>

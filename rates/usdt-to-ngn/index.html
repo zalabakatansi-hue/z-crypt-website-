@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>USDT to NGN Rate Today — Convert Tether to Nigerian Naira | ZCrypt (zcrypt.ng)</title>
-  <meta name="description" content="Check today's USDT to Nigerian Naira (NGN) exchange rate, calculate NUBAN payouts, and compare TRC-20, SPL, and ERC-20 settlement options." />
+  <meta name="description" content="Check live USDT to Nigerian Naira (NGN) exchange pricing, calculate NUBAN payouts, and compare TRC-20, SPL, and ERC-20 settlement options." />
   <link rel="canonical" href="https://zcrypt.ng/rates/usdt-to-ngn/" />
 
   <link rel="icon" href="/favicon.png" sizes="192x192" type="image/png" />
@@ -13,7 +13,7 @@
 
   <meta property="og:site_name" content="ZCrypt" />
   <meta property="og:title" content="USDT to NGN Rate Today — Convert Tether to Nigerian Naira | ZCrypt" />
-  <meta property="og:description" content="Check today's USDT to Nigerian Naira (NGN) exchange rate, calculate NUBAN payouts, and compare TRC-20, SPL, and ERC-20 settlement options." />
+  <meta property="og:description" content="Check live USDT to Nigerian Naira (NGN) exchange pricing, calculate NUBAN payouts, and compare TRC-20, SPL, and ERC-20 settlement options." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zcrypt.ng/rates/usdt-to-ngn/" />
 
@@ -27,7 +27,7 @@
         "name": "How is USDT to Naira calculated on ZCrypt?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The converter multiplies the live USDT/USD market reference by the USD/NGN desk rate to estimate your Naira payout."
+          "text": "The converter uses live public market quotes for USDT/NGN and USD/NGN to estimate your Naira payout."
         }
       },
       {
@@ -321,7 +321,7 @@
             USDT to NGN Rate <span class="font-hightail text-neonGreen">Today</span>
           </h1>
           <p style="color: var(--text-secondary);" class="mt-2.5 max-w-2xl text-sm leading-[1.88]">
-            Calculate Tether (<strong style="color: var(--text-primary);">USDT</strong>) to Nigerian Naira (<strong style="color: var(--text-primary);">NGN</strong>) in real time using live CoinGecko USD pricing and a <span class="font-mono font-bold text-neonCyan">₦1,364.82 / USD</span> fallback desk rate.
+            Calculate Tether (<strong style="color: var(--text-primary);">USDT</strong>) to Nigerian Naira (<strong style="color: var(--text-primary);">NGN</strong>) using live CoinGecko USD and NGN market quotes—no static fallback rates.
           </p>
         </div>
         <div id="heroUsdtBadge" class="shrink-0"></div>
@@ -350,20 +350,30 @@
           <div>
             <label style="color: var(--text-muted);" class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
               <span id="outputNgnIcon"></span>
-              <span>Estimated Naira (NGN)</span>
+              <span>Live Naira Value (NGN)</span>
             </label>
             <div
               id="fiatResult"
               class="mt-2.5 rounded-2xl border border-emerald-400/35 bg-emerald-500/10 px-4 py-3.5 font-mono text-xl font-extrabold text-neonGreen"
             >
-              ₦136,482.00
+              —
             </div>
           </div>
         </div>
 
-        <div style="color: var(--text-muted);" class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-borderSubtle pt-4 text-xs">
-          <span id="unitRateLabel" class="font-mono font-bold text-neonCyan">1 USDT ≈ ₦1,364.82</span>
-          <span id="feedStatusLabel">Reference rate active</span>
+        <div style="color: var(--text-muted);" class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-borderSubtle pt-4 text-xs">
+          <span id="unitRateLabel" class="font-mono font-bold text-neonCyan">1 USDT ≈ —</span>
+          <div class="flex items-center gap-3">
+            <span id="feedStatusLabel">Syncing live rate…</span>
+            <button
+              id="retryRateBtn"
+              type="button"
+              onclick="loadLivePrice(true)"
+              class="rounded-full border border-borderStrong px-3 py-1 font-bold text-neonGreen transition hover:border-neonGreen"
+            >
+              Retry
+            </button>
+          </div>
         </div>
 
         <a
@@ -434,20 +444,28 @@
   <script>
     const COINGECKO_ID = 'tether';
     const SYMBOL = 'USDT';
-    const FX_NGN_PER_USD = 1364.82;
-    let unitPriceNgn = 1.0 * FX_NGN_PER_USD;
     const PRESETS = [1, 25, 50, 100, 250, 500, 1000];
+    const POLL_MS = 60000;
 
     const TICKER_ASSETS = [
-      { symbol: 'BTC', name: 'Bitcoin', cdnIcon: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', priceUsd: 96420.00, change24h: 3.42 },
-      { symbol: 'ETH', name: 'Ethereum', cdnIcon: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', priceUsd: 3485.00, change24h: 2.18 },
-      { symbol: 'SOL', name: 'Solana', cdnIcon: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', priceUsd: 218.40, change24h: 5.74 },
-      { symbol: 'USDC', name: 'USD Coin', cdnIcon: 'https://assets.coingecko.com/coins/images/6319/large/usdc.png', priceUsd: 1.00, change24h: 0.02 },
-      { symbol: 'USDT', name: 'Tether USD', cdnIcon: 'https://assets.coingecko.com/coins/images/325/large/Tether.png', priceUsd: 1.00, change24h: 0.01 },
-      { symbol: 'BNB', name: 'BNB', cdnIcon: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png', priceUsd: 684.20, change24h: 1.85 },
-      { symbol: 'TON', name: 'Toncoin', cdnIcon: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png', priceUsd: 6.45, change24h: 4.12 },
-      { symbol: 'NGN', name: 'Nigerian Naira', cdnIcon: null, priceUsd: 1 / FX_NGN_PER_USD, change24h: 0.14 }
+      { symbol: 'BTC', name: 'Bitcoin', coingeckoId: 'bitcoin', cdnIcon: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', priceUsd: null, priceNgn: null, change24h: null },
+      { symbol: 'ETH', name: 'Ethereum', coingeckoId: 'ethereum', cdnIcon: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', priceUsd: null, priceNgn: null, change24h: null },
+      { symbol: 'SOL', name: 'Solana', coingeckoId: 'solana', cdnIcon: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', priceUsd: null, priceNgn: null, change24h: null },
+      { symbol: 'USDC', name: 'USD Coin', coingeckoId: 'usd-coin', cdnIcon: 'https://assets.coingecko.com/coins/images/6319/large/usdc.png', priceUsd: null, priceNgn: null, change24h: null },
+      { symbol: 'USDT', name: 'Tether USD', coingeckoId: 'tether', cdnIcon: 'https://assets.coingecko.com/coins/images/325/large/Tether.png', priceUsd: null, priceNgn: null, change24h: null },
+      { symbol: 'BNB', name: 'BNB', coingeckoId: 'binancecoin', cdnIcon: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png', priceUsd: null, priceNgn: null, change24h: null },
+      { symbol: 'TON', name: 'Toncoin', coingeckoId: 'the-open-network', cdnIcon: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png', priceUsd: null, priceNgn: null, change24h: null },
+      { symbol: 'NGN', name: 'Nigerian Naira', coingeckoId: null, cdnIcon: null, priceUsd: null, priceNgn: 1, change24h: null }
     ];
+
+    let liveReady = false;
+    let unitPriceNgn = null;
+    let liveFxUsdNgn = null;
+    let isFetchingRate = false;
+
+    function isPosNum(v) {
+      return typeof v === 'number' && Number.isFinite(v) && v > 0;
+    }
 
     function getTokenFallbackSvg(symbol) {
       const svgs = {
@@ -487,18 +505,46 @@
 
     function renderTicker() {
       const html = TICKER_ASSETS.map((a) => {
-        const up = a.change24h >= 0;
-        const label = a.symbol === 'NGN' ? `₦${fmtNum(FX_NGN_PER_USD, 2)} / $1` : `₦${fmtNum(a.priceUsd * FX_NGN_PER_USD, a.priceUsd < 10 ? 2 : 0)}`;
-        return `<div class="flex items-center gap-2.5 whitespace-nowrap">${renderTokenIcon(a.symbol, 'h-5 w-5')}<span style="color:var(--text-primary)" class="font-extrabold">${a.symbol}</span><span style="color:var(--text-secondary)" class="tabular-nums">${label}</span><span class="tabular-nums ${up ? 'text-neonGreen' : 'text-rose-400'}">${up ? '▲' : '▼'} ${Math.abs(a.change24h).toFixed(2)}%</span></div>`;
+        const hasChange = typeof a.change24h === 'number' && Number.isFinite(a.change24h);
+        const up = hasChange && a.change24h >= 0;
+        let label = 'Live rate unavailable';
+        if (a.symbol === 'NGN') {
+          label = isPosNum(liveFxUsdNgn) ? `₦${fmtNum(liveFxUsdNgn, 2)} / $1` : 'Live rate unavailable';
+        } else if (isPosNum(a.priceNgn)) {
+          label = `₦${fmtNum(a.priceNgn, a.priceNgn < 10 ? 2 : 0)}`;
+        } else if (isPosNum(a.priceUsd)) {
+          label = `$${fmtNum(a.priceUsd, 2)}`;
+        }
+        return `<div class="flex items-center gap-2.5 whitespace-nowrap">${renderTokenIcon(a.symbol, 'h-5 w-5')}<span style="color:var(--text-primary)" class="font-extrabold">${a.symbol}</span><span style="color:var(--text-secondary)" class="tabular-nums">${label}</span>${hasChange ? `<span class="tabular-nums ${up ? 'text-neonGreen' : 'text-rose-400'}">${up ? '▲' : '▼'} ${Math.abs(a.change24h).toFixed(2)}%</span>` : ''}</div>`;
       }).join('<span class="opacity-30">•</span>');
       document.getElementById('liveTickerTrack').innerHTML = `${html}<span class="opacity-30">•</span>${html}`;
     }
 
     function updateConverter() {
-      const amt = parseFloat(document.getElementById('cryptoAmount').value) || 0;
-      document.getElementById('fiatResult').textContent = fmtNgn(amt * unitPriceNgn);
-      document.getElementById('unitRateLabel').textContent = `1 ${SYMBOL} ≈ ${fmtNgn(unitPriceNgn)}`;
-      document.getElementById('presetList').innerHTML = PRESETS.map((p) => `
+      const resultEl = document.getElementById('fiatResult');
+      const rateEl = document.getElementById('unitRateLabel');
+      const presetEl = document.getElementById('presetList');
+
+      if (!liveReady || !isPosNum(unitPriceNgn)) {
+        resultEl.textContent = 'Live rate unavailable';
+        rateEl.textContent = `1 ${SYMBOL} ≈ —`;
+        presetEl.innerHTML = PRESETS.map((p) => `
+          <div class="flex items-center justify-between py-3.5">
+            <span style="color: var(--text-secondary);" class="flex items-center gap-2.5 font-semibold">
+              ${renderTokenIcon('USDT', 'h-5 w-5')}
+              <span>${p.toLocaleString()} ${SYMBOL}</span>
+            </span>
+            <span style="color: var(--text-muted);">—</span>
+          </div>
+        `).join('');
+        return;
+      }
+
+      const raw = parseFloat(document.getElementById('cryptoAmount').value);
+      const amt = Number.isFinite(raw) && raw >= 0 ? raw : 0;
+      resultEl.textContent = fmtNgn(amt * unitPriceNgn);
+      rateEl.textContent = `1 ${SYMBOL} ≈ ${fmtNgn(unitPriceNgn)}`;
+      presetEl.innerHTML = PRESETS.map((p) => `
         <div class="flex items-center justify-between py-3.5">
           <span style="color: var(--text-secondary);" class="flex items-center gap-2.5 font-semibold">
             ${renderTokenIcon('USDT', 'h-5 w-5')}
@@ -509,19 +555,68 @@
       `).join('');
     }
 
-    async function loadLivePrice() {
-      updateConverter();
+    async function loadLivePrice(manual = false) {
+      if (isFetchingRate) return;
+      isFetchingRate = true;
+      const statusEl = document.getElementById('feedStatusLabel');
+      const retryBtn = document.getElementById('retryRateBtn');
+      if (!liveReady) statusEl.textContent = 'Syncing live rate…';
+      if (retryBtn) retryBtn.disabled = true;
+
       try {
-        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${COINGECKO_ID}&vs_currencies=usd`);
-        if (!res.ok) return;
+        const ids = TICKER_ASSETS.filter((a) => a.coingeckoId).map((a) => a.coingeckoId).join(',');
+        const res = await fetch(
+          `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd,ngn&include_24hr_change=true`,
+          { cache: 'no-store' }
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const json = await res.json();
-        const usd = json?.[COINGECKO_ID]?.usd;
-        if (typeof usd === 'number' && usd > 0) {
-          unitPriceNgn = usd * FX_NGN_PER_USD;
-          document.getElementById('feedStatusLabel').textContent = 'Synced with CoinGecko USD feed';
-          updateConverter();
+
+        TICKER_ASSETS.forEach((a) => {
+          if (!a.coingeckoId) return;
+          const row = json[a.coingeckoId];
+          if (row) {
+            a.priceUsd = isPosNum(Number(row.usd)) ? Number(row.usd) : null;
+            a.priceNgn = isPosNum(Number(row.ngn)) ? Number(row.ngn) : null;
+            a.change24h = Number.isFinite(Number(row.usd_24h_change)) ? Number(row.usd_24h_change) : null;
+          }
+        });
+
+        const usdtRow = json[COINGECKO_ID];
+        const usdtNgn = usdtRow && isPosNum(Number(usdtRow.ngn)) ? Number(usdtRow.ngn) : null;
+        if (!usdtNgn) throw new Error('Missing USDT/NGN quote');
+
+        const usdcRow = json['usd-coin'];
+        if (usdcRow && isPosNum(Number(usdcRow.ngn)) && isPosNum(Number(usdcRow.usd))) {
+          liveFxUsdNgn = Number(usdcRow.ngn) / Number(usdcRow.usd);
+        } else if (usdtRow && isPosNum(Number(usdtRow.usd))) {
+          liveFxUsdNgn = usdtNgn / Number(usdtRow.usd);
+        } else {
+          liveFxUsdNgn = null;
         }
-      } catch (_) {}
+
+        unitPriceNgn = usdtNgn;
+        liveReady = true;
+        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        statusEl.textContent = `Live CoinGecko feed • Synced ${timeStr}`;
+        renderTicker();
+        updateConverter();
+      } catch (_) {
+        liveReady = false;
+        unitPriceNgn = null;
+        liveFxUsdNgn = null;
+        TICKER_ASSETS.forEach((a) => {
+          a.priceUsd = null;
+          a.priceNgn = a.symbol === 'NGN' ? 1 : null;
+          a.change24h = null;
+        });
+        statusEl.textContent = manual ? 'Retry failed — live rate unavailable' : 'Live rate unavailable';
+        renderTicker();
+        updateConverter();
+      } finally {
+        isFetchingRate = false;
+        if (retryBtn) retryBtn.disabled = false;
+      }
     }
 
     function renderAmbientCoins() {
@@ -588,7 +683,9 @@
     renderTicker();
     renderAmbientCoins();
     renderBackdropCanvas();
-    loadLivePrice();
+    updateConverter();
+    loadLivePrice(false);
+    setInterval(() => loadLivePrice(false), POLL_MS);
     window.addEventListener('resize', renderBackdropCanvas);
   </script>
 </body>

@@ -26,12 +26,9 @@
     (() => {
       try {
         const pref = localStorage.getItem('zcrypt_theme_pref') || 'auto';
-        const isDark =
-          pref === 'dark' ||
-          (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        const isDark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', isDark);
         document.documentElement.classList.toggle('light', !isDark);
-        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
       } catch (_) {}
     })();
   </script>
@@ -62,14 +59,13 @@
     };
   </script>
 
-  <link rel="stylesheet" href="/zcrypt-legal.css" />
   <style>
     :root,
     html.dark {
       --bg-page: #05080C;
-      --bg-card: rgba(11, 17, 26, 0.56);
-      --bg-card-elevated: rgba(18, 28, 41, 0.72);
-      --pill-shell: rgba(14, 21, 31, 0.64);
+      --bg-card: rgba(11, 17, 26, 0.54);
+      --bg-card-elevated: rgba(18, 28, 41, 0.68);
+      --pill-shell: rgba(14, 21, 31, 0.62);
       --text-primary: #F8FAFC;
       --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
@@ -81,15 +77,15 @@
       --spotlight-emerald: rgba(16, 185, 129, 0.22);
       --spotlight-cyan: rgba(34, 211, 238, 0.14);
       --shadow-card: 0 26px 68px -20px rgba(0, 0, 0, 0.78), 0 8px 26px -10px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      --backdrop-visual-opacity: 0.84;
-      --header-bg: rgba(10, 15, 22, 0.64);
+      --backdrop-visual-opacity: 0.86;
+      --header-bg: rgba(10, 15, 22, 0.62);
     }
 
     html.light {
       --bg-page: #EBF3EF;
-      --bg-card: rgba(255, 255, 255, 0.66);
-      --bg-card-elevated: rgba(242, 249, 245, 0.82);
-      --pill-shell: rgba(255, 255, 255, 0.72);
+      --bg-card: rgba(255, 255, 255, 0.62);
+      --bg-card-elevated: rgba(242, 249, 245, 0.76);
+      --pill-shell: rgba(255, 255, 255, 0.68);
       --text-primary: #09111B;
       --text-secondary: #243244;
       --text-muted: #4B5B70;
@@ -101,8 +97,8 @@
       --spotlight-emerald: rgba(16, 185, 129, 0.17);
       --spotlight-cyan: rgba(2, 132, 199, 0.13);
       --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94);
-      --backdrop-visual-opacity: 0.70;
-      --header-bg: rgba(255, 255, 255, 0.72);
+      --backdrop-visual-opacity: 0.72;
+      --header-bg: rgba(255, 255, 255, 0.68);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -115,21 +111,21 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 15px;
       line-height: 1.85;
+      letter-spacing: 0.006em;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-emerald); outline-offset: 2px; }
+    p { line-height: 1.88; letter-spacing: 0.008em; }
+    h1, h2, h3, .font-display { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: -0.015em; }
+    .font-hightail { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; letter-spacing: -0.01em; }
+    .font-mono, code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
 
-    h1, h2, h3, .font-display {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      letter-spacing: -0.015em;
-    }
-
-    .font-mono, code {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-    }
+    .hero-headline { font-size: clamp(2.15rem, 4.4vw, 3.6rem); line-height: 1.12; letter-spacing: -0.018em; }
+    .card-headline { font-size: clamp(1.18rem, 1.8vw, 1.44rem); line-height: 1.3; letter-spacing: -0.01em; }
 
     #fullPageCryptoCanvas {
       position: fixed;
@@ -139,14 +135,68 @@
       z-index: 0;
       pointer-events: none;
       opacity: var(--backdrop-visual-opacity);
+      transition: opacity 0.35s ease;
     }
 
-    .studio-spotlight-page {
+    #fullPageCryptoOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: var(--backdrop-visual-opacity);
+      transition: opacity 0.35s ease;
+    }
+
+    .ambient-coin-float {
+      position: absolute;
+      border-radius: 9999px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.32);
+      animation: ambientDrift 10s ease-in-out infinite;
+    }
+
+    .ambient-snapshot-card {
+      position: absolute;
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.42);
+      animation: ambientDrift 13s ease-in-out infinite;
+    }
+
+    @keyframes ambientDrift {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(3deg); }
+    }
+
+    .studio-spotlight-hero {
       position: relative;
       z-index: 2;
       background:
         radial-gradient(ellipse 68% 52% at 18% 12%, var(--spotlight-emerald) 0%, transparent 66%),
         radial-gradient(ellipse 58% 48% at 86% 24%, var(--spotlight-cyan) 0%, transparent 66%);
+    }
+
+    .luminous-divider {
+      position: relative;
+      z-index: 2;
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent 0%, var(--border-hairline) 20%, rgba(16, 185, 129, 0.52) 50%, rgba(34, 211, 238, 0.38) 62%, var(--border-hairline) 80%, transparent 100%);
+    }
+    .luminous-divider::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--accent-emerald);
+      box-shadow: 0 0 14px 3px rgba(16, 185, 129, 0.65);
     }
 
     .floating-pill-header {
@@ -160,21 +210,14 @@
     .pill-cta-primary {
       background: linear-gradient(135deg, #10B981 0%, #34F59B 100%);
       color: #03150E;
-      box-shadow: 0 10px 28px -6px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.58);
-      transition: transform 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 10px 28px -6px rgba(16, 185, 129, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.58);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
     .pill-cta-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
-    .theme-pill-btn {
-      color: var(--text-secondary);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
+    .theme-pill-btn { color: var(--text-secondary); transition: background-color 0.2s ease, color 0.2s ease; }
     .theme-pill-btn:hover { color: var(--accent-emerald); }
-    .theme-pill-btn[aria-pressed="true"] {
-      background-color: var(--accent-emerald);
-      color: #03150E;
-      font-weight: 800;
-    }
+    .theme-pill-btn[aria-pressed="true"] { background-color: var(--accent-emerald); color: #03150E; font-weight: 800; }
 
     .glass-card {
       position: relative;
@@ -183,6 +226,8 @@
       box-shadow: var(--shadow-card);
       backdrop-filter: blur(22px) saturate(165%);
       -webkit-backdrop-filter: blur(22px) saturate(165%);
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
     }
 
     .doc-prose h2 {
@@ -193,28 +238,10 @@
       margin-top: 2rem;
       margin-bottom: 0.65rem;
     }
-
-    .doc-prose p, .doc-prose li {
-      color: var(--text-secondary);
-      line-height: 1.85;
-    }
-
-    .doc-prose ul {
-      list-style: disc;
-      padding-left: 1.35rem;
-      margin-top: 0.5rem;
-    }
-
-    .doc-prose li + li {
-      margin-top: 0.45rem;
-    }
-
-    .doc-prose a {
-      color: var(--accent-cyan);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
+    .doc-prose p, .doc-prose li { color: var(--text-secondary); line-height: 1.88; }
+    .doc-prose ul { list-style: disc; padding-left: 1.35rem; margin-top: 0.5rem; }
+    .doc-prose li + li { margin-top: 0.45rem; }
+    .doc-prose a { color: var(--accent-cyan); text-decoration: underline; text-underline-offset: 3px; }
     .doc-prose code {
       font-size: 0.85em;
       padding: 0.12rem 0.4rem;
@@ -223,205 +250,383 @@
       border: 1px solid var(--border-hairline);
       color: var(--accent-emerald);
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-coin-float, .ambient-snapshot-card { animation: none; }
+    }
   </style>
 </head>
 <body class="selection:bg-neonGreen selection:text-darkOnNeon">
-  <canvas id="fullPageCryptoCanvas" aria-hidden="true"></canvas>
 
+  <!-- FULL-PAGE ANIMATED CRYPTO CANVAS & AMBIENT FLOATERS -->
+  <canvas id="fullPageCryptoCanvas" aria-hidden="true"></canvas>
+  <div id="fullPageCryptoOverlay" aria-hidden="true">
+    <div class="ambient-coin-float left-[4%] top-[16%] flex h-12 w-12 items-center justify-center border border-emerald-400/25 bg-emerald-950/30 p-2" style="animation-delay:0s">
+      <img src="/logo.png" alt="" class="h-full w-full object-contain opacity-80" onerror="this.onerror=null; this.src='/favicon.png';" />
+    </div>
+
+    <div style="background-color: var(--bg-card); border-color: var(--border-hairline); animation-delay:1.6s" class="ambient-snapshot-card right-[3%] top-[34%] hidden border px-3.5 py-2.5 xl:block">
+      <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-neonGreen">
+        <span class="h-1.5 w-1.5 rounded-full bg-neonBright"></span>
+        <span>FX DESK • LAGOS</span>
+      </div>
+      <div style="color: var(--text-primary);" class="mt-0.5 tabular-nums text-xs font-extrabold">USD/NGN ₦1,364.82</div>
+      <div style="color: var(--text-muted);" class="text-[10px]">Paystack &amp; NUBAN Instant</div>
+    </div>
+
+    <div style="background-color: var(--bg-card); border-color: var(--border-hairline); animation-delay:3.2s" class="ambient-snapshot-card bottom-[16%] left-[3%] hidden border px-3.5 py-2.5 xl:block">
+      <div class="text-[10px] font-bold uppercase tracking-wider text-neonCyan">ON-CHAIN PULSE</div>
+      <div style="color: var(--text-primary);" class="mt-0.5 text-xs font-bold">Non-Custodial MPC &amp; BIP-39</div>
+      <div style="color: var(--text-muted);" class="text-[10px]">Multi-Chain Assets Live</div>
+    </div>
+
+    <div id="ambientCoinNodesContainer"></div>
+  </div>
+
+  <!-- FLOATING CAPSULE HEADER -->
   <header class="sticky top-3 z-40 px-4 sm:px-8">
-    <div class="floating-pill-header mx-auto flex h-16 max-w-5xl items-center justify-between rounded-full px-4 sm:px-5">
-      <a href="/" class="flex items-center gap-2.5">
-        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/40 bg-[#071611] p-1.5">
-          <img src="/logo.png" alt="ZCrypt Logo" class="h-full w-full object-contain" onerror="this.onerror=null;this.src='/favicon.png';" />
+    <div class="floating-pill-header mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 rounded-full px-3.5 sm:px-5">
+      <a href="/" class="group flex min-w-0 shrink-0 items-center gap-2.5">
+        <div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-neonGreen/40 bg-[#071611] p-1.5 shadow-[0_0_20px_rgba(16,185,129,0.28)] transition group-hover:border-neonGreen">
+          <img src="/logo.png" alt="ZCrypt Logo" class="h-full w-full object-contain" onerror="this.onerror=null; this.src='/favicon.png';" />
         </div>
         <div class="flex flex-col">
-          <span style="color: var(--text-primary);" class="text-sm font-extrabold uppercase tracking-wide">ZCrypt</span>
-          <span style="color: var(--text-muted);" class="text-[11px]">Privacy Notice</span>
+          <span style="color: var(--text-primary);" class="font-sans text-sm font-extrabold uppercase leading-tight tracking-wide">ZCrypt</span>
+          <span style="color: var(--text-muted);" class="text-[11px] font-normal leading-tight">Privacy Notice</span>
         </div>
       </a>
 
-      <div class="flex items-center gap-2">
-        <div role="group" aria-label="Theme Mode" style="background: var(--bg-card); border-color: var(--border-hairline);" class="flex items-center rounded-full border p-0.5 text-[11px] font-bold">
-          <button id="theme-auto" type="button" onclick="applyTheme('auto')" aria-pressed="false" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
-          <button id="theme-light" type="button" onclick="applyTheme('light')" aria-pressed="false" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
-          <button id="theme-dark" type="button" onclick="applyTheme('dark')" aria-pressed="false" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
+      <nav aria-label="Primary Navigation" style="color: var(--text-secondary);" class="hidden items-center gap-6 text-xs font-semibold tracking-wide lg:flex">
+        <a href="/#showcase" class="transition hover:text-neonGreen">Live App</a>
+        <a href="/#market-terminal" class="transition hover:text-neonGreen">Markets</a>
+        <a href="/#daily-briefs" class="transition hover:text-neonGreen">Daily Briefs</a>
+        <a href="/#coin-directory" class="transition hover:text-neonGreen">Assets</a>
+        <a href="/#features" class="transition hover:text-neonGreen">Security</a>
+        <a href="/#faq" class="transition hover:text-neonGreen">FAQ</a>
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-2">
+        <div role="group" aria-label="Theme Mode" style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="hidden items-center rounded-full border p-0.5 text-[11px] font-bold sm:flex">
+          <button id="theme-btn-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto')" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
+          <button id="theme-btn-light" type="button" aria-pressed="false" onclick="setThemePreference('light')" aria-label="Light Mode" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
+          <button id="theme-btn-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark')" aria-label="Dark Mode" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
         </div>
-        <a href="/#waitlist" class="pill-cta-primary hidden h-9 items-center rounded-full px-4 text-xs font-extrabold sm:inline-flex">Get App</a>
+
+        <a href="/#waitlist" class="pill-cta-primary inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full pl-4 pr-2.5 text-xs font-extrabold sm:text-sm">
+          <span>Get the ZCrypt App</span>
+          <span class="flex h-6 w-6 items-center justify-center rounded-full bg-black/15 text-xs font-black">↓</span>
+        </a>
+
+        <button
+          type="button"
+          onclick="toggleSiteDrawer(true)"
+          aria-label="Open Navigation Menu"
+          aria-controls="siteDrawerBackdrop"
+          style="background-color: var(--bg-card); border-color: var(--border-strong); color: var(--text-primary);"
+          class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition hover:border-neonGreen/60"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="studio-spotlight-page mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
-    <div class="glass-card doc-prose rounded-3xl p-7 sm:p-12">
-      <a href="/" style="color: var(--text-muted);" class="text-xs font-semibold hover:underline">&larr; Back to ZCrypt</a>
-      <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-neonGreen">
-        <span class="h-1.5 w-1.5 rounded-full bg-neonBright"></span>
-        <span>NDPA 2023 • Data Protection</span>
-      </div>
-      <h1 style="color: var(--text-primary);" class="mt-3 text-4xl font-bold sm:text-5xl">Privacy Notice</h1>
-      <p style="color: var(--text-muted);" class="mt-1 text-xs font-mono">Last updated: December 26, 2026 &bull; NDPA 2023</p>
+  <!-- MAIN CONTENT -->
+  <main class="studio-spotlight-hero relative z-10 px-5 py-12 sm:px-8 sm:py-16">
+    <div class="mx-auto max-w-4xl">
+      <div class="glass-card doc-prose rounded-3xl p-7 sm:p-12">
+        <a href="/" style="color: var(--text-muted);" class="text-xs font-semibold hover:text-neonGreen">&larr; Back to ZCrypt</a>
+        <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-neonGreen">
+          <span class="h-1.5 w-1.5 rounded-full bg-neonBright"></span>
+          <span>NDPA 2023 • Data Protection</span>
+        </div>
+        <h1 style="color: var(--text-primary);" class="hero-headline mt-3 font-display font-bold">Privacy Notice</h1>
+        <p style="color: var(--text-muted);" class="mt-1 font-mono text-xs">Last updated: December 26, 2026 &bull; NDPA 2023</p>
 
-      <div style="background: var(--bg-card-elevated); border-color: var(--border-hairline);" class="mt-6 rounded-2xl border p-4 text-xs sm:text-sm">
-        <strong style="color: var(--text-primary);">Controller:</strong> ZCRYPT LABS LIMITED (<code>RC 10073073</code>)<br />
-        <strong style="color: var(--text-primary);">Registered Office:</strong> Flat No. 4, Fudawa, Jos, Jos North, Plateau State, Nigeria<br />
-        <strong style="color: var(--text-primary);">Contact:</strong> <a href="mailto:admin@zcrypt.ng">admin@zcrypt.ng</a> &bull; <a href="mailto:support@zcrypt.ng">support@zcrypt.ng</a>
-      </div>
+        <div style="background: var(--bg-card-elevated); border-color: var(--border-hairline);" class="mt-6 rounded-2xl border p-5 text-xs sm:text-sm">
+          <strong style="color: var(--text-primary);">Controller:</strong> ZCRYPT LABS LIMITED (<code>RC 10073073</code>)<br />
+          <strong style="color: var(--text-primary);">Registered Office:</strong> Flat No. 4, Fudawa, Jos, Jos North, Plateau State, Nigeria<br />
+          <strong style="color: var(--text-primary);">Contact:</strong> <a href="mailto:admin@zcrypt.ng">admin@zcrypt.ng</a> &bull; <a href="mailto:support@zcrypt.ng">support@zcrypt.ng</a>
+        </div>
 
-      <h2>1. Scope &amp; Non-Custodial Keys</h2>
-      <p>This notice explains how ZCRYPT LABS LIMITED processes personal data for the ZCrypt mobile application and <code>zcrypt.ng</code>. Self-custodial private keys and BIP-39 recovery material remain on your device.</p>
+        <h2>1. Scope &amp; Non-Custodial Keys</h2>
+        <p>This notice explains how ZCRYPT LABS LIMITED processes personal data for the ZCrypt mobile application and <code>zcrypt.ng</code>. Self-custodial private keys and BIP-39 recovery material remain on your device.</p>
 
-      <h2>2. Information We Collect &amp; NIN Verification</h2>
-      <ul>
-        <li><strong>Account &amp; Contact Data:</strong> Email address, phone number, and authentication metadata.</li>
-        <li><strong>Identity Attestation (NIN):</strong> With your explicit, unchecked consent at sign-up, we verify your 11-digit NIN via <strong>Ninja</strong> (<code>ninja.ng</code>). Depending on enabled checks, we may receive confirmation fields including name, gender, age, date of birth, and selfie/photo match results.</li>
-        <li><strong>Settlement &amp; Ramp Data:</strong> Bank account details, NUBAN references, and order records processed with liquidity and payment partners (such as Quidax and Paystack).</li>
-      </ul>
+        <h2>2. Information We Collect &amp; NIN Verification</h2>
+        <ul>
+          <li><strong style="color: var(--text-primary);">Account &amp; Contact Data:</strong> Email address, phone number, and authentication metadata.</li>
+          <li><strong style="color: var(--text-primary);">Identity Attestation (NIN):</strong> With your explicit, unchecked consent at sign-up, we verify your 11-digit NIN via <strong>Ninja</strong> (<code>ninja.ng</code>). Depending on enabled checks, we may receive confirmation fields including name, gender, age, date of birth, and selfie/photo match results.</li>
+          <li><strong style="color: var(--text-primary);">Settlement &amp; Ramp Data:</strong> Bank account details, NUBAN references, and order records processed with liquidity and payment partners (such as Quidax and Paystack).</li>
+        </ul>
 
-      <h2>3. Lawful Basis, Security &amp; Retention</h2>
-      <p>Processing relies on consent, contractual necessity, and fraud prevention under the Nigeria Data Protection Act (NDPA) 2023. Data is encrypted in transit and at rest, and verification artifacts are not kept longer than needed for verification or legal duties.</p>
+        <h2>3. Lawful Basis, Security &amp; Retention</h2>
+        <p>Processing relies on consent, contractual necessity, and fraud prevention under the Nigeria Data Protection Act (NDPA) 2023. Data is encrypted in transit and at rest, and verification artifacts are not kept longer than needed for verification or legal duties.</p>
 
-      <h2>4. Your Rights &amp; Deletion</h2>
-      <p>You may withdraw consent or request access, correction, or deletion via <a href="/delete-account">Account Deletion</a> or <a href="mailto:admin@zcrypt.ng">admin@zcrypt.ng</a>.</p>
+        <h2>4. Your Rights &amp; Deletion</h2>
+        <p>You may withdraw consent or request access, correction, or deletion via <a href="/delete-account.html">Account Deletion</a> or <a href="mailto:admin@zcrypt.ng">admin@zcrypt.ng</a>.</p>
 
-      <div style="border-color: var(--border-hairline); color: var(--text-secondary);" class="mt-10 flex flex-wrap gap-5 border-t pt-5 text-xs font-semibold">
-        <a href="/privacy">Privacy Notice</a>
-        <a href="/terms">Terms of Service</a>
-        <a href="/delete-account">Delete Account</a>
+        <div style="border-color: var(--border-hairline); color: var(--text-secondary);" class="mt-10 flex flex-wrap gap-5 border-t pt-5 text-xs font-semibold">
+          <a href="/privacy.html" class="text-neonGreen">Privacy Notice</a>
+          <a href="/terms.html">Terms of Service</a>
+          <a href="/delete-account.html">Delete Account</a>
+        </div>
       </div>
     </div>
   </main>
 
-  <footer style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="relative z-10 border-t py-10 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-5 text-xs sm:flex-row sm:items-center sm:px-8">
-      <div style="color: var(--text-muted);">
-        © <span id="footerYear"></span> ZCRYPT LABS LIMITED (RC 10073073) • Flat No. 4, Fudawa, Jos, Plateau State, Nigeria
+  <div class="luminous-divider"></div>
+
+  <!-- FOOTER -->
+  <footer style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="relative z-10 border-t py-14 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-6 text-xs sm:flex-row sm:items-center sm:px-10">
+      <div class="space-y-1.5">
+        <div class="flex items-center gap-2.5">
+          <img src="/logo.png" alt="ZCrypt Logo" class="h-6 w-6 object-contain" onerror="this.onerror=null; this.src='/favicon.png';" />
+          <span class="font-display text-xl font-bold text-neonGreen">ZCrypt</span>
+          <span style="color: var(--text-muted);">© <span id="footerYear"></span> ZCRYPT LABS LIMITED (RC 10073073)</span>
+        </div>
+        <p style="color: var(--text-muted);" class="max-w-md text-xs leading-relaxed">
+          Flat No. 4, Fudawa, Jos, Jos North, Plateau State, Nigeria. Next-generation crypto wallet and instant Naira settlement.
+        </p>
       </div>
       <div style="color: var(--text-secondary);" class="flex flex-wrap items-center gap-5 font-semibold">
         <a href="mailto:support@zcrypt.ng" class="hover:text-neonGreen">support@zcrypt.ng</a>
         <a href="mailto:admin@zcrypt.ng" class="hover:text-neonCyan">admin@zcrypt.ng</a>
+        <a href="/privacy.html" class="text-neonGreen">Privacy Notice</a>
+        <a href="/terms.html" class="hover:text-neonGreen">Terms of Service</a>
+        <a href="/delete-account.html" class="hover:text-neonGreen">Delete Account</a>
       </div>
     </div>
   </footer>
 
+  <!-- SLIDE-OUT DRAWER -->
+  <div id="siteDrawerBackdrop" role="dialog" aria-modal="true" aria-label="Site Navigation" aria-hidden="true" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm" onclick="if(event.target === this) toggleSiteDrawer(false)">
+    <div id="siteDrawerPanel" style="background-color: var(--bg-page); border-color: var(--border-strong);" class="ml-auto flex h-full w-80 max-w-[85vw] translate-x-full flex-col justify-between border-l p-7 shadow-2xl transition-transform duration-300">
+      <div class="space-y-6">
+        <div class="flex items-center justify-between border-b border-borderSubtle pb-4">
+          <div class="flex items-center gap-3">
+            <div style="background-color: var(--bg-card-elevated); border-color: var(--border-hairline);" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border p-1.5">
+              <img src="/logo.png" alt="ZCrypt" class="h-full w-full object-contain" onerror="this.onerror=null; this.src='/favicon.png';" />
+            </div>
+            <div class="flex flex-col">
+              <span style="color: var(--text-primary);" class="font-sans text-sm font-extrabold uppercase leading-tight tracking-wide">ZCrypt</span>
+              <span style="color: var(--text-muted);" class="text-[11px] font-normal leading-tight">ZCrypt Menu</span>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSiteDrawer(false)" aria-label="Close Navigation Menu" style="color: var(--text-muted);" class="p-1.5 transition hover:text-neonGreen">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav style="color: var(--text-primary);" class="flex flex-col space-y-3 text-sm font-semibold">
+          <a href="/#showcase" class="rounded-xl px-3 py-2 hover:bg-emerald-500/10 hover:text-neonGreen">iOS &amp; Android Ready</a>
+          <a href="/#market-terminal" class="rounded-xl px-3 py-2 hover:bg-emerald-500/10 hover:text-neonGreen">Live Market Terminal &amp; Rates</a>
+          <a href="/#daily-briefs" class="rounded-xl px-3 py-2 hover:bg-emerald-500/10 hover:text-neonGreen">Daily Crypto Briefs</a>
+          <a href="/#coin-directory" class="rounded-xl px-3 py-2 hover:bg-emerald-500/10 hover:text-neonGreen">Multi-Chain Asset Directory</a>
+          <a href="/#features" class="rounded-xl px-3 py-2 hover:bg-emerald-500/10 hover:text-neonGreen">ZCrypt Wallet Security</a>
+          <a href="/#waitlist" class="rounded-xl px-3 py-2 text-neonGreen hover:bg-emerald-500/10">Get the ZCrypt App ↓</a>
+        </nav>
+
+        <div class="rounded-2xl border border-borderSubtle p-4">
+          <div class="mb-2 flex items-center justify-between text-xs font-bold">
+            <span style="color: var(--text-muted);">Appearance Mode</span>
+            <span id="activeThemeBadge" class="text-neonGreen">Auto</span>
+          </div>
+          <div role="group" aria-label="Drawer Theme Mode" class="grid grid-cols-3 gap-1.5">
+            <button id="drawer-theme-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Auto</button>
+            <button id="drawer-theme-light" type="button" aria-pressed="false" onclick="setThemePreference('light')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Light</button>
+            <button id="drawer-theme-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Dark</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2 border-t border-borderSubtle pt-4 text-xs">
+        <div style="color: var(--text-muted);">Support &amp; Downloads: <a href="mailto:support@zcrypt.ng" class="font-bold text-neonGreen">support@zcrypt.ng</a></div>
+        <div style="color: var(--text-muted);">Compliance &amp; DPO: <a href="mailto:admin@zcrypt.ng" class="font-bold text-neonCyan">admin@zcrypt.ng</a></div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    (() => {
-      const STORAGE_KEY = 'zcrypt_theme_pref';
-      const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    const ASSETS = [
+      { symbol: 'BTC', name: 'Bitcoin', cdnIcon: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png' },
+      { symbol: 'ETH', name: 'Ethereum', cdnIcon: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png' },
+      { symbol: 'SOL', name: 'Solana', cdnIcon: 'https://assets.coingecko.com/coins/images/4128/large/solana.png' },
+      { symbol: 'USDC', name: 'USD Coin', cdnIcon: 'https://assets.coingecko.com/coins/images/6319/large/usdc.png' },
+      { symbol: 'BNB', name: 'BNB', cdnIcon: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png' },
+      { symbol: 'TON', name: 'Toncoin', cdnIcon: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png' },
+      { symbol: 'NGN', name: 'Nigerian Naira', cdnIcon: null }
+    ];
 
-      let pref = 'auto';
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved === 'auto' || saved === 'light' || saved === 'dark') {
-          pref = saved;
-        }
-      } catch (_) {}
+    function getTokenFallbackSvg(symbol) {
+      const svgs = {
+        BTC: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#F7931A"/><path fill="#FFF" d="M22.5 14.1c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.6-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.6-.4-.7 2.7c-.3-.1-.7-.2-1-.2l-2.2-.6-.4 1.7s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c.1 0 .2.1.3.1l-.3-.1-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 1.9 2.1.5c.4.1.8.2 1.2.3l-.7 2.8 1.6.4.7-2.7c.4.1.9.2 1.3.3l-.7 2.7 1.6.4.7-2.8c2.8.5 4.9.3 5.8-2.2.7-2-.1-3.2-1.5-3.9 1.1-.3 1.9-1 2.1-2.5zm-3.8 5.3c-.5 2-3.9.9-5 .7l.9-3.6c1.1.3 4.6.8 4.1 2.9zm.5-5.3c-.5 1.8-3.3.9-4.2.7l.8-3.2c.9.2 3.9.7 3.4 2.5z"/></svg>`,
+        ETH: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#627EEA"/><path fill="#FFF" fill-opacity=".6" d="M16.5 4v8.9l7.5 3.3z"/><path fill="#FFF" d="M16.5 4L9 16.2l7.5-3.3z"/><path fill="#FFF" fill-opacity=".6" d="M16.5 22v6l7.5-10.4z"/><path fill="#FFF" d="M16.5 28v-6L9 17.6z"/><path fill="#FFF" fill-opacity=".2" d="M16.5 20.6l7.5-4.4-7.5-3.3z"/><path fill="#FFF" fill-opacity=".6" d="M9 16.2l7.5 4.4v-7.7z"/></svg>`,
+        SOL: `<svg viewBox="0 0 32 32" class="h-full w-full"><defs><linearGradient id="solG" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#9945FF"/><stop offset="100%" stop-color="#14F195"/></linearGradient></defs><circle cx="16" cy="16" r="16" fill="#0B101B"/><path fill="url(#solG)" d="M9.5 20.5h11.2l2.3-2.3H11.8l-2.3 2.3zm0-9.2h11.2l2.3 2.3H11.8L9.5 11.3zm13.5 4.6H11.8l-2.3 2.3h11.2l2.3-2.3z"/></svg>`,
+        USDC: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#2775CA"/><path fill="#FFF" d="M16 6.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm.8 14.3v1.5h-1.6v-1.5c-1.7-.2-2.9-1.1-3.1-2.5h1.7c.2.8.8 1.2 2.2 1.2 1.3 0 2-.5 2-1.3 0-.7-.5-1.1-2.1-1.4-2.1-.4-3.5-1.1-3.5-2.8 0-1.4 1.1-2.4 2.8-2.6V9.7h1.6v1.5c1.5.2 2.6 1.1 2.8 2.4h-1.7c-.2-.7-.8-1.1-1.9-1.1-1.2 0-1.8.5-1.8 1.2 0 .7.6 1 2.1 1.3 2.2.4 3.5 1.1 3.5 2.9 0 1.5-1.2 2.5-3 2.7z"/></svg>`,
+        BNB: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#F3BA2F"/><path fill="#FFF" d="M16 7.5l2.6 2.6-4.7 4.7-2.6-2.6L16 7.5zm5.9 5.9l2.6 2.6-8.5 8.5-8.5-8.5 2.6-2.6 5.9 5.9 5.9-5.9zM7.5 16l2.6-2.6 2.6 2.6-2.6 2.6L7.5 16zm11.8 0l2.6-2.6 2.6 2.6-2.6 2.6-2.6-2.6z"/></svg>`,
+        TON: `<svg viewBox="0 0 32 32" class="h-full w-full"><circle cx="16" cy="16" r="16" fill="#0098EA"/><path fill="#FFF" d="M21.8 9.5H10.2c-1.5 0-2.4 1.6-1.7 2.9l6.7 11.4c.4.7 1.3.7 1.7 0l6.7-11.4c.7-1.3-.2-2.9-1.8-2.9zm-6.5 10.7l-4.2-7.3c-.2-.4.1-.9.5-.9h3.7v8.2zm5.6-7.3l-4.2 7.3V12h3.7c.4 0 .7.5.5.9z"/></svg>`,
+        NGN: `<svg viewBox="0 0 32 32" class="h-full w-full"><defs><linearGradient id="ngnG" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#10B981"/></linearGradient></defs><circle cx="16" cy="16" r="16" fill="url(#ngnG)"/><path fill="#FFF" d="M10.5 23V9h2.4l6.2 9.4V9h2.4v14h-2.3l-6.3-9.5V23h-2.4z"/><rect x="8.5" y="13.5" width="15" height="1.6" fill="#FFF"/><rect x="8.5" y="16.9" width="15" height="1.6" fill="#FFF"/></svg>`
+      };
+      return svgs[symbol] || svgs.USDC;
+    }
 
-      function resolveTheme(next) {
-        if (next === 'light' || next === 'dark') return next;
-        return mq && mq.matches ? 'dark' : 'light';
+    function renderTokenIcon(symbol, sizeClass = 'h-7 w-7') {
+      const asset = ASSETS.find((a) => a.symbol === symbol);
+      const fallbackSvg = getTokenFallbackSvg(symbol);
+      if (!asset || !asset.cdnIcon) {
+        return `<span class="inline-flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-full">${fallbackSvg}</span>`;
       }
+      return `
+        <span class="relative inline-flex ${sizeClass} shrink-0 items-center justify-center overflow-hidden rounded-full bg-black/20">
+          <img src="${asset.cdnIcon}" alt="${asset.name} icon" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <span style="display:none" class="h-full w-full items-center justify-center">${fallbackSvg}</span>
+        </span>
+      `;
+    }
 
-      function syncButtons(next, effective) {
-        ['auto', 'light', 'dark'].forEach((mode) => {
-          const btn = document.getElementById(`theme-${mode}`) || document.getElementById(`theme-btn-${mode}`);
-          if (btn) btn.setAttribute('aria-pressed', String(next === mode));
-        });
+    const SYSTEM_DARK_QUERY = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    let currentThemePref = 'auto';
+    try { currentThemePref = localStorage.getItem('zcrypt_theme_pref') || 'auto'; } catch (_) {}
 
-        const badge = document.getElementById('activeThemeBadge');
-        if (badge) {
-          badge.textContent = next === 'auto' ? `Auto (${effective})` : next[0].toUpperCase() + next.slice(1);
-        }
-      }
+    function resolveEffectiveTheme(pref) {
+      if (pref === 'light' || pref === 'dark') return pref;
+      return SYSTEM_DARK_QUERY && SYSTEM_DARK_QUERY.matches ? 'dark' : 'light';
+    }
 
-      function renderBackdropCanvas() {
-        const canvas = document.getElementById('fullPageCryptoCanvas');
-        if (!canvas) return;
-        const dpr = window.devicePixelRatio || 1;
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        if (w <= 0 || h <= 0) return;
+    function applyThemeMode(pref) {
+      currentThemePref = pref;
+      try { localStorage.setItem('zcrypt_theme_pref', pref); } catch (_) {}
+      const effective = resolveEffectiveTheme(pref);
+      const root = document.documentElement;
+      root.classList.toggle('dark', effective === 'dark');
+      root.classList.toggle('light', effective !== 'dark');
 
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
+      const badge = document.getElementById('activeThemeBadge');
+      if (badge) badge.textContent = pref === 'auto' ? `Auto (${effective})` : pref.charAt(0).toUpperCase() + pref.slice(1);
 
-        const ctx = canvas.getContext('2d');
-        ctx.save();
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, w, h);
+      ['auto', 'light', 'dark'].forEach((mode) => {
+        const selected = pref === mode;
+        const topBtn = document.getElementById(`theme-btn-${mode}`); const drawerBtn = document.getElementById(`drawer-theme-${mode}`);
+        if (topBtn) topBtn.setAttribute('aria-pressed', String(selected));
+        if (drawerBtn) drawerBtn.setAttribute('aria-pressed', String(selected));
+      });
+      renderFullPageCryptoCanvas();
+    }
 
-        const isDark = document.documentElement.classList.contains('dark');
-        ctx.strokeStyle = isDark ? 'rgba(16, 185, 129, 0.065)' : 'rgba(5, 150, 105, 0.075)';
-        ctx.lineWidth = 1;
-        const step = 76;
-        for (let x = 0; x < w; x += step) {
-          ctx.beginPath();
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, h);
-          ctx.stroke();
-        }
-        for (let y = 0; y < h; y += step) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
-          ctx.stroke();
-        }
+    function setThemePreference(pref) { applyThemeMode(pref); }
 
-        const waveGrad = ctx.createLinearGradient(0, 0, w, 0);
-        waveGrad.addColorStop(0, 'rgba(16, 185, 129, 0.08)');
-        waveGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.28)');
-        waveGrad.addColorStop(1, 'rgba(34, 211, 238, 0.20)');
+    if (SYSTEM_DARK_QUERY && SYSTEM_DARK_QUERY.addEventListener) {
+      SYSTEM_DARK_QUERY.addEventListener('change', () => { if (currentThemePref === 'auto') applyThemeMode('auto'); });
+    }
 
-        ctx.beginPath();
-        for (let x = 0; x <= w; x += 24) {
-          const nx = x / Math.max(1, w);
-          const y = h * 0.54 + Math.sin(nx * Math.PI * 3.2) * (h * 0.12) + Math.cos(nx * Math.PI * 1.5) * 28;
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.strokeStyle = waveGrad;
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      function applyTheme(next = pref) {
-        pref = next === 'auto' || next === 'light' || next === 'dark' ? next : 'auto';
-        try {
-          localStorage.setItem(STORAGE_KEY, pref);
-        } catch (_) {}
-
-        const effective = resolveTheme(pref);
-        const root = document.documentElement;
-        root.classList.toggle('dark', effective === 'dark');
-        root.classList.toggle('light', effective === 'light');
-        root.dataset.theme = effective;
-
-        syncButtons(pref, effective);
-        renderBackdropCanvas();
-      }
-
-      window.setThemePreference = applyTheme;
-      window.applyTheme = applyTheme;
-
-      const yearEl = document.getElementById('footerYear');
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-      if (mq) {
-        const onChange = () => {
-          if (pref === 'auto') applyTheme('auto');
-        };
-        if (mq.addEventListener) mq.addEventListener('change', onChange);
-        else if (mq.addListener) mq.addListener(onChange);
-      }
-
-      window.addEventListener('resize', renderBackdropCanvas);
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => applyTheme(pref), { once: true });
+    function toggleSiteDrawer(open) {
+      const backdrop = document.getElementById('siteDrawerBackdrop');
+      const panel = document.getElementById('siteDrawerPanel');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        backdrop.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => panel.classList.remove('translate-x-full'));
       } else {
-        applyTheme(pref);
+        panel.classList.add('translate-x-full');
+        backdrop.setAttribute('aria-hidden', 'true');
+        setTimeout(() => backdrop.classList.add('hidden'), 280);
       }
-    })();
+    }
+
+    function renderAmbientCoinNodes() {
+      const container = document.getElementById('ambientCoinNodesContainer');
+      if (!container) return;
+      const nodes = [
+        { symbol: 'BTC', cls: 'right-[6%] top-[20%] h-12 w-12', delay: '0.8s' },
+        { symbol: 'ETH', cls: 'left-[7%] top-[48%] h-11 w-11', delay: '2.1s' },
+        { symbol: 'SOL', cls: 'right-[8%] top-[56%] h-11 w-11', delay: '3.4s' },
+        { symbol: 'USDC', cls: 'left-[5%] top-[76%] h-10 w-10', delay: '1.5s' },
+        { symbol: 'NGN', cls: 'right-[6%] top-[80%] h-11 w-11', delay: '2.9s' },
+        { symbol: 'BNB', cls: 'left-[48%] top-[28%] h-10 w-10 hidden lg:flex', delay: '4.1s' },
+        { symbol: 'TON', cls: 'right-[44%] bottom-[12%] h-10 w-10 hidden lg:flex', delay: '1.9s' }
+      ];
+      container.innerHTML = nodes.map((n) => `
+        <div class="ambient-coin-float ${n.cls} flex items-center justify-center border border-white/15 bg-black/25 p-1.5" style="animation-delay:${n.delay}">
+          ${renderTokenIcon(n.symbol, 'h-full w-full')}
+        </div>
+      `).join('');
+    }
+
+    function renderFullPageCryptoCanvas() {
+      const canvas = document.getElementById('fullPageCryptoCanvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (w <= 0 || h <= 0) return;
+
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridStroke = isDark ? 'rgba(16, 185, 129, 0.065)' : 'rgba(5, 150, 105, 0.075)';
+      const candleBull = isDark ? 'rgba(16, 185, 129, 0.24)' : 'rgba(5, 150, 105, 0.19)';
+      const candleCyan = isDark ? 'rgba(34, 211, 238, 0.22)' : 'rgba(2, 132, 199, 0.17)';
+
+      ctx.strokeStyle = gridStroke;
+      ctx.lineWidth = 1;
+      const step = 76;
+      for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+      for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+      const candleCount = Math.max(8, Math.floor(w / 105));
+      for (let i = 0; i < candleCount; i++) {
+        const cx = 56 + i * ((w - 112) / Math.max(1, candleCount - 1));
+        const baseY = h * 0.48 + Math.sin(i * 0.85) * (h * 0.16);
+        const bodyH = 26 + ((i * 19) % 48);
+        const wickH = bodyH + 24 + ((i * 11) % 26);
+        const isCyan = i % 3 === 1;
+        ctx.strokeStyle = isCyan ? candleCyan : candleBull;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(cx, baseY - wickH * 0.5); ctx.lineTo(cx, baseY + wickH * 0.5); ctx.stroke();
+        ctx.fillStyle = isCyan ? candleCyan : candleBull;
+        ctx.fillRect(cx - 6, baseY - bodyH * 0.5, 12, bodyH);
+      }
+
+      const waveGrad = ctx.createLinearGradient(0, 0, w, 0);
+      waveGrad.addColorStop(0, 'rgba(16, 185, 129, 0.08)');
+      waveGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.30)');
+      waveGrad.addColorStop(1, 'rgba(34, 211, 238, 0.20)');
+
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 24) {
+        const nx = x / Math.max(1, w);
+        const y = h * 0.54 + Math.sin(nx * Math.PI * 3.2) * (h * 0.12) + Math.cos(nx * Math.PI * 1.5) * 28;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = waveGrad;
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const siteBackdrop = document.getElementById('siteDrawerBackdrop');
+        if (siteBackdrop && !siteBackdrop.classList.contains('hidden')) toggleSiteDrawer(false);
+      }
+    });
+
+    applyThemeMode(currentThemePref);
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+    renderAmbientCoinNodes();
+    renderFullPageCryptoCanvas();
+    window.addEventListener('resize', renderFullPageCryptoCanvas);
   </script>
 </body>
 </html>

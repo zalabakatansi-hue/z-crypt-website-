@@ -1464,6 +1464,7 @@
         <p style="color: var(--text-muted);" class="max-w-md text-xs leading-relaxed">
           Flat No. 4, Fudawa, Jos, Jos North, Plateau State, Nigeria. Next-generation crypto wallet and instant Naira settlement.
         </p>
+        <p id="footerFxMeta" style="color: var(--text-muted);" class="text-[11px]"></p>
       </div>
       <div style="color: var(--text-secondary);" class="flex flex-wrap items-center gap-5 font-semibold">
         <a href="mailto:support@zcrypt.ng" class="hover:text-neonGreen">support@zcrypt.ng</a>
@@ -2515,11 +2516,13 @@
                 <span class="text-neonGreen">${b.tag}</span>
                 <span style="color: var(--text-muted);">${b.time}</span>
               </div>
-              <h3 style="color: var(--text-primary);" class="card-headline mt-3.5 font-display font-bold">${b.title}</h3>
+              <h3 style="color: var(--text-primary);" class="card-headline mt-3.5 font-display font-bold">
+                <a href="${b.url}" class="transition hover:text-neonGreen">${b.title}</a>
+              </h3>
               <p style="color: var(--text-secondary);" class="mt-3.5 text-sm leading-[1.88]">${b.summary}</p>
             </div>
             <div class="mt-7 border-t border-borderSubtle pt-4">
-              <a href="#faq" class="text-xs font-extrabold text-neonCyan hover:underline">Read Dispatch Notes →</a>
+              <a href="${b.url}" class="text-xs font-extrabold text-neonCyan hover:underline">Read Dispatch Notes →</a>
             </div>
           </article>
         `

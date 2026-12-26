@@ -17,21 +17,25 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zcrypt.ng/briefs/" />
 
+  <!-- Synchronous pre-paint theme resolver (matches index.html & bfcache restores) -->
+  <script>
+    (function () {
+      var pref = 'auto';
+      try { pref = localStorage.getItem('zcrypt_theme_pref') || 'auto'; } catch (_) {}
+      if (pref !== 'auto' && pref !== 'light' && pref !== 'dark') pref = 'auto';
+      var prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var effective = (pref === 'dark' || (pref === 'auto' && prefersDark)) ? 'dark' : 'light';
+      var root = document.documentElement;
+      root.classList.remove('dark', 'light');
+      root.classList.add(effective);
+      root.dataset.themePref = pref;
+      root.dataset.theme = effective;
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    (() => {
-      try {
-        const pref = localStorage.getItem('zcrypt_theme_pref') || 'auto';
-        const isDark = pref === 'dark' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.classList.toggle('dark', isDark);
-        document.documentElement.classList.toggle('light', !isDark);
-        document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
-      } catch (_) {}
-    })();
-  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -63,9 +67,9 @@
     :root,
     html.dark {
       --bg-page: #05080C;
-      --bg-card: rgba(11, 17, 26, 0.56);
-      --bg-card-elevated: rgba(18, 28, 41, 0.68);
-      --pill-shell: rgba(14, 21, 31, 0.62);
+      --bg-card: rgba(11, 17, 26, 0.62);
+      --bg-card-elevated: rgba(18, 28, 41, 0.76);
+      --pill-shell: rgba(14, 21, 31, 0.68);
       --text-primary: #F8FAFC;
       --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
@@ -74,31 +78,31 @@
       --accent-emerald: #10B981;
       --accent-bright: #34F59B;
       --accent-cyan: #22D3EE;
-      --spotlight-emerald: rgba(16, 185, 129, 0.22);
-      --spotlight-cyan: rgba(34, 211, 238, 0.14);
+      --spotlight-emerald: rgba(16, 185, 129, 0.20);
+      --spotlight-cyan: rgba(34, 211, 238, 0.13);
       --shadow-card: 0 26px 68px -20px rgba(0, 0, 0, 0.78), 0 8px 26px -10px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      --backdrop-visual-opacity: 0.86;
-      --header-bg: rgba(10, 15, 22, 0.64);
+      --backdrop-visual-opacity: 0.78;
+      --header-bg: rgba(10, 15, 22, 0.72);
     }
 
     html.light {
-      --bg-page: #EBF3EF;
-      --bg-card: rgba(255, 255, 255, 0.62);
-      --bg-card-elevated: rgba(242, 249, 245, 0.74);
-      --pill-shell: rgba(255, 255, 255, 0.68);
+      --bg-page: #E8F1EC;
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-card-elevated: rgba(246, 251, 248, 0.94);
+      --pill-shell: rgba(255, 255, 255, 0.88);
       --text-primary: #09111B;
-      --text-secondary: #243244;
-      --text-muted: #4B5B70;
+      --text-secondary: #1E293B;
+      --text-muted: #334155;
       --border-hairline: rgba(15, 23, 42, 0.12);
       --border-strong: rgba(15, 23, 42, 0.22);
-      --accent-emerald: #059669;
-      --accent-bright: #10B981;
-      --accent-cyan: #0284C7;
-      --spotlight-emerald: rgba(16, 185, 129, 0.17);
-      --spotlight-cyan: rgba(2, 132, 199, 0.13);
-      --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94);
-      --backdrop-visual-opacity: 0.72;
-      --header-bg: rgba(255, 255, 255, 0.68);
+      --accent-emerald: #047857;
+      --accent-bright: #059669;
+      --accent-cyan: #0369A1;
+      --spotlight-emerald: rgba(16, 185, 129, 0.10);
+      --spotlight-cyan: rgba(2, 132, 199, 0.08);
+      --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --backdrop-visual-opacity: 0.42;
+      --header-bg: rgba(255, 255, 255, 0.86);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -114,7 +118,13 @@
       letter-spacing: 0.006em;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    html.theme-transitioning,
+    html.theme-transitioning body,
+    html.theme-transitioning #fullPageCryptoCanvas,
+    html.theme-transitioning #fullPageCryptoOverlay {
+      transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -134,7 +144,6 @@
       z-index: 0;
       pointer-events: none;
       opacity: var(--backdrop-visual-opacity);
-      transition: opacity 0.35s ease;
     }
 
     #fullPageCryptoOverlay {
@@ -144,7 +153,6 @@
       pointer-events: none;
       overflow: hidden;
       opacity: var(--backdrop-visual-opacity);
-      transition: opacity 0.35s ease;
     }
 
     .ambient-coin-float {
@@ -215,6 +223,11 @@
 
     .ticker-marquee { display: flex; width: max-content; animation: tickerMarquee 36s linear infinite; }
     .ticker-marquee:hover { animation-play-state: paused; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-coin-float,
+      .ticker-marquee { animation: none; }
+    }
   </style>
 </head>
 <body class="selection:bg-neonGreen selection:text-darkOnNeon">
@@ -267,10 +280,10 @@
       </nav>
 
       <div class="flex shrink-0 items-center gap-2">
-        <div style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="hidden items-center rounded-full border p-0.5 text-[11px] font-bold sm:flex">
-          <button id="theme-btn-auto" type="button" onclick="setThemePreference('auto')" aria-pressed="false" class="rounded-full px-2.5 py-1 transition">Auto</button>
-          <button id="theme-btn-light" type="button" onclick="setThemePreference('light')" aria-label="Light Mode" aria-pressed="false" class="rounded-full px-2 py-1 transition">☀</button>
-          <button id="theme-btn-dark" type="button" onclick="setThemePreference('dark')" aria-label="Dark Mode" aria-pressed="false" class="rounded-full px-2 py-1 transition">☾</button>
+        <div role="group" aria-label="Theme Mode" style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="hidden items-center rounded-full border p-0.5 text-[11px] font-bold sm:flex">
+          <button id="theme-btn-auto" type="button" onclick="setThemePreference('auto', true)" aria-pressed="false" class="rounded-full px-2.5 py-1">Auto</button>
+          <button id="theme-btn-light" type="button" onclick="setThemePreference('light', true)" aria-label="Light Mode" aria-pressed="false" class="rounded-full px-2 py-1">☀</button>
+          <button id="theme-btn-dark" type="button" onclick="setThemePreference('dark', true)" aria-label="Dark Mode" aria-pressed="false" class="rounded-full px-2 py-1">☾</button>
         </div>
 
         <a href="/#waitlist" class="pill-cta-primary inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full pl-4 pr-2.5 text-xs font-extrabold sm:text-sm">
@@ -303,7 +316,7 @@
           </p>
         </div>
 
-        <div class="flex flex-wrap gap-2 text-xs font-bold">
+        <div role="group" aria-label="Filter Briefs" class="flex flex-wrap gap-2 text-xs font-bold">
           <button type="button" onclick="filterBriefs('all')" id="btn-filter-all" aria-pressed="true" class="rounded-full px-4 py-2 font-extrabold transition">All Briefs</button>
           <button type="button" onclick="filterBriefs('naira')" id="btn-filter-naira" aria-pressed="false" class="pill-cta-secondary rounded-full px-4 py-2 transition">NGN &amp; Stablecoins</button>
           <button type="button" onclick="filterBriefs('onchain')" id="btn-filter-onchain" aria-pressed="false" class="pill-cta-secondary rounded-full px-4 py-2 transition">On-Chain &amp; Custody</button>
@@ -384,10 +397,20 @@
       ];
 
       let activeFilter = 'all';
-      let currentPref = 'auto';
+      let currentPref = document.documentElement.dataset.themePref || 'auto';
       let resizeTimer = null;
+      let transitionTimer = null;
 
       const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function readStoredPref() {
+        try {
+          const p = localStorage.getItem(STORAGE_KEY) || 'auto';
+          return (p === 'auto' || p === 'light' || p === 'dark') ? p : 'auto';
+        } catch (_) {
+          return 'auto';
+        }
+      }
 
       function getTokenFallbackSvg(symbol) {
         const svgs = {
@@ -520,40 +543,56 @@
         ctx.restore();
       }
 
-      function setThemePreference(pref) {
-        currentPref = ['auto', 'light', 'dark'].includes(pref) ? pref : 'auto';
-        try { localStorage.setItem(STORAGE_KEY, currentPref); } catch (_) {}
-        const eff = currentPref === 'auto' ? (mq && mq.matches ? 'dark' : 'light') : currentPref;
-        const root = document.documentElement;
-        root.classList.toggle('dark', eff === 'dark');
-        root.classList.toggle('light', eff !== 'dark');
-        root.dataset.theme = eff;
-
+      function syncThemeButtons(pref) {
         ['auto', 'light', 'dark'].forEach((m) => {
           const b = document.getElementById(`theme-btn-${m}`);
           if (!b) return;
-          const active = m === currentPref;
+          const active = m === pref;
           b.setAttribute('aria-pressed', String(active));
           b.style.background = active ? 'linear-gradient(135deg, #10B981 0%, #34F59B 100%)' : '';
           b.style.color = active ? '#03150E' : '';
           b.className = active
-            ? 'rounded-full px-2.5 py-1 text-[11px] font-extrabold transition'
-            : 'rounded-full px-2 py-1 text-[11px] font-bold transition hover:text-neonGreen';
+            ? 'rounded-full px-2.5 py-1 text-[11px] font-extrabold'
+            : 'rounded-full px-2 py-1 text-[11px] font-bold hover:text-neonGreen';
         });
-        renderBackdropCanvas();
+      }
+
+      function setThemePreference(pref, animate = false) {
+        currentPref = ['auto', 'light', 'dark'].includes(pref) ? pref : 'auto';
+        try { localStorage.setItem(STORAGE_KEY, currentPref); } catch (_) {}
+
+        const root = document.documentElement;
+        if (animate) {
+          root.classList.add('theme-transitioning');
+          clearTimeout(transitionTimer);
+          transitionTimer = setTimeout(() => root.classList.remove('theme-transitioning'), 280);
+        }
+
+        const eff = currentPref === 'auto' ? (mq && mq.matches ? 'dark' : 'light') : currentPref;
+        root.classList.toggle('dark', eff === 'dark');
+        root.classList.toggle('light', eff !== 'dark');
+        root.dataset.themePref = currentPref;
+        root.dataset.theme = eff;
+
+        syncThemeButtons(currentPref);
+        requestAnimationFrame(renderBackdropCanvas);
       }
 
       window.filterBriefs = filterBriefs;
       window.setThemePreference = setThemePreference;
-      window.applyTheme = setThemePreference;
+      window.applyTheme = (pref) => setThemePreference(pref, true);
 
       if (mq) {
         const onSchemeChange = () => {
-          if (currentPref === 'auto') setThemePreference('auto');
+          if (currentPref === 'auto') setThemePreference('auto', false);
         };
         if (mq.addEventListener) mq.addEventListener('change', onSchemeChange);
         else if (mq.addListener) mq.addListener(onSchemeChange);
       }
+
+      window.addEventListener('pageshow', () => {
+        setThemePreference(readStoredPref(), false);
+      });
 
       window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
@@ -561,15 +600,13 @@
       });
 
       function init() {
-        let savedPref = 'auto';
-        try { savedPref = localStorage.getItem(STORAGE_KEY) || 'auto'; } catch (_) {}
         const footerYear = document.getElementById('footerYear');
         if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
         renderTicker();
         renderAmbientCoins();
         filterBriefs('all');
-        setThemePreference(savedPref);
+        setThemePreference(readStoredPref(), false);
       }
 
       if (document.readyState === 'loading') {

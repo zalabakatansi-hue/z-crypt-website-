@@ -32,6 +32,22 @@
   }
   </script>
 
+  <!-- Synchronous pre-paint theme resolver (matches /privacy, /terms & bfcache restores) -->
+  <script>
+    (function () {
+      var pref = 'auto';
+      try { pref = localStorage.getItem('zcrypt_theme_pref') || 'auto'; } catch (_) {}
+      if (pref !== 'auto' && pref !== 'light' && pref !== 'dark') pref = 'auto';
+      var prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var effective = (pref === 'dark' || (pref === 'auto' && prefersDark)) ? 'dark' : 'light';
+      var root = document.documentElement;
+      root.classList.remove('dark', 'light');
+      root.classList.add(effective);
+      root.dataset.themePref = pref;
+      root.dataset.theme = effective;
+    })();
+  </script>
+
   <!-- Editorial & Luxury Fintech Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -68,9 +84,9 @@
     :root,
     html.dark {
       --bg-page: #05080C;
-      --bg-card: rgba(11, 17, 26, 0.54);
-      --bg-card-elevated: rgba(18, 28, 41, 0.68);
-      --pill-shell: rgba(14, 21, 31, 0.62);
+      --bg-card: rgba(11, 17, 26, 0.62);
+      --bg-card-elevated: rgba(18, 28, 41, 0.76);
+      --pill-shell: rgba(14, 21, 31, 0.68);
       --text-primary: #F8FAFC;
       --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
@@ -79,31 +95,31 @@
       --accent-emerald: #10B981;
       --accent-bright: #34F59B;
       --accent-cyan: #22D3EE;
-      --spotlight-emerald: rgba(16, 185, 129, 0.22);
-      --spotlight-cyan: rgba(34, 211, 238, 0.14);
+      --spotlight-emerald: rgba(16, 185, 129, 0.20);
+      --spotlight-cyan: rgba(34, 211, 238, 0.13);
       --shadow-card: 0 26px 68px -20px rgba(0, 0, 0, 0.78), 0 8px 26px -10px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      --backdrop-visual-opacity: 0.86;
-      --header-bg: rgba(10, 15, 22, 0.62);
+      --backdrop-visual-opacity: 0.78;
+      --header-bg: rgba(10, 15, 22, 0.72);
     }
 
     html.light {
-      --bg-page: #EBF3EF;
-      --bg-card: rgba(255, 255, 255, 0.72);
-      --bg-card-elevated: rgba(242, 249, 245, 0.86);
-      --pill-shell: rgba(255, 255, 255, 0.78);
+      --bg-page: #E8F1EC;
+      --bg-card: rgba(255, 255, 255, 0.86);
+      --bg-card-elevated: rgba(246, 251, 248, 0.94);
+      --pill-shell: rgba(255, 255, 255, 0.88);
       --text-primary: #09111B;
       --text-secondary: #1E293B;
-      --text-muted: #475569;
+      --text-muted: #334155;
       --border-hairline: rgba(15, 23, 42, 0.12);
       --border-strong: rgba(15, 23, 42, 0.22);
       --accent-emerald: #047857;
       --accent-bright: #059669;
       --accent-cyan: #0369A1;
-      --spotlight-emerald: rgba(16, 185, 129, 0.17);
-      --spotlight-cyan: rgba(2, 132, 199, 0.13);
-      --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94);
-      --backdrop-visual-opacity: 0.72;
-      --header-bg: rgba(255, 255, 255, 0.76);
+      --spotlight-emerald: rgba(16, 185, 129, 0.10);
+      --spotlight-cyan: rgba(2, 132, 199, 0.08);
+      --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --backdrop-visual-opacity: 0.42;
+      --header-bg: rgba(255, 255, 255, 0.86);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -119,7 +135,14 @@
       letter-spacing: 0.006em;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    html.theme-transitioning,
+    html.theme-transitioning body,
+    html.theme-transitioning #fullPageCryptoCanvas,
+    html.theme-transitioning #fullPageCryptoOverlay,
+    html.theme-transitioning .glass-card {
+      transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -177,7 +200,6 @@
       z-index: 0;
       pointer-events: none;
       opacity: var(--backdrop-visual-opacity);
-      transition: opacity 0.35s ease;
     }
 
     #fullPageCryptoOverlay {
@@ -187,7 +209,6 @@
       pointer-events: none;
       overflow: hidden;
       opacity: var(--backdrop-visual-opacity);
-      transition: opacity 0.35s ease;
     }
 
     .ambient-coin-float {
@@ -313,7 +334,7 @@
       backdrop-filter: blur(22px) saturate(165%);
       -webkit-backdrop-filter: blur(22px) saturate(165%);
       overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .glass-card::before {
@@ -475,9 +496,9 @@
 
       <div class="flex shrink-0 items-center gap-2">
         <div role="group" aria-label="Theme Mode" style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="hidden items-center rounded-full border p-0.5 text-[11px] font-bold sm:flex" title="Theme Mode (Auto syncs with phone/OS)">
-          <button id="theme-btn-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto')" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
-          <button id="theme-btn-light" type="button" aria-pressed="false" onclick="setThemePreference('light')" aria-label="Light Mode" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
-          <button id="theme-btn-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark')" aria-label="Dark Mode" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
+          <button id="theme-btn-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto', true)" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
+          <button id="theme-btn-light" type="button" aria-pressed="false" onclick="setThemePreference('light', true)" aria-label="Light Mode" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
+          <button id="theme-btn-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark', true)" aria-label="Dark Mode" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
         </div>
 
         <a href="#waitlist" class="pill-cta-primary inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full pl-4 pr-2.5 text-xs font-extrabold sm:text-sm">
@@ -1199,9 +1220,9 @@
             <span id="activeThemeBadge" class="text-neonGreen">Auto</span>
           </div>
           <div role="group" aria-label="Drawer Theme Mode" class="grid grid-cols-3 gap-1.5">
-            <button id="drawer-theme-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Auto</button>
-            <button id="drawer-theme-light" type="button" aria-pressed="false" onclick="setThemePreference('light')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Light</button>
-            <button id="drawer-theme-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Dark</button>
+            <button id="drawer-theme-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto', true)" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Auto</button>
+            <button id="drawer-theme-light" type="button" aria-pressed="false" onclick="setThemePreference('light', true)" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Light</button>
+            <button id="drawer-theme-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark', true)" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Dark</button>
           </div>
         </div>
       </div>
@@ -1220,6 +1241,7 @@
   </div>
 
   <script>
+    const STORAGE_KEY = 'zcrypt_theme_pref';
     const FX_USD_NGN = 1364.82;
 
     const ZCRYPT_DOWNLOAD_CONFIG = {
@@ -1311,41 +1333,62 @@
     let phoneActivities = [];
     let lastCoinGeckoSyncAt = null;
     let lastFocusedEl = null;
+    let transitionTimer = null;
+    let resizeTimer = null;
 
-    const SYSTEM_DARK_QUERY = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-    let currentThemePref = 'auto';
-    try { currentThemePref = localStorage.getItem('zcrypt_theme_pref') || 'auto'; } catch (_) {}
+    const SYSTEM_DARK_QUERY = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    let currentThemePref = document.documentElement.dataset.themePref || 'auto';
+
+    function readStoredPref() {
+      try {
+        const p = localStorage.getItem(STORAGE_KEY) || 'auto';
+        return (p === 'auto' || p === 'light' || p === 'dark') ? p : 'auto';
+      } catch (_) {
+        return 'auto';
+      }
+    }
 
     function resolveEffectiveTheme(pref) {
       if (pref === 'light' || pref === 'dark') return pref;
       return SYSTEM_DARK_QUERY && SYSTEM_DARK_QUERY.matches ? 'dark' : 'light';
     }
 
-    function applyThemeMode(pref) {
-      currentThemePref = pref;
-      try { localStorage.setItem('zcrypt_theme_pref', pref); } catch (_) {}
-      const effective = resolveEffectiveTheme(pref);
+    function applyThemeMode(pref, animate = false) {
+      currentThemePref = (pref === 'auto' || pref === 'light' || pref === 'dark') ? pref : 'auto';
+      try { localStorage.setItem(STORAGE_KEY, currentThemePref); } catch (_) {}
+
       const root = document.documentElement;
+      if (animate) {
+        root.classList.add('theme-transitioning');
+        clearTimeout(transitionTimer);
+        transitionTimer = setTimeout(() => root.classList.remove('theme-transitioning'), 280);
+      }
+
+      const effective = resolveEffectiveTheme(currentThemePref);
       root.classList.toggle('dark', effective === 'dark');
       root.classList.toggle('light', effective !== 'dark');
+      root.dataset.themePref = currentThemePref;
+      root.dataset.theme = effective;
 
       const badge = document.getElementById('activeThemeBadge');
-      if (badge) badge.textContent = pref === 'auto' ? `Auto (${effective})` : pref.charAt(0).toUpperCase() + pref.slice(1);
+      if (badge) badge.textContent = currentThemePref === 'auto' ? `Auto (${effective})` : currentThemePref.charAt(0).toUpperCase() + currentThemePref.slice(1);
 
       ['auto', 'light', 'dark'].forEach((mode) => {
-        const selected = pref === mode;
+        const selected = currentThemePref === mode;
         const topBtn = document.getElementById(`theme-btn-${mode}`);
         const drawerBtn = document.getElementById(`drawer-theme-${mode}`);
         if (topBtn) topBtn.setAttribute('aria-pressed', String(selected));
         if (drawerBtn) drawerBtn.setAttribute('aria-pressed', String(selected));
       });
 
-      renderTerminalChart();
-      renderFullPageCryptoCanvas();
+      requestAnimationFrame(() => {
+        renderTerminalChart();
+        renderFullPageCryptoCanvas();
+      });
     }
 
-    function setThemePreference(pref) {
-      applyThemeMode(pref);
+    function setThemePreference(pref, animate = true) {
+      applyThemeMode(pref, animate);
       const effective = resolveEffectiveTheme(pref);
       showToast(
         pref === 'auto' ? 'Auto Theme Active' : `${effective.charAt(0).toUpperCase() + effective.slice(1)} Mode Active`,
@@ -1355,7 +1398,7 @@
 
     if (SYSTEM_DARK_QUERY && SYSTEM_DARK_QUERY.addEventListener) {
       SYSTEM_DARK_QUERY.addEventListener('change', () => {
-        if (currentThemePref === 'auto') applyThemeMode('auto');
+        if (currentThemePref === 'auto') applyThemeMode('auto', false);
       });
     }
 
@@ -1998,6 +2041,7 @@
       if (w <= 0 || h <= 0) return;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       const ctx = canvas.getContext('2d');
+      if (!ctx) return;
       ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
 
       const isDark = document.documentElement.classList.contains('dark');
@@ -2045,8 +2089,12 @@
       }
     });
 
+    window.addEventListener('pageshow', () => {
+      applyThemeMode(readStoredPref(), false);
+    });
+
     // Boot
-    applyThemeMode(currentThemePref);
+    applyThemeMode(readStoredPref(), false);
     document.getElementById('footerYear').textContent = new Date().getFullYear();
     updateFeedStatusUI(false);
 
@@ -2055,14 +2103,22 @@
       if (el) el.innerHTML = renderTokenIcon('NGN', 'h-4 w-4');
     });
 
-    renderAmbientCoinNodes(); renderFullPageCryptoCanvas(); renderHeroOrbitCoins();
+    renderAmbientCoinNodes(); renderHeroOrbitCoins();
     renderWalletTab(); renderMarketsTab(); renderLiveTickerTape(); renderTerminalChart();
     renderDailyBriefs(); renderCoinDirectory(); renderSwapChips();
     recalculatePhoneSwap(); recalculatePhoneRamp(); renderRatesGrid();
     renderFaqs(); switchLegalTab('privacy');
     syncLiveCoinGeckoMarkets(false);
 
-    window.addEventListener('resize', () => { renderFullPageCryptoCanvas(); renderTerminalChart(); });
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        requestAnimationFrame(() => {
+          renderFullPageCryptoCanvas();
+          renderTerminalChart();
+        });
+      }, 100);
+    });
   </script>
 </body>
 </html>

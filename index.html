@@ -1459,20 +1459,18 @@
         <div class="flex items-center gap-2.5">
           <img src="/logo.png" alt="ZCrypt Logo" class="h-6 w-6 object-contain" onerror="this.onerror=null; this.src='/favicon.png';" />
           <span class="font-display text-xl font-bold text-neonGreen">ZCrypt</span>
-          <span style="color: var(--text-muted);">© <span id="footerYear"></span> ZCrypt Labs Limited (zcrypt.ng)</span>
+          <span style="color: var(--text-muted);">© <span id="footerYear"></span> ZCRYPT LABS LIMITED (RC 10073073)</span>
         </div>
         <p style="color: var(--text-muted);" class="max-w-md text-xs leading-relaxed">
-          Next-generation crypto wallet and instant Naira settlement built for modern Africa.
-        </p>
-        <p id="footerFxMeta" style="color: var(--text-muted);" class="tabular-nums text-[11px]">
-          Reference FX: 1 USD = ₦1,364.82 (static fallback; live USD via CoinGecko)
+          Flat No. 4, Fudawa, Jos, Jos North, Plateau State, Nigeria. Next-generation crypto wallet and instant Naira settlement.
         </p>
       </div>
       <div style="color: var(--text-secondary);" class="flex flex-wrap items-center gap-5 font-semibold">
         <a href="mailto:support@zcrypt.ng" class="hover:text-neonGreen">support@zcrypt.ng</a>
         <a href="mailto:admin@zcrypt.ng" class="hover:text-neonCyan">admin@zcrypt.ng</a>
-        <a href="#legal" onclick="switchLegalTab('privacy')" class="hover:text-neonGreen">Privacy Policy (NDPA 2023)</a>
-        <a href="#legal" onclick="switchLegalTab('aml')" class="hover:text-neonGreen">AML / KYC Standards</a>
+        <a href="/privacy.html" class="hover:text-neonGreen">Privacy Notice</a>
+        <a href="/terms.html" class="hover:text-neonGreen">Terms of Service</a>
+        <a href="/delete-account.html" class="hover:text-neonGreen">Delete Account</a>
       </div>
     </div>
   </footer>
@@ -1725,14 +1723,14 @@
 
     const LEGAL_DOCS = {
       privacy: `
-        <p><strong class="text-neonGreen">1. Nigeria Data Protection Act (NDPA) 2023 Compliance:</strong> ZCrypt Labs Limited ("ZCrypt", "zcrypt.ng") processes personal data strictly under lawful bases established by the NDPA 2023. Non-custodial cryptographic keys never leave your local device.</p>
+        <p><strong class="text-neonGreen">1. Nigeria Data Protection Act (NDPA) 2023 Compliance:</strong> ZCRYPT LABS LIMITED (RC 10073073, "ZCrypt", "zcrypt.ng") processes personal data strictly under lawful bases established by the NDPA 2023. Non-custodial cryptographic keys never leave your local device.</p>
         <p><strong class="text-neonGreen">2. Data Minimization &amp; Encryption:</strong> Identity attributes required for Naira fiat rails (such as NIN/BVN attestation tokens and NUBAN settlement references) are encrypted in transit (TLS 1.3) and at rest (AES-256-GCM).</p>
-        <p><strong class="text-neonGreen">3. Data Protection Officer (DPO):</strong> To exercise your NDPA rights of access, rectification, or erasure, contact our compliance office at <a href="mailto:admin@zcrypt.ng" class="font-bold text-neonCyan underline">admin@zcrypt.ng</a>.</p>
+        <p><strong class="text-neonGreen">3. Data Protection Officer (DPO):</strong> To exercise your NDPA rights of access, rectification, or erasure, contact our compliance office at <a href="mailto:admin@zcrypt.ng" class="font-bold text-neonCyan underline">admin@zcrypt.ng</a> or review our full <a href="/privacy.html" class="font-bold text-neonGreen underline">Privacy Notice</a>.</p>
       `,
       terms: `
         <p><strong class="text-neonGreen">1. Non-Custodial Software License:</strong> ZCrypt provides self-custodial wallet software interfaces. You are solely responsible for safeguarding your BIP-39 recovery phrase and biometric device credentials.</p>
         <p><strong class="text-neonGreen">2. Naira Fiat Ramp Execution:</strong> NGN/crypto conversions are executed through licensed Nigerian payment processors and liquidity desks at the quoted exchange rate locked at confirmation.</p>
-        <p><strong class="text-neonGreen">3. Support &amp; Notices:</strong> User support inquiries are handled via <a href="mailto:support@zcrypt.ng" class="font-bold text-neonGreen underline">support@zcrypt.ng</a>, while formal governance notices route to <a href="mailto:admin@zcrypt.ng" class="font-bold text-neonCyan underline">admin@zcrypt.ng</a>.</p>
+        <p><strong class="text-neonGreen">3. Support &amp; Notices:</strong> User support inquiries are handled via <a href="mailto:support@zcrypt.ng" class="font-bold text-neonGreen underline">support@zcrypt.ng</a>, while formal governance notices route to <a href="mailto:admin@zcrypt.ng" class="font-bold text-neonCyan underline">admin@zcrypt.ng</a>. See the full <a href="/terms.html" class="font-bold text-neonGreen underline">Terms of Service</a>.</p>
       `,
       aml: `
         <p><strong class="text-neonGreen">1. Tiered KYC &amp; Transaction Limits:</strong> In alignment with Central Bank of Nigeria (CBN) AML/CFT regulations, fiat NGN ramp limits scale according to verified NIN/BVN compliance tiers.</p>

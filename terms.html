@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — ZCrypt (zcrypt.ng)</title>
+  <link rel="icon" href="/favicon.png" sizes="192x192" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/zcrypt-legal.css" />
+</head>
+<body>
+  <header class="sticky top-3 z-40 px-4 sm:px-8">
+    <div class="floating-pill-header mx-auto flex h-16 max-w-5xl items-center justify-between rounded-full px-4 sm:px-5">
+      <a href="/" class="flex items-center gap-2.5">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/40 bg-[#071611] p-1.5">
+          <img src="/logo.png" alt="ZCrypt Logo" class="h-full w-full object-contain" onerror="this.onerror=null;this.src='/favicon.png';" />
+        </div>
+        <div class="flex flex-col">
+          <span class="text-sm font-extrabold uppercase tracking-wide">ZCrypt</span>
+          <span style="color: var(--text-muted);" class="text-[11px]">Terms of Service</span>
+        </div>
+      </a>
+      <div class="flex items-center gap-2">
+        <div role="group" aria-label="Theme Mode" style="background: var(--bg-card); border-color: var(--border-hairline);" class="flex items-center rounded-full border p-0.5 text-[11px] font-bold">
+          <button id="theme-auto" type="button" onclick="applyTheme('auto')" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
+          <button id="theme-light" type="button" onclick="applyTheme('light')" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
+          <button id="theme-dark" type="button" onclick="applyTheme('dark')" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
+        </div>
+        <a href="/#waitlist" class="pill-cta-primary hidden h-9 items-center rounded-full px-4 text-xs font-extrabold sm:inline-flex">Get App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-5 py-12 sm:px-8 sm:py-16">
+    <div class="glass-card doc-prose rounded-3xl p-7 sm:p-12">
+      <a href="/" style="color: var(--text-muted);" class="text-xs font-semibold hover:underline">&larr; Back to ZCrypt</a>
+      <h1 class="mt-3 text-4xl font-bold sm:text-5xl">Terms of Service</h1>
+      <p style="color: var(--text-muted);" class="mt-1 text-xs font-mono">Last updated: December 26, 2026 &bull; ZCRYPT LABS LIMITED (RC 10073073)</p>
+
+      <h2>1. Eligibility</h2>
+      <p>You must be at least 18 years old and provide accurate onboarding details, including valid NIN attestation where required, to use ZCrypt services.</p>
+
+      <h2>2. Wallet &amp; Ramp Execution</h2>
+      <p>ZCrypt provides a mobile interface for digital asset swaps and NGN buy/sell/off-ramp flows routed through integrated partners. Double-check addresses, networks, and NUBAN details before confirming any transaction.</p>
+
+      <h2>3. Market Risk &amp; Prohibited Conduct</h2>
+      <p>Digital asset prices fluctuate rapidly. Fraud, sanctions evasion, and unauthorized access are strictly prohibited. Governed by the laws of the Federal Republic of Nigeria.</p>
+
+      <h2>4. Support &amp; Governance</h2>
+      <p>Registered Office: Flat No. 4, Fudawa, Jos, Jos North, Plateau State, Nigeria. Support: <a href="mailto:support@zcrypt.ng">support@zcrypt.ng</a>; Compliance: <a href="mailto:admin@zcrypt.ng">admin@zcrypt.ng</a>.</p>
+
+      <div style="border-color: var(--border-hairline);" class="mt-10 flex flex-wrap gap-5 border-t pt-5 text-xs font-semibold">
+        <a href="/privacy">Privacy Notice</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/delete-account">Delete Account</a>
+      </div>
+    </div>
+  </main>
+  <!-- Paste shared theme <script> here -->
+</body>
+</html>

@@ -32,22 +32,6 @@
   }
   </script>
 
-  <!-- Synchronous pre-paint theme resolver (matches /privacy, /terms & bfcache restores) -->
-  <script>
-    (function () {
-      var pref = 'auto';
-      try { pref = localStorage.getItem('zcrypt_theme_pref') || 'auto'; } catch (_) {}
-      if (pref !== 'auto' && pref !== 'light' && pref !== 'dark') pref = 'auto';
-      var prefersDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-      var effective = (pref === 'dark' || (pref === 'auto' && prefersDark)) ? 'dark' : 'light';
-      var root = document.documentElement;
-      root.classList.remove('dark', 'light');
-      root.classList.add(effective);
-      root.dataset.themePref = pref;
-      root.dataset.theme = effective;
-    })();
-  </script>
-
   <!-- Editorial & Luxury Fintech Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -84,9 +68,9 @@
     :root,
     html.dark {
       --bg-page: #05080C;
-      --bg-card: rgba(11, 17, 26, 0.62);
-      --bg-card-elevated: rgba(18, 28, 41, 0.76);
-      --pill-shell: rgba(14, 21, 31, 0.68);
+      --bg-card: rgba(11, 17, 26, 0.54);
+      --bg-card-elevated: rgba(18, 28, 41, 0.68);
+      --pill-shell: rgba(14, 21, 31, 0.62);
       --text-primary: #F8FAFC;
       --text-secondary: #CBD5E1;
       --text-muted: #94A3B8;
@@ -95,36 +79,31 @@
       --accent-emerald: #10B981;
       --accent-bright: #34F59B;
       --accent-cyan: #22D3EE;
-      --spotlight-emerald: rgba(16, 185, 129, 0.20);
-      --spotlight-cyan: rgba(34, 211, 238, 0.13);
+      --spotlight-emerald: rgba(16, 185, 129, 0.22);
+      --spotlight-cyan: rgba(34, 211, 238, 0.14);
       --shadow-card: 0 26px 68px -20px rgba(0, 0, 0, 0.78), 0 8px 26px -10px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      --backdrop-visual-opacity: 0.84;
-      --ambient-badge-bg: rgba(8, 15, 23, 0.86);
-      --ambient-badge-border: rgba(52, 245, 155, 0.28);
-      --header-bg: rgba(10, 15, 22, 0.72);
+      --backdrop-visual-opacity: 0.86;
+      --header-bg: rgba(10, 15, 22, 0.62);
     }
 
     html.light {
-      --bg-page: #E8F1EC;
-      --bg-card: rgba(255, 255, 255, 0.86);
-      --bg-card-elevated: rgba(246, 251, 248, 0.94);
-      --pill-shell: rgba(255, 255, 255, 0.88);
+      --bg-page: #EBF3EF;
+      --bg-card: rgba(255, 255, 255, 0.72);
+      --bg-card-elevated: rgba(242, 249, 245, 0.86);
+      --pill-shell: rgba(255, 255, 255, 0.78);
       --text-primary: #09111B;
       --text-secondary: #1E293B;
-      --text-muted: #334155;
+      --text-muted: #475569;
       --border-hairline: rgba(15, 23, 42, 0.12);
       --border-strong: rgba(15, 23, 42, 0.22);
       --accent-emerald: #047857;
       --accent-bright: #059669;
       --accent-cyan: #0369A1;
-      --spotlight-emerald: rgba(16, 185, 129, 0.10);
-      --spotlight-cyan: rgba(2, 132, 199, 0.08);
-      --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      /* Match dark-theme clarity for candlesticks and floating icons on light mode */
-      --backdrop-visual-opacity: 0.84;
-      --ambient-badge-bg: rgba(255, 255, 255, 0.94);
-      --ambient-badge-border: rgba(4, 120, 87, 0.28);
-      --header-bg: rgba(255, 255, 255, 0.86);
+      --spotlight-emerald: rgba(16, 185, 129, 0.17);
+      --spotlight-cyan: rgba(2, 132, 199, 0.13);
+      --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      --backdrop-visual-opacity: 0.72;
+      --header-bg: rgba(255, 255, 255, 0.76);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -140,14 +119,7 @@
       letter-spacing: 0.006em;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-    }
-
-    html.theme-transitioning,
-    html.theme-transitioning body,
-    html.theme-transitioning #fullPageCryptoCanvas,
-    html.theme-transitioning #fullPageCryptoOverlay,
-    html.theme-transitioning .glass-card {
-      transition: background-color 0.25s ease, color 0.25s ease, opacity 0.25s ease;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -205,6 +177,7 @@
       z-index: 0;
       pointer-events: none;
       opacity: var(--backdrop-visual-opacity);
+      transition: opacity 0.35s ease;
     }
 
     #fullPageCryptoOverlay {
@@ -214,16 +187,15 @@
       pointer-events: none;
       overflow: hidden;
       opacity: var(--backdrop-visual-opacity);
+      transition: opacity 0.35s ease;
     }
 
     .ambient-coin-float {
       position: absolute;
       border-radius: 9999px;
-      background: var(--ambient-badge-bg);
-      border: 1px solid var(--ambient-badge-border);
-      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      filter: none;
-      transform: translateZ(0);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.32);
       animation: ambientDrift 10s ease-in-out infinite;
     }
 
@@ -341,7 +313,7 @@
       backdrop-filter: blur(22px) saturate(165%);
       -webkit-backdrop-filter: blur(22px) saturate(165%);
       overflow: hidden;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
     }
 
     .glass-card::before {
@@ -422,11 +394,8 @@
     .coin-drift-a { animation: coinDriftA 6.5s ease-in-out infinite; }
     .coin-drift-b { animation: coinDriftB 7.5s ease-in-out infinite; }
     .coin-orb {
-      background: var(--ambient-badge-bg);
-      border: 1px solid var(--ambient-badge-border);
-      box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-      filter: none;
-      transform: translateZ(0);
+      box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
     }
 
     @keyframes tickerMarquee {
@@ -460,8 +429,8 @@
   <!-- FULL-PAGE ANIMATED CRYPTO CANVAS & AMBIENT OVERLAY -->
   <canvas id="fullPageCryptoCanvas" aria-hidden="true"></canvas>
   <div id="fullPageCryptoOverlay" aria-hidden="true">
-    <div class="ambient-coin-float left-[4%] top-[16%] flex h-12 w-12 items-center justify-center p-2" style="animation-delay:0s">
-      <img src="/logo.png" alt="" class="h-full w-full object-contain opacity-95" onerror="this.onerror=null; this.src='/favicon.png';" />
+    <div class="ambient-coin-float left-[4%] top-[16%] flex h-12 w-12 items-center justify-center border border-emerald-400/25 bg-emerald-950/30 p-2" style="animation-delay:0s">
+      <img src="/logo.png" alt="" class="h-full w-full object-contain opacity-80" onerror="this.onerror=null; this.src='/favicon.png';" />
     </div>
 
     <div style="background-color: var(--bg-card); border-color: var(--border-hairline); animation-delay:1.6s" class="ambient-snapshot-card right-[3%] top-[34%] hidden border px-3.5 py-2.5 xl:block">
@@ -469,7 +438,7 @@
         <span class="h-1.5 w-1.5 rounded-full bg-neonBright"></span>
         <span>FX DESK • LAGOS</span>
       </div>
-      <div style="color: var(--text-primary);" class="mt-0.5 tabular-nums text-xs font-extrabold">Live CoinGecko Feed</div>
+      <div style="color: var(--text-primary);" class="mt-0.5 tabular-nums text-xs font-extrabold">USD/NGN ₦1,364.82</div>
       <div style="color: var(--text-muted);" class="text-[10px]">Paystack &amp; NUBAN Instant</div>
     </div>
 
@@ -506,9 +475,9 @@
 
       <div class="flex shrink-0 items-center gap-2">
         <div role="group" aria-label="Theme Mode" style="background-color: var(--bg-card); border-color: var(--border-hairline);" class="hidden items-center rounded-full border p-0.5 text-[11px] font-bold sm:flex" title="Theme Mode (Auto syncs with phone/OS)">
-          <button id="theme-btn-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto', true)" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
-          <button id="theme-btn-light" type="button" aria-pressed="false" onclick="setThemePreference('light', true)" aria-label="Light Mode" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
-          <button id="theme-btn-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark', true)" aria-label="Dark Mode" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
+          <button id="theme-btn-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto')" class="theme-pill-btn rounded-full px-2.5 py-1">Auto</button>
+          <button id="theme-btn-light" type="button" aria-pressed="false" onclick="setThemePreference('light')" aria-label="Light Mode" class="theme-pill-btn rounded-full px-2 py-1">☀</button>
+          <button id="theme-btn-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark')" aria-label="Dark Mode" class="theme-pill-btn rounded-full px-2 py-1">☾</button>
         </div>
 
         <a href="#waitlist" class="pill-cta-primary inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full pl-4 pr-2.5 text-xs font-extrabold sm:text-sm">
@@ -638,10 +607,10 @@
                         <span id="hideBalanceLabel">Hide</span>
                       </button>
                     </div>
-                    <div id="phoneTotalUsd" class="mt-1 tabular-nums text-2xl font-extrabold tracking-tight text-white">—</div>
+                    <div id="phoneTotalUsd" class="mt-1 tabular-nums text-2xl font-extrabold tracking-tight text-white">$8,420.50</div>
                     <div class="mt-0.5 flex items-center justify-between text-[11px]">
-                      <span id="phoneTotalNgn" class="tabular-nums text-slate-300">Live rate unavailable</span>
-                      <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 font-semibold text-neonGreen">Live Feed</span>
+                      <span id="phoneTotalNgn" class="tabular-nums text-slate-300">≈ ₦11,492,467</span>
+                      <span class="rounded-full bg-emerald-500/15 px-2 py-0.5 font-semibold text-neonGreen">+4.82% (24h)</span>
                     </div>
 
                     <div class="mt-3.5 grid grid-cols-4 gap-1.5 text-center">
@@ -682,7 +651,7 @@
                   <div class="flex items-center justify-between">
                     <div>
                       <h3 class="font-sans text-sm font-extrabold text-white">Live NGN &amp; USD Markets</h3>
-                      <p id="phoneMarketsStatus" class="text-[10px] text-slate-400">Fetching live CoinGecko rates…</p>
+                      <p id="phoneMarketsStatus" class="text-[10px] text-slate-400">7-day sparklines • Reference feed</p>
                     </div>
                     <button type="button" onclick="syncLiveCoinGeckoMarkets(true)" class="rounded-lg border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[10px] font-bold text-neonCyan hover:border-neonCyan/50">Refresh</button>
                   </div>
@@ -690,9 +659,9 @@
                   <div class="flex items-center justify-between rounded-xl border border-neonCyan/25 bg-cyan-950/25 px-3 py-2 text-[11px]">
                     <div class="flex items-center gap-2">
                       <span id="phoneMarketsNgnIcon"></span>
-                      <span class="font-semibold text-slate-300">Live NGN Rate</span>
+                      <span class="font-semibold text-slate-300">Reference NGN Rate</span>
                     </div>
-                    <span id="phoneMarketsFx" class="tabular-nums font-bold text-neonCyan">Syncing…</span>
+                    <span id="phoneMarketsFx" class="tabular-nums font-bold text-neonCyan">₦1,364.82 / $1</span>
                   </div>
 
                   <div id="phoneMarketsList" class="space-y-2"></div>
@@ -726,7 +695,7 @@
                       <span id="swapToNetwork" class="text-neonCyan">TRC-20 / SPL / ERC-20</span>
                     </div>
                     <div class="mt-2 flex items-center justify-between gap-2">
-                      <div id="swapToAmount" class="tabular-nums text-xl font-extrabold text-neonGreen">—</div>
+                      <div id="swapToAmount" class="tabular-nums text-xl font-extrabold text-neonGreen">499.25</div>
                       <button type="button" onclick="cycleSwapToToken()" class="flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-2.5 py-1.5 text-xs font-extrabold text-white hover:border-neonGreen">
                         <span id="swapToIcon"></span>
                         <span id="swapToSymbol">USDT</span>
@@ -738,7 +707,7 @@
                   <div class="space-y-1.5 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 text-[11px]">
                     <div class="flex justify-between text-slate-400">
                       <span>Exchange Rate</span>
-                      <span id="swapRateLine" class="tabular-nums text-slate-200">Live rate unavailable</span>
+                      <span id="swapRateLine" class="tabular-nums text-slate-200">1 USDC = 0.9985 USDT</span>
                     </div>
                     <div class="flex justify-between text-slate-400">
                       <span>Network Gas Sponsored</span>
@@ -849,7 +818,7 @@
                     </div>
                     <div class="flex items-center justify-between rounded-xl border border-emerald-500/20 bg-emerald-950/20 px-3 py-2 text-xs">
                       <span class="text-slate-300">You Receive (Est. USDC):</span>
-                      <span id="rampUsdcOutput" class="tabular-nums font-extrabold text-neonGreen">Live rate unavailable</span>
+                      <span id="rampUsdcOutput" class="tabular-nums font-extrabold text-neonGreen">109.90 USDC</span>
                     </div>
                     <button type="button" onclick="confirmPhoneRamp()" class="w-full rounded-xl bg-neonGreen py-2.5 text-xs font-extrabold text-darkOnNeon shadow transition hover:bg-neonBright">
                       Simulate Instant Settlement
@@ -914,7 +883,7 @@
         <div class="max-w-xl">
           <div class="flex flex-wrap items-center gap-2.5">
             <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-neonGreen">Real-Time Liquidity</span>
-            <span id="marketFeedBadge" class="rounded-full border border-cyan-400/35 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] font-bold text-neonCyan">Syncing Live Feed…</span>
+            <span id="marketFeedBadge" class="rounded-full border border-amber-400/30 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-bold text-amber-400">Reference Feed</span>
           </div>
           <h2 style="color: var(--text-primary);" class="section-headline mt-2.5 font-display font-bold">
             Live Markets &amp; <span class="font-hightail text-neonCyan">Reference Rates</span>
@@ -946,8 +915,8 @@
         <div class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-borderSubtle pb-6">
           <div id="terminalAssetTabs" class="flex flex-wrap items-center gap-2"></div>
           <div class="text-right">
-            <div id="terminalPriceDisplay" style="color: var(--text-primary);" class="tabular-nums text-xl font-extrabold sm:text-2xl">Live rate unavailable</div>
-            <div id="terminalChangeDisplay" class="tabular-nums text-xs font-bold text-slate-400">Syncing live BTC pricing…</div>
+            <div id="terminalPriceDisplay" style="color: var(--text-primary);" class="tabular-nums text-xl font-extrabold sm:text-2xl">₦131,595,942.40</div>
+            <div id="terminalChangeDisplay" class="tabular-nums text-xs font-bold text-neonGreen">+3.42% (24H) • Bitcoin Mainnet</div>
           </div>
         </div>
 
@@ -1230,9 +1199,9 @@
             <span id="activeThemeBadge" class="text-neonGreen">Auto</span>
           </div>
           <div role="group" aria-label="Drawer Theme Mode" class="grid grid-cols-3 gap-1.5">
-            <button id="drawer-theme-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto', true)" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Auto</button>
-            <button id="drawer-theme-light" type="button" aria-pressed="false" onclick="setThemePreference('light', true)" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Light</button>
-            <button id="drawer-theme-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark', true)" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Dark</button>
+            <button id="drawer-theme-auto" type="button" aria-pressed="false" onclick="setThemePreference('auto')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Auto</button>
+            <button id="drawer-theme-light" type="button" aria-pressed="false" onclick="setThemePreference('light')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Light</button>
+            <button id="drawer-theme-dark" type="button" aria-pressed="false" onclick="setThemePreference('dark')" class="theme-pill-btn rounded-xl border border-borderSubtle py-1.5 text-xs font-bold">Dark</button>
           </div>
         </div>
       </div>
@@ -1251,8 +1220,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'zcrypt_theme_pref';
-    const COINGECKO_POLL_MS = 60000;
+    const FX_USD_NGN = 1364.82;
 
     const ZCRYPT_DOWNLOAD_CONFIG = {
       androidApkUrl: 'https://expo.dev/accounts/tans.the.creator/projects/z-crypt/builds/29226555-d161-439b-86fc-e20ce8eacaa3',
@@ -1260,22 +1228,22 @@
     };
 
     const ASSETS = [
-      { symbol: 'BTC', name: 'Bitcoin', network: 'Bitcoin Mainnet', coingeckoId: 'bitcoin', cdnIcon: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', priceUsd: null, priceNgn: null, change24h: null, balance: 0.0415, sparkline: [], settlementTime: '~10 mins (SegWit)', accent: '#F7931A', summary: 'Native SegWit & Taproot self-custody with live NGN conversion.' },
-      { symbol: 'ETH', name: 'Ethereum', network: 'Ethereum / ERC-20', coingeckoId: 'ethereum', cdnIcon: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', priceUsd: null, priceNgn: null, change24h: null, balance: 0.42, sparkline: [], settlementTime: '~15 secs', accent: '#627EEA', summary: 'Smart-account compatible EVM wallet with gas-abstracted swaps.' },
-      { symbol: 'SOL', name: 'Solana', network: 'Solana Mainnet', coingeckoId: 'solana', cdnIcon: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', priceUsd: null, priceNgn: null, change24h: null, balance: 4.15, sparkline: [], settlementTime: '< 1 sec', accent: '#14F195', summary: 'Sub-second SPL transfers and direct Naira off-ramp liquidity.' },
-      { symbol: 'USDC', name: 'USD Coin', network: 'Solana & Base / ERC-20', coingeckoId: 'usd-coin', cdnIcon: 'https://assets.coingecko.com/coins/images/6319/large/usdc.png', priceUsd: null, priceNgn: null, change24h: null, balance: 2450.00, sparkline: [], settlementTime: 'Instant', accent: '#2775CA', summary: '1:1 dollar-backed digital cash paired directly with Nigerian Naira.' },
-      { symbol: 'USDT', name: 'Tether USD', network: 'TRC-20 / SPL / ERC-20', coingeckoId: 'tether', cdnIcon: 'https://assets.coingecko.com/coins/images/325/large/Tether.png', priceUsd: null, priceNgn: null, change24h: null, balance: 1210.50, sparkline: [], settlementTime: 'Instant', accent: '#26A17B', summary: 'Deep Lagos OTC & retail stablecoin liquidity with zero-gas internal swaps.' },
-      { symbol: 'BNB', name: 'BNB', network: 'BNB Smart Chain', coingeckoId: 'binancecoin', cdnIcon: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png', priceUsd: null, priceNgn: null, change24h: null, balance: 0.55, sparkline: [], settlementTime: '~3 secs', accent: '#F3BA2F', summary: 'Low-fee BEP-20 DeFi & cross-border merchant settlement asset.' },
-      { symbol: 'TON', name: 'Toncoin', network: 'The Open Network', coingeckoId: 'the-open-network', cdnIcon: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png', priceUsd: null, priceNgn: null, change24h: null, balance: 32.00, sparkline: [], settlementTime: '~5 secs', accent: '#0098EA', summary: 'High-throughput TON ecosystem wallet with live NGN cash-out.' },
-      { symbol: 'NGN', name: 'Nigerian Naira', network: 'Paystack & NIP / NUBAN', coingeckoId: null, cdnIcon: null, priceUsd: null, priceNgn: 1, change24h: null, balance: 485000, sparkline: [], settlementTime: '< 45 secs', accent: '#10B981', summary: 'Direct NUBAN bank funding & payouts across all Nigerian banks.' }
+      { symbol: 'BTC', name: 'Bitcoin', network: 'Bitcoin Mainnet', coingeckoId: 'bitcoin', cdnIcon: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', priceUsd: 96420.00, change24h: 3.42, balance: 0.0415, sparkline: [91800, 92600, 93150, 94400, 94100, 95600, 96420], settlementTime: '~10 mins (SegWit)', accent: '#F7931A', summary: 'Native SegWit & Taproot self-custody with instant NGN conversion.' },
+      { symbol: 'ETH', name: 'Ethereum', network: 'Ethereum / ERC-20', coingeckoId: 'ethereum', cdnIcon: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', priceUsd: 3485.00, change24h: 2.18, balance: 0.42, sparkline: [3320, 3360, 3390, 3410, 3445, 3460, 3485], settlementTime: '~15 secs', accent: '#627EEA', summary: 'Smart-account compatible EVM wallet with gas-abstracted swaps.' },
+      { symbol: 'SOL', name: 'Solana', network: 'Solana Mainnet', coingeckoId: 'solana', cdnIcon: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', priceUsd: 218.40, change24h: 5.74, balance: 4.15, sparkline: [198, 202, 206, 209, 212, 215, 218.4], settlementTime: '< 1 sec', accent: '#14F195', summary: 'Sub-second SPL transfers and direct Naira off-ramp liquidity.' },
+      { symbol: 'USDC', name: 'USD Coin', network: 'Solana & Base / ERC-20', coingeckoId: 'usd-coin', cdnIcon: 'https://assets.coingecko.com/coins/images/6319/large/usdc.png', priceUsd: 1.00, change24h: 0.02, balance: 2450.00, sparkline: [1.0, 1.0, 0.9999, 1.0001, 1.0, 1.0, 1.0], settlementTime: 'Instant', accent: '#2775CA', summary: '1:1 dollar-backed digital cash paired directly with Nigerian Naira.' },
+      { symbol: 'USDT', name: 'Tether USD', network: 'TRC-20 / SPL / ERC-20', coingeckoId: 'tether', cdnIcon: 'https://assets.coingecko.com/coins/images/325/large/Tether.png', priceUsd: 1.00, change24h: 0.01, balance: 1210.50, sparkline: [0.9998, 1.0, 1.0002, 1.0, 0.9999, 1.0001, 1.0], settlementTime: 'Instant', accent: '#26A17B', summary: 'Deep Lagos OTC & retail stablecoin liquidity with zero-gas internal swaps.' },
+      { symbol: 'BNB', name: 'BNB', network: 'BNB Smart Chain', coingeckoId: 'binancecoin', cdnIcon: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png', priceUsd: 684.20, change24h: 1.85, balance: 0.55, sparkline: [662, 668, 671, 675, 679, 681, 684.2], settlementTime: '~3 secs', accent: '#F3BA2F', summary: 'Low-fee BEP-20 DeFi & cross-border merchant settlement asset.' },
+      { symbol: 'TON', name: 'Toncoin', network: 'The Open Network', coingeckoId: 'the-open-network', cdnIcon: 'https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png', priceUsd: 6.45, change24h: 4.12, balance: 32.00, sparkline: [6.02, 6.10, 6.18, 6.24, 6.31, 6.39, 6.45], settlementTime: '~5 secs', accent: '#0098EA', summary: 'High-throughput TON ecosystem wallet with instant NGN cash-out.' },
+      { symbol: 'NGN', name: 'Nigerian Naira', network: 'Paystack & NIP / NUBAN', coingeckoId: null, cdnIcon: null, priceUsd: 1 / FX_USD_NGN, change24h: 0.14, balance: 485000, sparkline: [1372, 1370, 1368, 1367, 1366, 1365.4, 1364.82], settlementTime: '< 45 secs', accent: '#10B981', summary: 'Direct NUBAN bank funding & payouts across all Nigerian banks.' }
     ];
 
     const WALLET_BALANCES = ASSETS.reduce((acc, a) => { acc[a.symbol] = a.balance; return acc; }, {});
 
     const DAILY_BRIEFS = [
-      { category: 'naira', tag: 'NGN LIQUIDITY DESK', time: 'Live Feed', title: 'Live USD/NGN & Stablecoin Corridors Tracked in Real Time', summary: 'Automated Paystack and NUBAN settlement corridors on ZCrypt quote directly from live market feeds with no static fallback rates.', url: '/briefs/usd-ngn-stablecoin-inflows/' },
-      { category: 'onchain', tag: 'BITCOIN & SOLANA', time: 'Live Feed', title: 'Self-Custodial Transfers Across Bitcoin, Ethereum, and Solana', summary: 'Multi-chain wallet activity across West Africa continues shifting toward low-latency SPL and SegWit rails for peer-to-peer treasury settlement.', url: '/briefs/' },
-      { category: 'onchain', tag: 'SECURITY & CUSTODY', time: 'Protocol Note', title: 'Hardware-Backed Biometric Signing Eliminates Centralized Exchange Freeze Risk', summary: 'Every ZCrypt wallet signs transactions locally on-device via BIP-39 / SLIP-0010 keys, ensuring users retain unilateral control 24/7.', url: '/briefs/' }
+      { category: 'naira', tag: 'NGN LIQUIDITY DESK', time: 'Updated 18 mins ago', title: 'USD/NGN Desk Holds Firm at ₦1,364.82 Amid Strong Stablecoin Inflows', summary: 'Automated Paystack and NUBAN settlement corridors on ZCrypt processed sub-45-second USDC/NGN conversions with 0.12% tight institutional spreads.', url: '/briefs/usd-ngn-stablecoin-inflows/' },
+      { category: 'onchain', tag: 'BITCOIN & SOLANA', time: 'Updated 1 hour ago', title: 'BTC Consolidates Above $96,400 While Solana Leads High-Speed Retail Transfers', summary: 'Self-custodial wallet activity across West Africa continues shifting toward low-latency SPL and SegWit rails for peer-to-peer treasury settlement.', url: '/briefs/' },
+      { category: 'onchain', tag: 'SECURITY & CUSTODY', time: 'Daily Protocol Note', title: 'Hardware-Backed Biometric Signing Eliminates Centralized Exchange Freeze Risk', summary: 'Every ZCrypt wallet signs transactions locally on-device via BIP-39 / SLIP-0010 keys, ensuring users retain unilateral control 24/7.', url: '/briefs/' }
     ];
 
     const FAQS = [
@@ -1331,14 +1299,7 @@
       `;
     }
 
-    // Live-only market state (no static fallbacks)
-    let livePricesReady = false;
-    let liveFxUsdNgn = null;
-    let lastCoinGeckoSyncAt = null;
-    let isSyncingPrices = false;
-    let pollIntervalId = null;
-
-    // UI state
+    // State
     let walletHidden = false;
     let rateCurrency = 'NGN';
     let selectedTerminalAsset = 'BTC';
@@ -1348,95 +1309,59 @@
     let swapToSymbol = 'USDT';
     let rampMode = 'buy';
     let phoneActivities = [];
+    let lastCoinGeckoSyncAt = null;
     let lastFocusedEl = null;
-    let transitionTimer = null;
-    let resizeTimer = null;
 
-    const SYSTEM_DARK_QUERY = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-    let currentThemePref = document.documentElement.dataset.themePref || 'auto';
-
-    function isValidPositiveNumber(v) {
-      return typeof v === 'number' && Number.isFinite(v) && v > 0;
-    }
-
-    function getAssetPriceNgn(asset) {
-      if (!asset) return null;
-      if (asset.symbol === 'NGN') return 1;
-      if (isValidPositiveNumber(asset.priceNgn)) return asset.priceNgn;
-      if (isValidPositiveNumber(asset.priceUsd) && isValidPositiveNumber(liveFxUsdNgn)) {
-        return asset.priceUsd * liveFxUsdNgn;
-      }
-      return null;
-    }
-
-    function readStoredPref() {
-      try {
-        const p = localStorage.getItem(STORAGE_KEY) || 'auto';
-        return (p === 'auto' || p === 'light' || p === 'dark') ? p : 'auto';
-      } catch (_) {
-        return 'auto';
-      }
-    }
+    const SYSTEM_DARK_QUERY = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+    let currentThemePref = 'auto';
+    try { currentThemePref = localStorage.getItem('zcrypt_theme_pref') || 'auto'; } catch (_) {}
 
     function resolveEffectiveTheme(pref) {
       if (pref === 'light' || pref === 'dark') return pref;
       return SYSTEM_DARK_QUERY && SYSTEM_DARK_QUERY.matches ? 'dark' : 'light';
     }
 
-    function applyThemeMode(pref, animate = false) {
-      currentThemePref = (pref === 'auto' || pref === 'light' || pref === 'dark') ? pref : 'auto';
-      try { localStorage.setItem(STORAGE_KEY, currentThemePref); } catch (_) {}
-
+    function applyThemeMode(pref) {
+      currentThemePref = pref;
+      try { localStorage.setItem('zcrypt_theme_pref', pref); } catch (_) {}
+      const effective = resolveEffectiveTheme(pref);
       const root = document.documentElement;
-      if (animate) {
-        root.classList.add('theme-transitioning');
-        clearTimeout(transitionTimer);
-        transitionTimer = setTimeout(() => root.classList.remove('theme-transitioning'), 280);
-      }
-
-      const effective = resolveEffectiveTheme(currentThemePref);
       root.classList.toggle('dark', effective === 'dark');
       root.classList.toggle('light', effective !== 'dark');
-      root.dataset.themePref = currentThemePref;
-      root.dataset.theme = effective;
 
       const badge = document.getElementById('activeThemeBadge');
-      if (badge) badge.textContent = currentThemePref === 'auto' ? `Auto (${effective})` : currentThemePref.charAt(0).toUpperCase() + currentThemePref.slice(1);
+      if (badge) badge.textContent = pref === 'auto' ? `Auto (${effective})` : pref.charAt(0).toUpperCase() + pref.slice(1);
 
       ['auto', 'light', 'dark'].forEach((mode) => {
-        const selected = currentThemePref === mode;
+        const selected = pref === mode;
         const topBtn = document.getElementById(`theme-btn-${mode}`);
         const drawerBtn = document.getElementById(`drawer-theme-${mode}`);
         if (topBtn) topBtn.setAttribute('aria-pressed', String(selected));
         if (drawerBtn) drawerBtn.setAttribute('aria-pressed', String(selected));
       });
 
-      requestAnimationFrame(() => {
-        renderTerminalChart();
-        renderFullPageCryptoCanvas();
-      });
+      renderTerminalChart();
+      renderFullPageCryptoCanvas();
     }
 
-    function setThemePreference(pref, animate = true) {
-      applyThemeMode(pref, animate);
+    function setThemePreference(pref) {
+      applyThemeMode(pref);
       const effective = resolveEffectiveTheme(pref);
       showToast(
         pref === 'auto' ? 'Auto Theme Active' : `${effective.charAt(0).toUpperCase() + effective.slice(1)} Mode Active`,
         pref === 'auto' ? `Synced with your device appearance (${effective.toUpperCase()}).` : `Switched ZCrypt interface to ${effective.toUpperCase()} mode.`
       );
     }
-    window.setThemePreference = setThemePreference;
 
     if (SYSTEM_DARK_QUERY && SYSTEM_DARK_QUERY.addEventListener) {
       SYSTEM_DARK_QUERY.addEventListener('change', () => {
-        if (currentThemePref === 'auto') applyThemeMode('auto', false);
+        if (currentThemePref === 'auto') applyThemeMode('auto');
       });
     }
 
     function toggleSiteDrawer(open, triggerEl = null) {
       const backdrop = document.getElementById('siteDrawerBackdrop');
       const panel = document.getElementById('siteDrawerPanel');
-      if (!backdrop || !panel) return;
       if (open) {
         lastFocusedEl = triggerEl || document.activeElement;
         backdrop.classList.remove('hidden');
@@ -1454,11 +1379,8 @@
 
     function showToast(title, body) {
       const toast = document.getElementById('luxuryToast');
-      const titleEl = document.getElementById('toastTitle');
-      const bodyEl = document.getElementById('toastBody');
-      if (!toast || !titleEl || !bodyEl) return;
-      titleEl.textContent = title;
-      bodyEl.textContent = body;
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastBody').textContent = body;
       toast.classList.remove('translate-y-6', 'opacity-0');
       toast.classList.add('translate-y-0', 'opacity-100');
       clearTimeout(window._toastTimer);
@@ -1498,47 +1420,31 @@
       return safe.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
     }
 
-    function updateFeedStatusUI(state) {
+    function updateFeedStatusUI(isLive) {
       const badge = document.getElementById('marketFeedBadge');
       const phoneStatus = document.getElementById('phoneMarketsStatus');
       const footerEl = document.getElementById('footerFxMeta');
-      const fxEl = document.getElementById('phoneMarketsFx');
 
-      if (state === 'live' && lastCoinGeckoSyncAt) {
+      if (isLive && lastCoinGeckoSyncAt) {
         const t = lastCoinGeckoSyncAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         if (badge) {
-          badge.textContent = `Live USD/NGN Feed • ${t}`;
+          badge.textContent = `Live USD Feed • ${t}`;
           badge.className = 'rounded-full border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-neonGreen';
         }
-        if (phoneStatus) phoneStatus.textContent = `Live sparklines • Synced ${t}`;
-        if (fxEl) fxEl.textContent = isValidPositiveNumber(liveFxUsdNgn) ? `₦${formatMoney(liveFxUsdNgn, 2)} / $1` : 'Live rate unavailable';
-        if (footerEl) {
-          footerEl.textContent = isValidPositiveNumber(liveFxUsdNgn)
-            ? `Live FX (implied from CoinGecko USDC): 1 USD ≈ ₦${formatMoney(liveFxUsdNgn, 2)} • Synced ${t}`
-            : `Live feed synced at ${t}`;
-        }
-      } else if (state === 'loading') {
-        if (badge) {
-          badge.textContent = 'Syncing Live Feed…';
-          badge.className = 'rounded-full border border-cyan-400/35 bg-cyan-500/10 px-2.5 py-0.5 text-[10px] font-bold text-neonCyan';
-        }
-        if (phoneStatus) phoneStatus.textContent = 'Fetching live CoinGecko rates…';
-        if (fxEl) fxEl.textContent = 'Syncing…';
-        if (footerEl) footerEl.textContent = 'Live FX: fetching from CoinGecko…';
+        if (phoneStatus) phoneStatus.textContent = `7-day sparklines • Synced ${t}`;
+        if (footerEl) footerEl.textContent = `Reference FX: 1 USD = ₦${formatMoney(FX_USD_NGN, 2)} (static NGN ref; live USD synced ${t})`;
       } else {
         if (badge) {
-          badge.textContent = 'Live Rate Unavailable';
-          badge.className = 'rounded-full border border-rose-400/35 bg-rose-500/10 px-2.5 py-0.5 text-[10px] font-bold text-rose-400';
+          badge.textContent = 'Reference Feed (Cached)';
+          badge.className = 'rounded-full border border-amber-400/30 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-bold text-amber-400';
         }
-        if (phoneStatus) phoneStatus.textContent = 'Live rate unavailable • Tap Refresh';
-        if (fxEl) fxEl.textContent = 'Live rate unavailable';
-        if (footerEl) footerEl.textContent = 'Live FX unavailable (no static fallback prices used)';
+        if (phoneStatus) phoneStatus.textContent = '7-day sparklines • Reference feed';
+        if (footerEl) footerEl.textContent = `Reference FX: 1 USD = ₦${formatMoney(FX_USD_NGN, 2)} (static fallback active)`;
       }
     }
 
     function setPhoneFinish(finish) {
       const chassis = document.getElementById('iphoneChassis');
-      if (!chassis) return;
       chassis.classList.remove('titanium-desert', 'titanium-natural', 'titanium-obsidian');
       chassis.classList.add(`titanium-${finish}`);
       ['desert', 'natural', 'obsidian'].forEach((f) => {
@@ -1566,7 +1472,7 @@
         { symbol: 'TON', pos: 'right-4 bottom-16 coin-drift-b' }
       ];
       container.innerHTML = items.map((i) => `
-        <div class="coin-orb absolute ${i.pos} flex h-11 w-11 items-center justify-center rounded-full p-1.5">
+        <div class="coin-orb absolute ${i.pos} flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/35 p-1.5">
           ${renderTokenIcon(i.symbol, 'h-full w-full')}
         </div>
       `).join('');
@@ -1574,8 +1480,7 @@
 
     function switchPhoneTab(tab) {
       ['wallet', 'markets', 'swap', 'account'].forEach((t) => {
-        const el = document.getElementById(`phone-tab-${t}`);
-        if (el) el.classList.toggle('hidden', t !== tab);
+        document.getElementById(`phone-tab-${t}`).classList.toggle('hidden', t !== tab);
         const navBtn = document.getElementById(`nav-tab-${t}`);
         if (navBtn) {
           navBtn.className = t === tab ? 'flex flex-col items-center gap-0.5 text-neonGreen' : 'flex flex-col items-center gap-0.5 text-slate-400 hover:text-white';
@@ -1585,7 +1490,6 @@
 
     function togglePhoneDrawer(open, triggerEl = null) {
       const drawer = document.getElementById('phoneDrawer');
-      if (!drawer) return;
       if (open) {
         lastFocusedEl = triggerEl || document.activeElement;
         drawer.classList.remove('hidden');
@@ -1599,93 +1503,42 @@
 
     function toggleHideWalletBalance() {
       walletHidden = !walletHidden;
-      const lbl = document.getElementById('hideBalanceLabel');
-      if (lbl) lbl.textContent = walletHidden ? 'Show' : 'Hide';
+      document.getElementById('hideBalanceLabel').textContent = walletHidden ? 'Show' : 'Hide';
       renderWalletTab();
     }
 
     function renderWalletTab() {
-      const totalUsdEl = document.getElementById('phoneTotalUsd');
-      const totalNgnEl = document.getElementById('phoneTotalNgn');
+      let totalUsd = 0;
+      ASSETS.forEach((a) => { totalUsd += (WALLET_BALANCES[a.symbol] ?? a.balance) * a.priceUsd; });
+      document.getElementById('phoneTotalUsd').textContent = walletHidden ? '••••••••' : `$${formatMoney(totalUsd, 2)}`;
+      document.getElementById('phoneTotalNgn').textContent = walletHidden ? '≈ ₦••••••••' : `≈ ₦${formatMoney(totalUsd * FX_USD_NGN, 0)}`;
 
-      if (!livePricesReady) {
-        if (totalUsdEl) totalUsdEl.textContent = walletHidden ? '••••••••' : '—';
-        if (totalNgnEl) totalNgnEl.textContent = walletHidden ? '≈ ₦••••••••' : 'Live rate unavailable';
-      } else {
-        let totalUsd = 0;
-        let totalNgn = 0;
-        let hasUsd = false;
-        let hasNgn = false;
-
-        ASSETS.forEach((a) => {
-          const bal = WALLET_BALANCES[a.symbol] ?? a.balance;
-          if (a.symbol === 'NGN') {
-            totalNgn += bal;
-            hasNgn = true;
-            if (isValidPositiveNumber(liveFxUsdNgn)) {
-              totalUsd += bal / liveFxUsdNgn;
-              hasUsd = true;
-            }
-          } else {
-            if (isValidPositiveNumber(a.priceUsd)) {
-              totalUsd += bal * a.priceUsd;
-              hasUsd = true;
-            }
-            const ngnPrice = getAssetPriceNgn(a);
-            if (isValidPositiveNumber(ngnPrice)) {
-              totalNgn += bal * ngnPrice;
-              hasNgn = true;
-            }
-          }
-        });
-
-        if (totalUsdEl) totalUsdEl.textContent = walletHidden ? '••••••••' : (hasUsd ? `$${formatMoney(totalUsd, 2)}` : '—');
-        if (totalNgnEl) totalNgnEl.textContent = walletHidden ? '≈ ₦••••••••' : (hasNgn ? `≈ ₦${formatMoney(totalNgn, 0)}` : 'Live rate unavailable');
-      }
-
-      const assetListEl = document.getElementById('phoneAssetList');
-      if (assetListEl) {
-        assetListEl.innerHTML = ASSETS.map((a) => {
-          const bal = WALLET_BALANCES[a.symbol] ?? a.balance;
-          const ngnPrice = getAssetPriceNgn(a);
-          const valUsd = a.symbol === 'NGN'
-            ? (isValidPositiveNumber(liveFxUsdNgn) ? bal / liveFxUsdNgn : null)
-            : (isValidPositiveNumber(a.priceUsd) ? bal * a.priceUsd : null);
-          const valNgn = isValidPositiveNumber(ngnPrice) ? bal * ngnPrice : null;
-
-          const primaryVal = walletHidden
-            ? '••••'
-            : (rateCurrency === 'NGN'
-                ? (valNgn !== null ? `₦${formatMoney(valNgn, 0)}` : '—')
-                : (valUsd !== null ? `$${formatMoney(valUsd, 2)}` : '—'));
-
-          const hasChange = typeof a.change24h === 'number' && Number.isFinite(a.change24h);
-          const up = hasChange && a.change24h >= 0;
-
-          return `
-            <div class="flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#0D131D] px-3 py-2">
-              <div class="flex items-center gap-2.5">
-                ${renderTokenIcon(a.symbol, 'h-7 w-7')}
-                <div>
-                  <div class="text-xs font-extrabold text-white">${a.symbol}</div>
-                  <div class="text-[10px] text-slate-400">${a.name}</div>
-                </div>
-              </div>
-              <div class="text-right">
-                <div class="tabular-nums text-xs font-bold text-white">${primaryVal}</div>
-                <div class="tabular-nums text-[10px] ${hasChange ? (up ? 'text-neonGreen' : 'text-rose-400') : 'text-slate-400'}">
-                  ${walletHidden ? '••' : `${formatMoney(bal, a.symbol === 'BTC' ? 4 : a.symbol === 'NGN' ? 0 : 2)} ${a.symbol}`}
-                </div>
+      document.getElementById('phoneAssetList').innerHTML = ASSETS.map((a) => {
+        const bal = WALLET_BALANCES[a.symbol] ?? a.balance;
+        const valUsd = bal * a.priceUsd;
+        const up = a.change24h >= 0;
+        return `
+          <div class="flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#0D131D] px-3 py-2">
+            <div class="flex items-center gap-2.5">
+              ${renderTokenIcon(a.symbol, 'h-7 w-7')}
+              <div>
+                <div class="text-xs font-extrabold text-white">${a.symbol}</div>
+                <div class="text-[10px] text-slate-400">${a.name}</div>
               </div>
             </div>
-          `;
-        }).join('');
-      }
+            <div class="text-right">
+              <div class="tabular-nums text-xs font-bold text-white">${walletHidden ? '••••' : `$${formatMoney(valUsd, 2)}`}</div>
+              <div class="tabular-nums text-[10px] ${up ? 'text-neonGreen' : 'text-rose-400'}">
+                ${walletHidden ? '••' : `${formatMoney(bal, a.symbol === 'BTC' ? 4 : a.symbol === 'NGN' ? 0 : 2)} ${a.symbol}`}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
 
       const actList = document.getElementById('phoneActivityList');
-      if (!actList) return;
       if (phoneActivities.length === 0) {
-        actList.innerHTML = `<div class="rounded-xl border border-dashed border-white/10 bg-white/[0.02] p-3 text-center text-[11px] text-slate-400">No demo settlements yet. Tap <span class="font-bold text-neonGreen">+ Simulate NGN Deposit</span> to test using live rates.</div>`;
+        actList.innerHTML = `<div class="rounded-xl border border-dashed border-white/10 bg-white/[0.02] p-3 text-center text-[11px] text-slate-400">No demo settlements yet. Tap <span class="font-bold text-neonGreen">+ Simulate NGN Deposit</span> to test instant funding.</div>`;
       } else {
         actList.innerHTML = phoneActivities.map((act, idx) => `
           <div class="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#0D131D] px-3 py-2 text-[11px]">
@@ -1700,54 +1553,39 @@
     }
 
     function simulateNewSettlement() {
-      if (!livePricesReady || !isValidPositiveNumber(liveFxUsdNgn)) {
-        showToast('Live Rate Unavailable', 'Wait for live USD/NGN pricing before simulating a deposit.');
-        return;
-      }
       const ngnDeposit = 250000;
-      const usdcCredited = ngnDeposit / liveFxUsdNgn;
+      const usdcCredited = ngnDeposit / FX_USD_NGN;
       WALLET_BALANCES.USDC = (WALLET_BALANCES.USDC ?? 0) + usdcCredited;
-      phoneActivities.unshift({ title: `+₦${formatMoney(ngnDeposit, 0)} → +${formatMoney(usdcCredited, 2)} USDC`, sub: 'Live-Quoted Demo Deposit • 18s' });
+      phoneActivities.unshift({ title: `+₦${formatMoney(ngnDeposit, 0)} → +${formatMoney(usdcCredited, 2)} USDC`, sub: 'Demo NUBAN Settled • 18s' });
       renderWalletTab();
       recalculatePhoneSwap();
-      showToast('Demo NGN Settlement', `Simulated ₦250,000 → ${formatMoney(usdcCredited, 2)} USDC at live FX.`);
+      showToast('Demo NGN Settlement', `Simulated ₦250,000 → ${formatMoney(usdcCredited, 2)} USDC.`);
     }
 
     function deletePhoneActivity(idx) { phoneActivities.splice(idx, 1); renderWalletTab(); }
 
     function buildSparklineSvg(points, positive = true) {
-      if (!Array.isArray(points) || points.length < 2) {
-        return `<span class="text-[10px] text-slate-500">—</span>`;
-      }
       const min = Math.min(...points), max = Math.max(...points), range = max - min || 1;
       const coords = points.map((p, i) => `${((i / (points.length - 1)) * 64).toFixed(1)},${(20 - ((p - min) / range) * 16).toFixed(1)}`).join(' ');
       return `<svg viewBox="0 0 64 24" class="h-6 w-16 overflow-visible"><polyline fill="none" stroke="${positive ? '#34F59B' : '#FB7185'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${coords}" /></svg>`;
     }
 
     function renderMarketsTab() {
-      const listEl = document.getElementById('phoneMarketsList');
-      if (!listEl) return;
-      listEl.innerHTML = ASSETS.filter((a) => a.symbol !== 'NGN').map((a) => {
-        const hasChange = typeof a.change24h === 'number' && Number.isFinite(a.change24h);
-        const up = hasChange && a.change24h >= 0;
-        const ngnPrice = getAssetPriceNgn(a);
-        const usdPrice = isValidPositiveNumber(a.priceUsd) ? a.priceUsd : null;
-
+      document.getElementById('phoneMarketsList').innerHTML = ASSETS.filter((a) => a.symbol !== 'NGN').map((a) => {
+        const up = a.change24h >= 0;
         return `
           <div class="flex items-center justify-between rounded-xl border border-white/[0.07] bg-[#0D131D] px-3 py-2">
             <div class="flex items-center gap-2">
               ${renderTokenIcon(a.symbol, 'h-7 w-7')}
               <div>
                 <div class="text-xs font-extrabold text-white">${a.symbol}</div>
-                <div class="tabular-nums text-[10px] text-slate-400">${isValidPositiveNumber(ngnPrice) ? `₦${formatMoney(ngnPrice, ngnPrice < 10 ? 2 : 0)}` : '—'}</div>
+                <div class="tabular-nums text-[10px] text-slate-400">₦${formatMoney(a.priceUsd * FX_USD_NGN, a.priceUsd < 10 ? 2 : 0)}</div>
               </div>
             </div>
             <div>${buildSparklineSvg(a.sparkline, up)}</div>
             <div class="text-right">
-              <div class="tabular-nums text-xs font-bold text-white">${usdPrice !== null ? `$${formatMoney(usdPrice, 2)}` : '—'}</div>
-              <div class="tabular-nums text-[10px] font-bold ${hasChange ? (up ? 'text-neonGreen' : 'text-rose-400') : 'text-slate-400'}">
-                ${hasChange ? `${up ? '+' : ''}${a.change24h.toFixed(2)}%` : '—'}
-              </div>
+              <div class="tabular-nums text-xs font-bold text-white">$${formatMoney(a.priceUsd, 2)}</div>
+              <div class="tabular-nums text-[10px] font-bold ${up ? 'text-neonGreen' : 'text-rose-400'}">${up ? '+' : ''}${a.change24h.toFixed(2)}%</div>
             </div>
           </div>
         `;
@@ -1755,9 +1593,7 @@
     }
 
     function renderSwapChips() {
-      const el = document.getElementById('swapFromChips');
-      if (!el) return;
-      el.innerHTML = ['USDC', 'SOL', 'BTC', 'ETH'].map((sym) => `
+      document.getElementById('swapFromChips').innerHTML = ['USDC', 'SOL', 'BTC', 'ETH'].map((sym) => `
         <button type="button" onclick="selectSwapFrom('${sym}')" class="flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-extrabold transition ${swapFromSymbol === sym ? 'bg-neonGreen text-darkOnNeon' : 'bg-white/[0.06] text-slate-300 hover:bg-white/10'}">
           ${renderTokenIcon(sym, 'h-3.5 w-3.5')}
           <span>${sym}</span>
@@ -1785,48 +1621,24 @@
     }
 
     function recalculatePhoneSwap() {
-      const inputEl = document.getElementById('swapFromAmount');
-      const balEl = document.getElementById('swapFromBalance');
-      const symEl = document.getElementById('swapToSymbol');
-      const netEl = document.getElementById('swapToNetwork');
-      const iconEl = document.getElementById('swapToIcon');
-      const outEl = document.getElementById('swapToAmount');
-      const rateEl = document.getElementById('swapRateLine');
-      if (!inputEl || !outEl || !rateEl) return;
-
       const fromAsset = ASSETS.find((a) => a.symbol === swapFromSymbol) || ASSETS[3];
       const toAsset = ASSETS.find((a) => a.symbol === swapToSymbol) || ASSETS[4];
       const fromBal = WALLET_BALANCES[fromAsset.symbol] ?? fromAsset.balance;
-      const raw = parseFloat(inputEl.value);
+      const raw = parseFloat(document.getElementById('swapFromAmount').value);
       const amt = Number.isFinite(raw) && raw > 0 ? raw : 0;
-
-      if (balEl) balEl.textContent = `Bal: ${formatMoney(fromBal, fromAsset.symbol === 'BTC' ? 4 : 2)} ${fromAsset.symbol}`;
-      if (symEl) symEl.textContent = toAsset.symbol;
-      if (netEl) netEl.textContent = toAsset.network;
-      if (iconEl) iconEl.innerHTML = renderTokenIcon(toAsset.symbol, 'h-4 w-4');
-
-      const fromPrice = getAssetPriceNgn(fromAsset) ?? (isValidPositiveNumber(fromAsset.priceUsd) ? fromAsset.priceUsd : null);
-      const toPrice = getAssetPriceNgn(toAsset) ?? (isValidPositiveNumber(toAsset.priceUsd) ? toAsset.priceUsd : null);
-
-      if (!livePricesReady || !isValidPositiveNumber(fromPrice) || !isValidPositiveNumber(toPrice)) {
-        outEl.textContent = '—';
-        rateEl.textContent = 'Live rate unavailable';
-        return;
-      }
-
-      const rate = (fromPrice / toPrice) * 0.9985;
+      const rate = (fromAsset.priceUsd / toAsset.priceUsd) * 0.9985;
       const out = amt * rate;
-      outEl.textContent = formatMoney(out, out > 0 && out < 1 ? 5 : 2);
-      rateEl.textContent = `1 ${fromAsset.symbol} = ${formatMoney(rate, rate < 0.01 ? 6 : 4)} ${toAsset.symbol}`;
+
+      document.getElementById('swapFromBalance').textContent = `Bal: ${formatMoney(fromBal, fromAsset.symbol === 'BTC' ? 4 : 2)} ${fromAsset.symbol}`;
+      document.getElementById('swapToSymbol').textContent = toAsset.symbol;
+      document.getElementById('swapToNetwork').textContent = toAsset.network;
+      document.getElementById('swapToIcon').innerHTML = renderTokenIcon(toAsset.symbol, 'h-4 w-4');
+      document.getElementById('swapToAmount').textContent = formatMoney(out, out > 0 && out < 1 ? 5 : 2);
+      document.getElementById('swapRateLine').textContent = `1 ${fromAsset.symbol} = ${formatMoney(rate, rate < 0.01 ? 6 : 4)} ${toAsset.symbol}`;
     }
 
     function executePhoneSwap() {
-      if (!livePricesReady) {
-        showToast('Live Rate Unavailable', 'Cannot simulate swap without live market prices.');
-        return;
-      }
-      const inputEl = document.getElementById('swapFromAmount');
-      const raw = inputEl ? parseFloat(inputEl.value) : 0;
+      const raw = parseFloat(document.getElementById('swapFromAmount').value);
       const amt = Number.isFinite(raw) && raw > 0 ? raw : 0;
       const available = WALLET_BALANCES[swapFromSymbol] ?? 0;
       if (amt <= 0) { showToast('Enter Swap Amount', 'Enter a positive amount to simulate a swap.'); return; }
@@ -1834,18 +1646,11 @@
 
       const fromAsset = ASSETS.find((a) => a.symbol === swapFromSymbol) || ASSETS[3];
       const toAsset = ASSETS.find((a) => a.symbol === swapToSymbol) || ASSETS[4];
-      const fromPrice = getAssetPriceNgn(fromAsset);
-      const toPrice = getAssetPriceNgn(toAsset);
-      if (!isValidPositiveNumber(fromPrice) || !isValidPositiveNumber(toPrice)) {
-        showToast('Live Rate Unavailable', 'Missing live pair price for swap.');
-        return;
-      }
-
-      const out = amt * (fromPrice / toPrice) * 0.9985;
+      const out = amt * (fromAsset.priceUsd / toAsset.priceUsd) * 0.9985;
       WALLET_BALANCES[swapFromSymbol] = available - amt;
       WALLET_BALANCES[swapToSymbol] = (WALLET_BALANCES[swapToSymbol] ?? 0) + out;
       const outText = formatMoney(out, out > 0 && out < 1 ? 5 : 2);
-      phoneActivities.unshift({ title: `Swapped ${formatMoney(amt, 2)} ${swapFromSymbol} → ${outText} ${swapToSymbol}`, sub: 'Live-Quoted Demo Swap' });
+      phoneActivities.unshift({ title: `Swapped ${formatMoney(amt, 2)} ${swapFromSymbol} → ${outText} ${swapToSymbol}`, sub: 'Simulated Zero-Gas Swap' });
       renderWalletTab();
       recalculatePhoneSwap();
       switchPhoneTab('wallet');
@@ -1855,29 +1660,27 @@
     function openPhoneModal(type, mode = 'buy', triggerEl = null) {
       lastFocusedEl = triggerEl || document.activeElement;
       const modal = document.getElementById('phoneModal');
-      if (!modal) return;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       modal.setAttribute('aria-hidden', 'false');
-      document.getElementById('phoneModalRamp')?.classList.toggle('hidden', type !== 'ramp');
-      document.getElementById('phoneModalKyc')?.classList.toggle('hidden', type !== 'kyc');
-      document.getElementById('phoneModalReceive')?.classList.toggle('hidden', type !== 'receive');
+      document.getElementById('phoneModalRamp').classList.toggle('hidden', type !== 'ramp');
+      document.getElementById('phoneModalKyc').classList.toggle('hidden', type !== 'kyc');
+      document.getElementById('phoneModalReceive').classList.toggle('hidden', type !== 'receive');
 
-      const titleEl = document.getElementById('phoneModalTitle');
       if (type === 'ramp') {
-        if (titleEl) titleEl.textContent = 'NGN Fiat Ramp (Demo)';
+        document.getElementById('phoneModalTitle').textContent = 'NGN Fiat Ramp (Demo)';
         setRampMode(mode);
       } else if (type === 'kyc') {
-        if (titleEl) titleEl.textContent = 'NIN Verification (Demo)';
+        document.getElementById('phoneModalTitle').textContent = 'NIN Verification (Demo)';
       } else {
-        if (titleEl) titleEl.textContent = 'Sample Receive Address';
+        document.getElementById('phoneModalTitle').textContent = 'Sample Receive Address';
       }
-      document.getElementById('phoneModalCloseBtn')?.focus();
+      const closeBtn = document.getElementById('phoneModalCloseBtn');
+      if (closeBtn) closeBtn.focus();
     }
 
     function closePhoneModal() {
       const modal = document.getElementById('phoneModal');
-      if (!modal) return;
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       modal.setAttribute('aria-hidden', 'true');
@@ -1886,42 +1689,27 @@
 
     function setRampMode(mode) {
       rampMode = mode;
-      const buyTab = document.getElementById('rampTabBuy');
-      const sellTab = document.getElementById('rampTabSell');
-      const label = document.getElementById('rampInputLabel');
-      if (buyTab) buyTab.className = mode === 'buy' ? 'rounded-lg bg-neonGreen py-1.5 text-darkOnNeon' : 'rounded-lg py-1.5 text-slate-300';
-      if (sellTab) sellTab.className = mode === 'sell' ? 'rounded-lg bg-neonGreen py-1.5 text-darkOnNeon' : 'rounded-lg py-1.5 text-slate-300';
-      if (label) label.textContent = mode === 'buy' ? 'Deposit Nigerian Naira (NGN)' : 'Withdraw to Nigerian NUBAN (NGN)';
+      document.getElementById('rampTabBuy').className = mode === 'buy' ? 'rounded-lg bg-neonGreen py-1.5 text-darkOnNeon' : 'rounded-lg py-1.5 text-slate-300';
+      document.getElementById('rampTabSell').className = mode === 'sell' ? 'rounded-lg bg-neonGreen py-1.5 text-darkOnNeon' : 'rounded-lg py-1.5 text-slate-300';
+      document.getElementById('rampInputLabel').textContent = mode === 'buy' ? 'Deposit Nigerian Naira (NGN)' : 'Withdraw to Nigerian NUBAN (NGN)';
       recalculatePhoneRamp();
     }
 
     function recalculatePhoneRamp() {
-      const outEl = document.getElementById('rampUsdcOutput');
-      const inEl = document.getElementById('rampNgnInput');
-      if (!outEl) return;
-      if (!livePricesReady || !isValidPositiveNumber(liveFxUsdNgn)) {
-        outEl.textContent = 'Live rate unavailable';
-        return;
-      }
-      const raw = inEl ? parseFloat(inEl.value) : 0;
+      const raw = parseFloat(document.getElementById('rampNgnInput').value);
       const ngn = Number.isFinite(raw) && raw > 0 ? raw : 0;
-      outEl.textContent = `${formatMoney(ngn / liveFxUsdNgn, 2)} USDC`;
+      document.getElementById('rampUsdcOutput').textContent = `${formatMoney(ngn / FX_USD_NGN, 2)} USDC`;
     }
 
     function confirmPhoneRamp() {
-      if (!livePricesReady || !isValidPositiveNumber(liveFxUsdNgn)) {
-        showToast('Live Rate Unavailable', 'Wait for live USD/NGN pricing before simulating settlement.');
-        return;
-      }
-      const inEl = document.getElementById('rampNgnInput');
-      const raw = inEl ? parseFloat(inEl.value) : 0;
+      const raw = parseFloat(document.getElementById('rampNgnInput').value);
       const ngn = Number.isFinite(raw) && raw > 0 ? raw : 0;
       if (ngn <= 0) { showToast('Enter Naira Amount', 'Enter a positive amount in NGN.'); return; }
-      const usdc = ngn / liveFxUsdNgn;
+      const usdc = ngn / FX_USD_NGN;
       WALLET_BALANCES.USDC = rampMode === 'buy' ? (WALLET_BALANCES.USDC ?? 0) + usdc : Math.max(0, (WALLET_BALANCES.USDC ?? 0) - usdc);
       phoneActivities.unshift({
         title: rampMode === 'buy' ? `Bought ${formatMoney(usdc, 2)} USDC (₦${formatMoney(ngn, 0)})` : `Withdrew ₦${formatMoney(ngn, 0)} (${formatMoney(usdc, 2)} USDC)`,
-        sub: 'Live-Quoted NUBAN Rail'
+        sub: 'Simulated NUBAN Rail'
       });
       renderWalletTab();
       recalculatePhoneSwap();
@@ -1941,30 +1729,15 @@
 
     function renderLiveTickerTape() {
       const track = document.getElementById('liveTickerTrack');
-      if (!track) return;
       const itemsHtml = ASSETS.map((a) => {
-        const hasChange = typeof a.change24h === 'number' && Number.isFinite(a.change24h);
-        const up = hasChange && a.change24h >= 0;
-        let priceLabel = 'Live rate unavailable';
-
-        if (a.symbol === 'NGN') {
-          priceLabel = isValidPositiveNumber(liveFxUsdNgn) ? `₦${formatMoney(liveFxUsdNgn, 2)} / $1` : 'Live rate unavailable';
-        } else {
-          const ngnPrice = getAssetPriceNgn(a);
-          const usdPrice = isValidPositiveNumber(a.priceUsd) ? a.priceUsd : null;
-          if (isValidPositiveNumber(ngnPrice) && usdPrice !== null) {
-            priceLabel = `₦${formatMoney(ngnPrice, ngnPrice < 10 ? 2 : 0)} ($${formatMoney(usdPrice, 2)})`;
-          } else if (usdPrice !== null) {
-            priceLabel = `$${formatMoney(usdPrice, 2)}`;
-          }
-        }
-
+        const up = a.change24h >= 0;
+        const priceLabel = a.symbol === 'NGN' ? `₦${formatMoney(FX_USD_NGN, 2)} / $1` : `₦${formatMoney(a.priceUsd * FX_USD_NGN, a.priceUsd < 10 ? 2 : 0)} ($${formatMoney(a.priceUsd, 2)})`;
         return `
           <div class="flex items-center gap-2.5 whitespace-nowrap">
             ${renderTokenIcon(a.symbol, 'h-5 w-5')}
             <span style="color: var(--text-primary);" class="font-extrabold">${a.symbol}</span>
             <span style="color: var(--text-secondary);" class="tabular-nums">${priceLabel}</span>
-            ${hasChange ? `<span class="tabular-nums ${up ? 'text-neonGreen' : 'text-rose-400'}">${up ? '▲' : '▼'} ${Math.abs(a.change24h).toFixed(2)}%</span>` : ''}
+            <span class="tabular-nums ${up ? 'text-neonGreen' : 'text-rose-400'}">${up ? '▲' : '▼'} ${Math.abs(a.change24h).toFixed(2)}%</span>
           </div>
         `;
       }).join('<span class="text-slate-500/40">•</span>');
@@ -1973,17 +1746,10 @@
 
     function setRateCurrency(curr) {
       rateCurrency = curr;
-      const btnNgn = document.getElementById('rateBtnNgn');
-      const btnUsd = document.getElementById('rateBtnUsd');
-      if (btnNgn) {
-        btnNgn.className = curr === 'NGN' ? 'flex items-center gap-1.5 rounded-full bg-neonGreen px-3.5 py-1.5 text-darkOnNeon transition' : 'flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition hover:text-neonGreen';
-        btnNgn.style.color = curr === 'NGN' ? '' : 'var(--text-secondary)';
-      }
-      if (btnUsd) {
-        btnUsd.className = curr === 'USD' ? 'rounded-full bg-neonGreen px-3.5 py-1.5 text-darkOnNeon transition' : 'rounded-full px-3.5 py-1.5 transition hover:text-neonGreen';
-        btnUsd.style.color = curr === 'USD' ? '' : 'var(--text-secondary)';
-      }
-      renderWalletTab();
+      document.getElementById('rateBtnNgn').className = curr === 'NGN' ? 'flex items-center gap-1.5 rounded-full bg-neonGreen px-3.5 py-1.5 text-darkOnNeon transition' : 'flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition hover:text-neonGreen';
+      document.getElementById('rateBtnNgn').style.color = curr === 'NGN' ? '' : 'var(--text-secondary)';
+      document.getElementById('rateBtnUsd').className = curr === 'USD' ? 'rounded-full bg-neonGreen px-3.5 py-1.5 text-darkOnNeon transition' : 'rounded-full px-3.5 py-1.5 transition hover:text-neonGreen';
+      document.getElementById('rateBtnUsd').style.color = curr === 'USD' ? '' : 'var(--text-secondary)';
       renderTerminalChart();
       renderRatesGrid();
     }
@@ -2003,107 +1769,81 @@
 
     function renderTerminalChart() {
       const cryptos = ASSETS.filter((a) => a.symbol !== 'NGN');
-      const tabsEl = document.getElementById('terminalAssetTabs');
-      if (tabsEl) {
-        tabsEl.innerHTML = cryptos.map((a) => {
-          const active = a.symbol === selectedTerminalAsset;
-          return `
-            <button type="button" onclick="selectTerminalAsset('${a.symbol}')" style="${active ? '' : 'background-color: var(--bg-card-elevated); border-color: var(--border-hairline); color: var(--text-primary);'}" class="flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition ${active ? 'border-neonGreen bg-neonGreen text-darkOnNeon' : 'hover:border-neonGreen/50'}">
-              ${renderTokenIcon(a.symbol, 'h-4 w-4')}
-              <span>${a.symbol}</span>
-            </button>
-          `;
-        }).join('');
-      }
+      document.getElementById('terminalAssetTabs').innerHTML = cryptos.map((a) => {
+        const active = a.symbol === selectedTerminalAsset;
+        return `
+          <button type="button" onclick="selectTerminalAsset('${a.symbol}')" style="${active ? '' : 'background-color: var(--bg-card-elevated); border-color: var(--border-hairline); color: var(--text-primary);'}" class="flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-extrabold transition ${active ? 'border-neonGreen bg-neonGreen text-darkOnNeon' : 'hover:border-neonGreen/50'}">
+            ${renderTokenIcon(a.symbol, 'h-4 w-4')}
+            <span>${a.symbol}</span>
+          </button>
+        `;
+      }).join('');
 
       const asset = cryptos.find((a) => a.symbol === selectedTerminalAsset) || cryptos[0];
+      const mult = rateCurrency === 'NGN' ? FX_USD_NGN : 1;
       const prefix = rateCurrency === 'NGN' ? '₦' : '$';
-      const currentVal = rateCurrency === 'NGN' ? getAssetPriceNgn(asset) : (isValidPositiveNumber(asset.priceUsd) ? asset.priceUsd : null);
+      const currentVal = asset.priceUsd * mult;
 
-      const priceEl = document.getElementById('terminalPriceDisplay');
+      document.getElementById('terminalPriceDisplay').textContent = `${prefix}${formatMoney(currentVal, currentVal < 10 ? 4 : 2)}`;
+      const up = asset.change24h >= 0;
       const chEl = document.getElementById('terminalChangeDisplay');
-      const obEl = document.getElementById('terminalOrderbookRows');
+      chEl.textContent = `${up ? '+' : ''}${asset.change24h.toFixed(2)}% (${selectedTimeframe}) • ${asset.network}`;
+      chEl.className = `tabular-nums text-xs font-bold ${up ? 'text-neonGreen' : 'text-rose-400'}`;
 
-      if (!livePricesReady || !isValidPositiveNumber(currentVal)) {
-        if (priceEl) priceEl.textContent = 'Live rate unavailable';
-        if (chEl) {
-          chEl.textContent = `Tap Refresh to load live ${asset.symbol} pricing • ${asset.network}`;
-          chEl.className = 'text-xs font-bold text-slate-400';
-        }
-        if (obEl) obEl.innerHTML = `<div class="rounded-lg bg-white/[0.03] px-3 py-4 text-center text-xs text-slate-400">Orderbook reference requires a live ${asset.symbol} quote.</div>`;
-      } else {
-        if (priceEl) priceEl.textContent = `${prefix}${formatMoney(currentVal, currentVal < 10 ? 4 : 2)}`;
-        const hasChange = typeof asset.change24h === 'number' && Number.isFinite(asset.change24h);
-        const up = hasChange && asset.change24h >= 0;
-        if (chEl) {
-          chEl.textContent = `${hasChange ? `${up ? '+' : ''}${asset.change24h.toFixed(2)}% (${selectedTimeframe}) • ` : ''}${asset.network}`;
-          chEl.className = `tabular-nums text-xs font-bold ${hasChange ? (up ? 'text-neonGreen' : 'text-rose-400') : 'text-slate-300'}`;
-        }
-
-        if (obEl) {
-          obEl.innerHTML = [0.0024, 0.0012, -0.0011, -0.0025].map((delta, i) => {
-            const isAsk = delta > 0;
-            const p = currentVal * (1 + delta);
-            return `
-              <div class="flex items-center justify-between rounded-lg px-2.5 py-1.5 ${isAsk ? 'bg-rose-500/10 text-rose-400' : 'bg-emerald-500/10 text-neonGreen'}">
-                <span>${prefix}${formatMoney(p, p < 10 ? 4 : 2)}</span>
-                <span style="color: var(--text-muted);">${((i + 1) * 1.45).toFixed(2)} ${asset.symbol}</span>
-              </div>
-            `;
-          }).join('');
-        }
-      }
+      document.getElementById('terminalOrderbookRows').innerHTML = [0.0024, 0.0012, -0.0011, -0.0025].map((delta, i) => {
+        const isAsk = delta > 0;
+        const p = currentVal * (1 + delta);
+        return `
+          <div class="flex items-center justify-between rounded-lg px-2.5 py-1.5 ${isAsk ? 'bg-rose-500/10 text-rose-400' : 'bg-emerald-500/10 text-neonGreen'}">
+            <span>${prefix}${formatMoney(p, p < 10 ? 4 : 2)}</span>
+            <span style="color: var(--text-muted);">${((i + 1) * 1.45).toFixed(2)} ${asset.symbol}</span>
+          </div>
+        `;
+      }).join('');
 
       const canvas = document.getElementById('terminalChartCanvas');
-      if (!canvas || !canvas.parentElement) return;
+      if (!canvas) return;
       const rect = canvas.parentElement.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
       const w = Math.max(240, Math.round(rect.width)), h = Math.max(200, Math.round(rect.height));
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       const ctx = canvas.getContext('2d');
-      if (!ctx) return;
-      const isDark = document.documentElement.classList.contains('dark');
       ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
 
-      ctx.strokeStyle = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.12)';
-      ctx.lineWidth = 1;
-      for (let i = 1; i <= 4; i++) {
-        const y = (h / 5) * i;
-        ctx.beginPath(); ctx.moveTo(16, y); ctx.lineTo(w - 16, y); ctx.stroke();
-      }
-      ctx.fillStyle = isDark ? '#94A3B8' : '#334155';
-      ctx.font = '600 12px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(
-        livePricesReady && isValidPositiveNumber(currentVal)
-          ? `Live ${asset.symbol}/${rateCurrency} spot: ${prefix}${formatMoney(currentVal, currentVal < 10 ? 4 : 2)} (historical series disabled)`
-          : 'Waiting for live market quote…',
-        w / 2,
-        h / 2
-      );
+      const tfFactor = selectedTimeframe === '1H' ? 0.35 : selectedTimeframe === '7D' ? 1.4 : selectedTimeframe === '1M' ? 2.2 : 1;
+      const series = asset.sparkline.map((v, i) => (v + Math.sin(i * 1.3 + tfFactor) * (v * 0.008 * tfFactor)) * mult);
+      series[series.length - 1] = currentVal;
+
+      const min = Math.min(...series) * 0.996, max = Math.max(...series) * 1.004, range = max - min || 1;
+      const padX = 16, padY = 24;
+      const coords = series.map((val, idx) => ({ x: padX + (idx / (series.length - 1)) * (w - padX * 2), y: h - padY - ((val - min) / range) * (h - padY * 2) }));
+
+      const grad = ctx.createLinearGradient(0, padY, 0, h - padY);
+      grad.addColorStop(0, 'rgba(16, 185, 129, 0.34)');
+      grad.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
+      ctx.beginPath(); ctx.moveTo(coords[0].x, h - padY);
+      coords.forEach((pt) => ctx.lineTo(pt.x, pt.y));
+      ctx.lineTo(coords[coords.length - 1].x, h - padY); ctx.closePath();
+      ctx.fillStyle = grad; ctx.fill();
+
+      ctx.beginPath();
+      coords.forEach((pt, i) => { if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y); });
+      ctx.strokeStyle = '#34F59B'; ctx.lineWidth = 2.6; ctx.stroke();
+
+      const last = coords[coords.length - 1];
+      ctx.beginPath(); ctx.arc(last.x, last.y, 5, 0, Math.PI * 2); ctx.fillStyle = '#34F59B'; ctx.fill();
       ctx.restore();
     }
 
     function renderRatesGrid() {
-      const gridEl = document.getElementById('ratesGrid');
-      if (!gridEl) return;
+      const mult = rateCurrency === 'NGN' ? FX_USD_NGN : 1;
       const prefix = rateCurrency === 'NGN' ? '₦' : '$';
-      gridEl.innerHTML = ASSETS.map((a) => {
-        const hasChange = typeof a.change24h === 'number' && Number.isFinite(a.change24h);
-        const up = hasChange && a.change24h >= 0;
-        let priceDisplay = 'Live rate unavailable';
-
-        if (a.symbol === 'NGN') {
-          priceDisplay = isValidPositiveNumber(liveFxUsdNgn) ? `₦${formatMoney(liveFxUsdNgn, 2)} / $1` : 'Live rate unavailable';
-        } else {
-          const val = rateCurrency === 'NGN' ? getAssetPriceNgn(a) : (isValidPositiveNumber(a.priceUsd) ? a.priceUsd : null);
-          if (isValidPositiveNumber(val)) priceDisplay = `${prefix}${formatMoney(val, val < 10 ? 4 : 2)}`;
-        }
-
+      document.getElementById('ratesGrid').innerHTML = ASSETS.map((a) => {
+        const up = a.change24h >= 0;
+        const priceDisplay = a.symbol === 'NGN' ? `₦${formatMoney(FX_USD_NGN, 2)} / $1` : `${prefix}${formatMoney(a.priceUsd * mult, a.priceUsd * mult < 10 ? 4 : 2)}`;
         const link = a.symbol !== 'NGN'
-          ? `<a href="#market-terminal" onclick="selectTerminalAsset('${a.symbol}')" class="mt-3 inline-block text-[11px] font-bold text-neonCyan hover:underline">Inspect ${a.symbol}/${rateCurrency} →</a>`
+          ? `<a href="#market-terminal" onclick="selectTerminalAsset('${a.symbol}')" class="mt-3 inline-block text-[11px] font-bold text-neonCyan hover:underline">Inspect ${a.symbol}/NGN Chart →</a>`
           : `<a href="#waitlist" class="mt-3 inline-block text-[11px] font-bold text-neonGreen hover:underline">Get the ZCrypt App ↓</a>`;
-
         return `
           <div class="glass-card rounded-2xl p-6">
             <div class="flex items-center justify-between">
@@ -2114,7 +1854,7 @@
                   <div style="color: var(--text-muted);" class="text-[11px] font-semibold">${a.symbol} • ${a.settlementTime}</div>
                 </div>
               </div>
-              ${hasChange ? `<span class="tabular-nums rounded-full px-2.5 py-0.5 text-[11px] font-bold ${up ? 'bg-emerald-500/15 text-neonGreen' : 'bg-rose-500/15 text-rose-400'}">${up ? '+' : ''}${a.change24h.toFixed(2)}%</span>` : ''}
+              <span class="tabular-nums rounded-full px-2.5 py-0.5 text-[11px] font-bold ${up ? 'bg-emerald-500/15 text-neonGreen' : 'bg-rose-500/15 text-rose-400'}">${up ? '+' : ''}${a.change24h.toFixed(2)}%</span>
             </div>
             <div style="color: var(--text-primary);" class="mt-4 tabular-nums text-xl font-extrabold">${priceDisplay}</div>
             ${link}
@@ -2134,10 +1874,8 @@
     }
 
     function renderDailyBriefs() {
-      const gridEl = document.getElementById('dailyBriefsGrid');
-      if (!gridEl) return;
       const items = activeBriefFilter === 'all' ? DAILY_BRIEFS : DAILY_BRIEFS.filter((b) => b.category === activeBriefFilter);
-      gridEl.innerHTML = items.map((b) => `
+      document.getElementById('dailyBriefsGrid').innerHTML = items.map((b) => `
         <article class="glass-card flex flex-col justify-between rounded-3xl p-8">
           <div>
             <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider">
@@ -2155,9 +1893,7 @@
     }
 
     function renderCoinDirectory() {
-      const gridEl = document.getElementById('coinDirectoryGrid');
-      if (!gridEl) return;
-      gridEl.innerHTML = ASSETS.map((a) => `
+      document.getElementById('coinDirectoryGrid').innerHTML = ASSETS.map((a) => `
         <div class="glass-card flex flex-col justify-between rounded-3xl p-7">
           <div>
             <div class="flex items-center gap-3.5">
@@ -2178,9 +1914,7 @@
     }
 
     function renderFaqs() {
-      const el = document.getElementById('faqAccordion');
-      if (!el) return;
-      el.innerHTML = FAQS.map((f, idx) => `
+      document.getElementById('faqAccordion').innerHTML = FAQS.map((f, idx) => `
         <div class="glass-card rounded-2xl">
           <button type="button" aria-expanded="false" aria-controls="faq-body-${idx}" id="faq-btn-${idx}" onclick="toggleFaq(${idx})" class="flex w-full items-center justify-between px-7 py-5 text-left">
             <span style="color: var(--text-primary);" class="card-headline font-display font-bold">${f.q}</span>
@@ -2195,7 +1929,6 @@
       const body = document.getElementById(`faq-body-${idx}`);
       const icon = document.getElementById(`faq-icon-${idx}`);
       const btn = document.getElementById(`faq-btn-${idx}`);
-      if (!body || !icon) return;
       const willOpen = body.classList.contains('hidden');
       body.classList.toggle('hidden', !willOpen);
       icon.textContent = willOpen ? '−' : '+';
@@ -2211,84 +1944,30 @@
         btn.className = active ? 'rounded-full bg-neonGreen px-4 py-1.5 text-darkOnNeon transition' : 'pill-cta-secondary rounded-full px-4 py-1.5 transition';
       });
       const panel = document.getElementById('legalContentBody');
-      if (!panel) return;
       panel.setAttribute('aria-labelledby', `legal-tab-${tab}`);
       panel.innerHTML = LEGAL_DOCS[tab] || LEGAL_DOCS.privacy;
     }
 
-    function renderAllMarketViews() {
-      renderWalletTab();
-      renderMarketsTab();
-      renderLiveTickerTape();
-      renderTerminalChart();
-      renderRatesGrid();
-      recalculatePhoneSwap();
-      recalculatePhoneRamp();
-    }
-
     async function syncLiveCoinGeckoMarkets(manualToast = false) {
-      if (isSyncingPrices) return;
-      isSyncingPrices = true;
-      if (!livePricesReady) updateFeedStatusUI('loading');
-
       try {
         const ids = ASSETS.filter((a) => a.coingeckoId).map((a) => a.coingeckoId).join(',');
-        const res = await fetch(
-          `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd,ngn&include_24hr_change=true`,
-          { cache: 'no-store' }
-        );
-        if (!res.ok) throw new Error(`CoinGecko HTTP ${res.status}`);
+        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd&include_24hr_change=true`);
+        if (!res.ok) throw new Error('CoinGecko rate limit');
         const data = await res.json();
-
-        let loadedCount = 0;
         ASSETS.forEach((a) => {
-          if (!a.coingeckoId) return;
-          const row = data[a.coingeckoId];
-          if (row && isValidPositiveNumber(Number(row.usd))) {
-            a.priceUsd = Number(row.usd);
-            a.priceNgn = isValidPositiveNumber(Number(row.ngn)) ? Number(row.ngn) : null;
-            a.change24h = Number.isFinite(Number(row.usd_24h_change)) ? Number(row.usd_24h_change) : null;
-            loadedCount += 1;
-          } else {
-            a.priceUsd = null;
-            a.priceNgn = null;
-            a.change24h = null;
+          if (a.coingeckoId && data[a.coingeckoId]) {
+            a.priceUsd = Number(data[a.coingeckoId].usd) || a.priceUsd;
+            a.change24h = Number(data[a.coingeckoId].usd_24h_change) || a.change24h;
           }
-          a.sparkline = [];
         });
-
-        if (loadedCount === 0) throw new Error('Empty live price payload');
-
-        const usdc = ASSETS.find((a) => a.symbol === 'USDC');
-        if (usdc && isValidPositiveNumber(usdc.priceNgn) && isValidPositiveNumber(usdc.priceUsd)) {
-          liveFxUsdNgn = usdc.priceNgn / usdc.priceUsd;
-          const ngn = ASSETS.find((a) => a.symbol === 'NGN');
-          if (ngn) ngn.priceUsd = 1 / liveFxUsdNgn;
-        } else {
-          liveFxUsdNgn = null;
-          const ngn = ASSETS.find((a) => a.symbol === 'NGN');
-          if (ngn) ngn.priceUsd = null;
-        }
-
-        livePricesReady = true;
         lastCoinGeckoSyncAt = new Date();
-        updateFeedStatusUI('live');
-        renderAllMarketViews();
-        if (manualToast) showToast('Live Markets Synced', 'Updated real-time USD and NGN rates from CoinGecko.');
+        updateFeedStatusUI(true);
+        renderWalletTab(); renderMarketsTab(); renderLiveTickerTape();
+        renderTerminalChart(); renderRatesGrid(); recalculatePhoneSwap(); recalculatePhoneRamp();
+        if (manualToast) showToast('Live Markets Synced', 'Updated real-time USD rates from CoinGecko.');
       } catch (_) {
-        livePricesReady = false;
-        liveFxUsdNgn = null;
-        ASSETS.forEach((a) => {
-          a.priceUsd = null;
-          a.priceNgn = a.symbol === 'NGN' ? 1 : null;
-          a.change24h = null;
-          a.sparkline = [];
-        });
-        updateFeedStatusUI('error');
-        renderAllMarketViews();
-        if (manualToast) showToast('Live Feed Unavailable', 'Could not fetch live CoinGecko prices. No fallback prices are shown.');
-      } finally {
-        isSyncingPrices = false;
+        updateFeedStatusUI(false);
+        if (manualToast) showToast('Reference Feed Active', 'Live feed rate-limited; displaying cached reference prices.');
       }
     }
 
@@ -2305,7 +1984,7 @@
         { symbol: 'TON', cls: 'right-[44%] bottom-[12%] h-10 w-10 hidden lg:flex', delay: '1.9s' }
       ];
       container.innerHTML = nodes.map((n) => `
-        <div class="ambient-coin-float ${n.cls} flex items-center justify-center p-1.5" style="animation-delay:${n.delay}">
+        <div class="ambient-coin-float ${n.cls} flex items-center justify-center border border-white/15 bg-black/25 p-1.5" style="animation-delay:${n.delay}">
           ${renderTokenIcon(n.symbol, 'h-full w-full')}
         </div>
       `).join('');
@@ -2319,40 +1998,39 @@
       if (w <= 0 || h <= 0) return;
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       const ctx = canvas.getContext('2d');
-      if (!ctx) return;
       ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
 
       const isDark = document.documentElement.classList.contains('dark');
-      ctx.strokeStyle = isDark ? 'rgba(16, 185, 129, 0.08)' : 'rgba(4, 120, 87, 0.11)';
+      ctx.strokeStyle = isDark ? 'rgba(16, 185, 129, 0.065)' : 'rgba(5, 150, 105, 0.075)';
       ctx.lineWidth = 1;
       for (let x = 0; x < w; x += 76) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
       for (let y = 0; y < h; y += 76) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
 
-      const candleBull = isDark ? 'rgba(16, 185, 129, 0.30)' : 'rgba(4, 120, 87, 0.34)';
-      const candleCyan = isDark ? 'rgba(34, 211, 238, 0.26)' : 'rgba(3, 105, 161, 0.30)';
+      const candleBull = isDark ? 'rgba(16, 185, 129, 0.24)' : 'rgba(5, 150, 105, 0.19)';
+      const candleCyan = isDark ? 'rgba(34, 211, 238, 0.22)' : 'rgba(2, 132, 199, 0.17)';
       const candleCount = Math.max(8, Math.floor(w / 105));
       for (let i = 0; i < candleCount; i++) {
-        const cx = Math.round(56 + i * ((w - 112) / Math.max(1, candleCount - 1)));
-        const baseY = Math.round(h * 0.48 + Math.sin(i * 0.85) * (h * 0.16));
+        const cx = 56 + i * ((w - 112) / Math.max(1, candleCount - 1));
+        const baseY = h * 0.48 + Math.sin(i * 0.85) * (h * 0.16);
         const bodyH = 26 + ((i * 19) % 48);
         const wickH = bodyH + 24 + ((i * 11) % 26);
         ctx.strokeStyle = ctx.fillStyle = i % 3 === 1 ? candleCyan : candleBull;
-        ctx.lineWidth = 1.75;
+        ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.moveTo(cx, baseY - wickH * 0.5); ctx.lineTo(cx, baseY + wickH * 0.5); ctx.stroke();
-        ctx.fillRect(cx - 6, Math.round(baseY - bodyH * 0.5), 12, bodyH);
+        ctx.fillRect(cx - 6, baseY - bodyH * 0.5, 12, bodyH);
       }
 
       const waveGrad = ctx.createLinearGradient(0, 0, w, 0);
-      waveGrad.addColorStop(0, isDark ? 'rgba(16, 185, 129, 0.12)' : 'rgba(4, 120, 87, 0.16)');
-      waveGrad.addColorStop(0.5, isDark ? 'rgba(16, 185, 129, 0.36)' : 'rgba(4, 120, 87, 0.42)');
-      waveGrad.addColorStop(1, isDark ? 'rgba(34, 211, 238, 0.24)' : 'rgba(3, 105, 161, 0.30)');
+      waveGrad.addColorStop(0, 'rgba(16, 185, 129, 0.08)');
+      waveGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.30)');
+      waveGrad.addColorStop(1, 'rgba(34, 211, 238, 0.20)');
       ctx.beginPath();
       for (let x = 0; x <= w; x += 24) {
         const nx = x / Math.max(1, w);
         const y = h * 0.54 + Math.sin(nx * Math.PI * 3.2) * (h * 0.12) + Math.cos(nx * Math.PI * 1.5) * 28;
         if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = waveGrad; ctx.lineWidth = 2.25; ctx.stroke();
+      ctx.strokeStyle = waveGrad; ctx.lineWidth = 2.2; ctx.stroke();
       ctx.restore();
     }
 
@@ -2367,42 +2045,24 @@
       }
     });
 
-    window.addEventListener('pageshow', () => {
-      applyThemeMode(readStoredPref(), false);
-    });
-
     // Boot
-    applyThemeMode(readStoredPref(), false);
-    const footerYearEl = document.getElementById('footerYear');
-    if (footerYearEl) footerYearEl.textContent = String(new Date().getFullYear());
-    updateFeedStatusUI('loading');
+    applyThemeMode(currentThemePref);
+    document.getElementById('footerYear').textContent = new Date().getFullYear();
+    updateFeedStatusUI(false);
 
     ['rateToggleNgnIcon', 'phoneMarketsNgnIcon', 'rampBankNgnIcon', 'rampInputCurrencyIcon'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.innerHTML = renderTokenIcon('NGN', 'h-4 w-4');
     });
 
-    renderAmbientCoinNodes();
-    renderHeroOrbitCoins();
-    renderDailyBriefs();
-    renderCoinDirectory();
-    renderSwapChips();
-    renderAllMarketViews();
-    renderFaqs();
-    switchLegalTab('privacy');
-
+    renderAmbientCoinNodes(); renderFullPageCryptoCanvas(); renderHeroOrbitCoins();
+    renderWalletTab(); renderMarketsTab(); renderLiveTickerTape(); renderTerminalChart();
+    renderDailyBriefs(); renderCoinDirectory(); renderSwapChips();
+    recalculatePhoneSwap(); recalculatePhoneRamp(); renderRatesGrid();
+    renderFaqs(); switchLegalTab('privacy');
     syncLiveCoinGeckoMarkets(false);
-    pollIntervalId = setInterval(() => syncLiveCoinGeckoMarkets(false), COINGECKO_POLL_MS);
 
-    window.addEventListener('resize', () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        requestAnimationFrame(() => {
-          renderFullPageCryptoCanvas();
-          renderTerminalChart();
-        });
-      }, 100);
-    });
+    window.addEventListener('resize', () => { renderFullPageCryptoCanvas(); renderTerminalChart(); });
   </script>
 </body>
 </html>

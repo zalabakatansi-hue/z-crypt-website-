@@ -98,7 +98,9 @@
       --spotlight-emerald: rgba(16, 185, 129, 0.20);
       --spotlight-cyan: rgba(34, 211, 238, 0.13);
       --shadow-card: 0 26px 68px -20px rgba(0, 0, 0, 0.78), 0 8px 26px -10px rgba(16, 185, 129, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-      --backdrop-visual-opacity: 0.78;
+      --backdrop-visual-opacity: 0.84;
+      --ambient-badge-bg: rgba(8, 15, 23, 0.86);
+      --ambient-badge-border: rgba(52, 245, 155, 0.28);
       --header-bg: rgba(10, 15, 22, 0.72);
     }
 
@@ -118,7 +120,10 @@
       --spotlight-emerald: rgba(16, 185, 129, 0.10);
       --spotlight-cyan: rgba(2, 132, 199, 0.08);
       --shadow-card: 0 22px 56px -22px rgba(15, 23, 42, 0.16), 0 8px 22px -12px rgba(5, 150, 105, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --backdrop-visual-opacity: 0.42;
+      /* Match dark-theme clarity for candlesticks and floating icons on light mode */
+      --backdrop-visual-opacity: 0.84;
+      --ambient-badge-bg: rgba(255, 255, 255, 0.94);
+      --ambient-badge-border: rgba(4, 120, 87, 0.28);
       --header-bg: rgba(255, 255, 255, 0.86);
     }
 
@@ -214,9 +219,11 @@
     .ambient-coin-float {
       position: absolute;
       border-radius: 9999px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.32);
+      background: var(--ambient-badge-bg);
+      border: 1px solid var(--ambient-badge-border);
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      filter: none;
+      transform: translateZ(0);
       animation: ambientDrift 10s ease-in-out infinite;
     }
 
@@ -415,8 +422,11 @@
     .coin-drift-a { animation: coinDriftA 6.5s ease-in-out infinite; }
     .coin-drift-b { animation: coinDriftB 7.5s ease-in-out infinite; }
     .coin-orb {
-      box-shadow: 0 18px 36px -8px rgba(0, 0, 0, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(8px);
+      background: var(--ambient-badge-bg);
+      border: 1px solid var(--ambient-badge-border);
+      box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      filter: none;
+      transform: translateZ(0);
     }
 
     @keyframes tickerMarquee {
@@ -450,8 +460,8 @@
   <!-- FULL-PAGE ANIMATED CRYPTO CANVAS & AMBIENT OVERLAY -->
   <canvas id="fullPageCryptoCanvas" aria-hidden="true"></canvas>
   <div id="fullPageCryptoOverlay" aria-hidden="true">
-    <div class="ambient-coin-float left-[4%] top-[16%] flex h-12 w-12 items-center justify-center border border-emerald-400/25 bg-emerald-950/30 p-2" style="animation-delay:0s">
-      <img src="/logo.png" alt="" class="h-full w-full object-contain opacity-80" onerror="this.onerror=null; this.src='/favicon.png';" />
+    <div class="ambient-coin-float left-[4%] top-[16%] flex h-12 w-12 items-center justify-center p-2" style="animation-delay:0s">
+      <img src="/logo.png" alt="" class="h-full w-full object-contain opacity-95" onerror="this.onerror=null; this.src='/favicon.png';" />
     </div>
 
     <div style="background-color: var(--bg-card); border-color: var(--border-hairline); animation-delay:1.6s" class="ambient-snapshot-card right-[3%] top-[34%] hidden border px-3.5 py-2.5 xl:block">
@@ -1556,7 +1566,7 @@
         { symbol: 'TON', pos: 'right-4 bottom-16 coin-drift-b' }
       ];
       container.innerHTML = items.map((i) => `
-        <div class="coin-orb absolute ${i.pos} flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/35 p-1.5">
+        <div class="coin-orb absolute ${i.pos} flex h-11 w-11 items-center justify-center rounded-full p-1.5">
           ${renderTokenIcon(i.symbol, 'h-full w-full')}
         </div>
       `).join('');
@@ -2295,7 +2305,7 @@
         { symbol: 'TON', cls: 'right-[44%] bottom-[12%] h-10 w-10 hidden lg:flex', delay: '1.9s' }
       ];
       container.innerHTML = nodes.map((n) => `
-        <div class="ambient-coin-float ${n.cls} flex items-center justify-center border border-white/15 bg-black/25 p-1.5" style="animation-delay:${n.delay}">
+        <div class="ambient-coin-float ${n.cls} flex items-center justify-center p-1.5" style="animation-delay:${n.delay}">
           ${renderTokenIcon(n.symbol, 'h-full w-full')}
         </div>
       `).join('');
@@ -2313,36 +2323,36 @@
       ctx.save(); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
 
       const isDark = document.documentElement.classList.contains('dark');
-      ctx.strokeStyle = isDark ? 'rgba(16, 185, 129, 0.065)' : 'rgba(5, 150, 105, 0.075)';
+      ctx.strokeStyle = isDark ? 'rgba(16, 185, 129, 0.08)' : 'rgba(4, 120, 87, 0.11)';
       ctx.lineWidth = 1;
       for (let x = 0; x < w; x += 76) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
       for (let y = 0; y < h; y += 76) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
 
-      const candleBull = isDark ? 'rgba(16, 185, 129, 0.24)' : 'rgba(5, 150, 105, 0.19)';
-      const candleCyan = isDark ? 'rgba(34, 211, 238, 0.22)' : 'rgba(2, 132, 199, 0.17)';
+      const candleBull = isDark ? 'rgba(16, 185, 129, 0.30)' : 'rgba(4, 120, 87, 0.34)';
+      const candleCyan = isDark ? 'rgba(34, 211, 238, 0.26)' : 'rgba(3, 105, 161, 0.30)';
       const candleCount = Math.max(8, Math.floor(w / 105));
       for (let i = 0; i < candleCount; i++) {
-        const cx = 56 + i * ((w - 112) / Math.max(1, candleCount - 1));
-        const baseY = h * 0.48 + Math.sin(i * 0.85) * (h * 0.16);
+        const cx = Math.round(56 + i * ((w - 112) / Math.max(1, candleCount - 1)));
+        const baseY = Math.round(h * 0.48 + Math.sin(i * 0.85) * (h * 0.16));
         const bodyH = 26 + ((i * 19) % 48);
         const wickH = bodyH + 24 + ((i * 11) % 26);
         ctx.strokeStyle = ctx.fillStyle = i % 3 === 1 ? candleCyan : candleBull;
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.75;
         ctx.beginPath(); ctx.moveTo(cx, baseY - wickH * 0.5); ctx.lineTo(cx, baseY + wickH * 0.5); ctx.stroke();
-        ctx.fillRect(cx - 6, baseY - bodyH * 0.5, 12, bodyH);
+        ctx.fillRect(cx - 6, Math.round(baseY - bodyH * 0.5), 12, bodyH);
       }
 
       const waveGrad = ctx.createLinearGradient(0, 0, w, 0);
-      waveGrad.addColorStop(0, 'rgba(16, 185, 129, 0.08)');
-      waveGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.30)');
-      waveGrad.addColorStop(1, 'rgba(34, 211, 238, 0.20)');
+      waveGrad.addColorStop(0, isDark ? 'rgba(16, 185, 129, 0.12)' : 'rgba(4, 120, 87, 0.16)');
+      waveGrad.addColorStop(0.5, isDark ? 'rgba(16, 185, 129, 0.36)' : 'rgba(4, 120, 87, 0.42)');
+      waveGrad.addColorStop(1, isDark ? 'rgba(34, 211, 238, 0.24)' : 'rgba(3, 105, 161, 0.30)');
       ctx.beginPath();
       for (let x = 0; x <= w; x += 24) {
         const nx = x / Math.max(1, w);
         const y = h * 0.54 + Math.sin(nx * Math.PI * 3.2) * (h * 0.12) + Math.cos(nx * Math.PI * 1.5) * 28;
         if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = waveGrad; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.strokeStyle = waveGrad; ctx.lineWidth = 2.25; ctx.stroke();
       ctx.restore();
     }
 
